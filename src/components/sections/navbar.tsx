@@ -3,18 +3,21 @@
 import { useEffect, useRef, useState } from "react";
 import { ChevronDown, Globe, Menu, X } from "lucide-react";
 import Image from "next/image";
+import Link from "next/link";
 import { useLanguage } from "@/lib/i18n";
 import { cn } from "@/lib/utils";
 import type { Lang } from "@/lib/content";
 
-const LANG_LABELS: Record<Lang, { label: string; flag: string; native: string }> = {
-  en: { label: "EN", flag: "🇬🇧", native: "English" },
-  fr: { label: "FR", flag: "🇫🇷", native: "Français" },
-  wo: { label: "WO", flag: "🇸🇳", native: "Wolof" },
-  es: { label: "ES", flag: "🇪🇸", native: "Español" },
-  pt: { label: "PT", flag: "🇵🇹", native: "Português" },
-  sw: { label: "SW", flag: "🇰🇪", native: "Kiswahili" },
+const LANG_LABELS: Record<Lang, { label: string; native: string }> = {
+  en: { label: "EN", native: "English" },
+  fr: { label: "FR", native: "Français" },
+  wo: { label: "WO", native: "Wolof" },
+  es: { label: "ES", native: "Español" },
+  pt: { label: "PT", native: "Português" },
+  sw: { label: "SW", native: "Kiswahili" },
 };
+
+import { usePathname } from "next/navigation";
 
 export function Navbar() {
   const { c, lang, setLang } = useLanguage();
@@ -22,6 +25,8 @@ export function Navbar() {
   const [open, setOpen] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const dropdownRef = useRef<HTMLDivElement>(null);
+  
+  const pathname = usePathname();
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 40);
@@ -41,12 +46,12 @@ export function Navbar() {
   }, []);
 
   const links = [
-    { href: "#acronym", label: c.nav.vision },
-    { href: "#solutions", label: c.nav.solutions },
-    { href: "#tech", label: c.nav.tech },
-    { href: "#serve", label: c.nav.serve },
-    { href: "#insights", label: c.nav.insights },
-    { href: "#contact", label: c.nav.contact },
+    { href: "/", label: c.nav.challenge, id: "/" },
+    { href: "/solutions", label: c.nav.solutions, id: "/solutions" },
+    { href: "/tech", label: c.nav.tech, id: "/tech" },
+    { href: "/impact", label: c.nav.impact, id: "/impact" },
+    { href: "/about", label: c.nav.about, id: "/about" },
+    { href: "/contact", label: c.nav.contact, id: "/contact" },
   ];
 
   const current = LANG_LABELS[lang];
@@ -54,54 +59,68 @@ export function Navbar() {
   return (
     <header
       className={cn(
-        "fixed inset-x-0 top-0 z-50 transition-all duration-300",
+        "fixed inset-x-0 top-0 z-50 transition-all duration-300 backdrop-blur-xl",
         scrolled || mobileMenuOpen
-          ? "border-b border-border bg-white/85 py-2.5 backdrop-blur-md shadow-[0_2px_20px_rgba(17,24,39,.05)]"
-          : "border-b border-transparent bg-white/30 py-4 backdrop-blur-sm",
+          ? "border-b border-slate-200 dark:border-slate-800 bg-white/95 dark:bg-slate-950/95 py-3 shadow-lg"
+          : "border-b border-transparent bg-white/50 dark:bg-slate-950/30 py-4",
       )}
     >
-      <nav className="section-shell flex items-center justify-between gap-4">
-        <a href="#hero" className="flex items-center">
+      <nav className="section-shell flex items-center justify-between gap-8">
+        {/* Logo */}
+        <a href="#hero" className="flex-shrink-0 transition-transform hover:scale-105">
           <Image
-            src="/logo.png"
-            alt="FAYAMA AI Logo"
+            src="/images/logo.png"
+            alt="FAYAMA AI"
             width={120}
             height={80}
             priority
             className="h-auto w-auto"
-            style={{ maxHeight: "60px" }}
+            style={{ maxHeight: "48px" }}
           />
         </a>
 
-        <ul className="hidden items-center gap-7 lg:flex">
+        {/* Nav Links - Desktop */}
+        <ul className="hidden items-center gap-8 lg:flex flex-1 justify-center">
           {links.map((l) => (
             <li key={l.href}>
-              <a
+              <Link
                 href={l.href}
-                className="text-[0.8rem] font-medium uppercase tracking-[0.05em] text-muted-foreground transition-colors hover:text-brand"
+                className={cn(
+                  "text-sm font-semibold uppercase tracking-wider relative group transition-all duration-200",
+                  pathname === l.href
+                    ? "text-brand"
+                    : "text-slate-600 dark:text-slate-300 hover:text-brand"
+                )}
               >
                 {l.label}
-              </a>
+                <span 
+                  className={cn(
+                    "absolute bottom-[-4px] left-0 h-[2px] bg-gradient-to-r from-brand to-gold transition-all duration-300",
+                    pathname === l.href ? "w-full" : "w-0 group-hover:w-full"
+                  )} 
+                />
+              </Link>
             </li>
           ))}
         </ul>
 
-        <div className="flex items-center gap-3">
-          {/* Language dropdown */}
+        {/* Right Section: Language + CTA */}
+        <div className="flex items-center gap-4 ml-auto">
+          {/* Language Dropdown - Premium */}
           <div ref={dropdownRef} className="relative">
             <button
               onClick={() => setOpen((v) => !v)}
               className={cn(
-                "flex items-center gap-1.5 rounded-full border px-3 py-1.5 text-xs font-semibold transition-colors",
+                "flex items-center gap-1.5 rounded-lg border px-3.5 py-2 text-xs font-semibold transition-all duration-200",
                 scrolled || mobileMenuOpen
-                  ? "border-border bg-white/80 text-foreground hover:bg-brand-50 hover:border-brand/30"
-                  : "border-white/30 bg-white/20 text-white hover:bg-white/30",
+                  ? "border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-slate-50 hover:border-brand hover:bg-emerald-50 dark:hover:bg-slate-700"
+                  : "border-white/30 dark:border-slate-700/50 bg-white/20 dark:bg-white/5 text-slate-900 dark:text-white hover:bg-white/30 dark:hover:bg-white/10",
               )}
               aria-haspopup="listbox"
               aria-expanded={open}
             >
               <Globe className="size-3 opacity-70" />
-              <span>{current.flag} {current.label}</span>
+              <span>{current.label}</span>
               <ChevronDown className={cn("size-3 transition-transform", open && "rotate-180")} />
             </button>
 
@@ -124,7 +143,6 @@ export function Navbar() {
                           : "text-foreground hover:bg-muted",
                       )}
                     >
-                      <span className="text-base leading-none">{meta.flag}</span>
                       <span className="flex flex-col">
                         <span className="font-semibold">{meta.label}</span>
                         <span className="text-[0.68rem] text-muted-foreground">{meta.native}</span>
@@ -169,13 +187,16 @@ export function Navbar() {
           <ul className="flex flex-col py-4 px-6 gap-4">
             {links.map((l) => (
               <li key={l.href}>
-                <a
+                <Link
                   href={l.href}
                   onClick={() => setMobileMenuOpen(false)}
-                  className="block text-sm font-semibold uppercase tracking-wider text-muted-foreground hover:text-brand py-1.5 transition-colors"
+                  className={cn(
+                    "block text-sm font-semibold uppercase tracking-wider py-1.5 transition-colors",
+                    pathname === l.href ? "text-brand" : "text-muted-foreground hover:text-brand"
+                  )}
                 >
                   {l.label}
-                </a>
+                </Link>
               </li>
             ))}
             <li className="mt-2 border-t border-border pt-4">

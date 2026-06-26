@@ -1,6 +1,7 @@
 import { Navbar } from "@/components/sections/navbar";
 import { Hero } from "@/components/sections/hero";
-import { EcosystemHub } from "@/components/sections/ecosystem-hub";
+import { ChallengeSection } from "@/components/sections/challenge-section";
+import { AcronymBand } from "@/components/sections/acronym-band";
 import { Footer } from "@/components/sections/footer";
 import { IntroOverlay } from "@/components/ui/intro-overlay";
 
@@ -11,7 +12,12 @@ export default function Home() {
       <Navbar />
       <main className="flex-1">
         <Hero />
-        <EcosystemHub />
+        <ChallengeSection />
+        <section className="bg-sand py-24 overflow-hidden">
+          <div className="section-shell">
+            <AcronymBand />
+          </div>
+        </section>
       </main>
       <Footer />
     </>

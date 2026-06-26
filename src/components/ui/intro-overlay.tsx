@@ -3,22 +3,24 @@
 import { useEffect, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import Image from "next/image";
+import { useContent } from "@/lib/i18n";
 
 export function IntroOverlay() {
   const [phase, setPhase] = useState<"logo" | "text" | "closing" | "done">("logo");
+  const c = useContent();
 
   useEffect(() => {
     // Only show once per session
     if (sessionStorage.getItem("intro-seen")) {
-      setPhase("done");
-      return;
+      const t0 = setTimeout(() => setPhase("done"), 0);
+      return () => clearTimeout(t0);
     }
-    const t1 = setTimeout(() => setPhase("text"),    2400);
-    const t2 = setTimeout(() => setPhase("closing"), 4400);
+    const t1 = setTimeout(() => setPhase("text"),    800);
+    const t2 = setTimeout(() => setPhase("closing"), 1600);
     const t3 = setTimeout(() => {
       setPhase("done");
       sessionStorage.setItem("intro-seen", "1");
-    }, 6000);
+    }, 2500);
     return () => { clearTimeout(t1); clearTimeout(t2); clearTimeout(t3); };
   }, []);
 
@@ -66,7 +68,7 @@ export function IntroOverlay() {
             >
               <div style={{ filter: "drop-shadow(0 20px 40px rgba(27,94,32,.18))" }}>
                 <Image
-                  src="/logo.png"
+                  src="/images/logo.png"
                   alt="FAYAMA AI"
                   width={220}
                   height={220}
@@ -96,7 +98,7 @@ export function IntroOverlay() {
                 transition={{ duration: 0.5, ease: "easeOut" }}
               >
                 <Image
-                  src="/logo.png"
+                  src="/images/logo.png"
                   alt="FAYAMA AI"
                   width={140}
                   height={140}
@@ -146,7 +148,7 @@ export function IntroOverlay() {
                 animate={{ scale: 1, opacity: 1 }}
                 transition={{ duration: 0.6, ease: "easeOut" }}
               >
-                Intelligence for a Food-Secure Africa
+                {c.footer.tagline}
               </motion.p>
               <motion.div
                 className="h-0.5 bg-brand-300 rounded-full"

@@ -1,36 +1,40 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# FAYAMA.AI
 
-## Getting Started
+FAYAMA.AI est un site web professionnel et multilingue (Français, Anglais, Wolof, Espagnol, Portugais, Swahili) conçu pour présenter les technologies de sécurité alimentaire et d'agriculture intelligente développées par FAYAMA.
 
-First, run the development server:
+## Fonctionnalités
+
+- **Multilingue** : Support complet de six langues (EN, FR, WO, ES, PT, SW).
+- **Acroynme FAYAMA Dynamique** : Bandeau défilant présentant les valeurs clés de la marque (Food, Agriculture, Yield, Access, Mapping, Action).
+- **Design Moderne & Réaliste** : Visuels de haute qualité intégrés sur fond noir studio pour un rendu professionnel.
+- **Optimisation** : Exporté entièrement au format statique pour un chargement rapide et une compatibilité maximale avec les hébergements web classiques (comme Hostinger).
+
+## Technologies Utilisées
+
+- [Next.js](https://nextjs.org/) (Version 16.x)
+- React
+- Tailwind CSS
+- TypeScript
+
+## Déploiement Local
+
+Pour lancer le serveur de développement local :
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Ouvrez [http://localhost:3000](http://localhost:3000) dans votre navigateur pour voir le site.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Compilation et Export Statique
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Pour compiler le site sous forme de pages HTML statiques (générées dans le dossier `/out`) :
 
-## Learn More
+```bash
+npm run build
+```
 
-To learn more about Next.js, take a look at the following resources:
+## Licence
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Ce projet est sous licence MIT. Voir le fichier [LICENSE](./LICENSE) pour plus de détails.

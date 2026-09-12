@@ -221,7 +221,7 @@ export function SenegalMap({ currentLang = "fr" }: SenegalMapProps) {
           <div className="animate-in fade-in slide-in-from-bottom-2">
             <h4 className="font-semibold text-white text-[13px] mb-1 flex items-center gap-1.5">
               <span className="size-2 rounded-full bg-gold" />
-              Hub {hoveredHub.name} — <span className="text-gold font-normal">{hoveredHub.role}</span>
+              Hub {hoveredHub.name} : <span className="text-gold font-normal">{hoveredHub.role}</span>
             </h4>
             <p className="text-white/70">{hoveredHub.desc[langKey]}</p>
           </div>

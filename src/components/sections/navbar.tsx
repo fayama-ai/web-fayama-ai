@@ -154,13 +154,6 @@ export function Navbar() {
             )}
           </div>
 
-          <a
-            href="#contact"
-            className="hidden rounded-full bg-brand px-4 py-2 text-[0.8rem] font-semibold text-white transition-all hover:-translate-y-0.5 hover:bg-brand-600 sm:inline-block"
-          >
-            {c.nav.cta}
-          </a>
-
           {/* Mobile menu button */}
           <button
             onClick={() => setMobileMenuOpen((v) => !v)}
@@ -200,13 +193,6 @@ export function Navbar() {
               </li>
             ))}
             <li className="mt-2 border-t border-border pt-4">
-              <a
-                href="#contact"
-                onClick={() => setMobileMenuOpen(false)}
-                className="flex w-full items-center justify-center rounded-full bg-brand px-4 py-3 text-sm font-semibold text-white transition-all hover:bg-brand-600"
-              >
-                {c.nav.cta}
-              </a>
             </li>
           </ul>
         </div>

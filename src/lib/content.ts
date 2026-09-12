@@ -458,7 +458,7 @@ export const CONTENT: Record<Lang, SiteContent> = {
       },
       cta: {
         title: "Ready to Build With Us?",
-        body: "Whether you're a government, NGO, investor, or researcher — join the FAYAMA.AI ecosystem."
+        body: "Whether you're a government, NGO, investor, or researcher: join the FAYAMA.AI ecosystem."
       }
     },
     insights: {
@@ -499,8 +499,6 @@ export const CONTENT: Record<Lang, SiteContent> = {
       info: [
         { label: "HQ", value: "Dakar, Senegal" },
         { label: "Email", value: "contact@fayama.ai" },
-        { label: "Web", value: "fayama.ai" },
-        { label: "LinkedIn", value: "/company/fayamaai" },
       ],
       fname: "First Name",
       lname: "Last Name",
@@ -588,7 +586,7 @@ export const CONTENT: Record<Lang, SiteContent> = {
       letters: [
         {
           char: "F",
-          word: "Nourriture (Food)",
+          word: "Food (Nourriture)",
           full: "Intelligence de la Sécurité Alimentaire",
           desc: "Nous mobilisons l'IA pour cartographier, prédire et combattre l'insécurité alimentaire, du suivi des cultures en temps réel aux alertes précoces qui transforment la donnée en décisions vitales.",
         },
@@ -600,19 +598,19 @@ export const CONTENT: Record<Lang, SiteContent> = {
         },
         {
           char: "Y",
-          word: "Rendement (Yield)",
+          word: "Yield (Rendement)",
           full: "Optimisation des Rendements & Analytique",
           desc: "Des modèles prédictifs et l'imagerie satellite maximisent les rendements avec des recommandations à l'échelle de la parcelle, produire plus avec moins, malgré l'incertitude climatique.",
         },
         {
           char: "A",
-          word: "Accès (Access)",
+          word: "Access (Accès)",
           full: "Accès & Équité",
           desc: "La vraie sécurité alimentaire exige un accès équitable aux ressources, aux marchés et à la finance. Nous concevons des solutions inclusives priorisant femmes, jeunes et communautés rurales.",
         },
         {
           char: "M",
-          word: "Cartographie (Mapping)",
+          word: "Mapping (Cartographie)",
           full: "Cartographie de la Pauvreté & Vulnérabilité",
           desc: "Grâce à l'IA géospatiale et aux données satellite, nous bâtissons des cartes de pauvreté à haute résolution pour cibler les interventions avec une précision chirurgicale.",
         },
@@ -863,7 +861,7 @@ export const CONTENT: Record<Lang, SiteContent> = {
       },
       cta: {
         title: "Prêt à bâtir avec nous ?",
-        body: "Que vous soyez gouvernement, ONG, investisseur ou chercheur — rejoignez l'écosystème FAYAMA.AI."
+        body: "Que vous soyez gouvernement, ONG, investisseur ou chercheur : rejoignez l'écosystème FAYAMA.AI."
       }
     },
     insights: {
@@ -905,8 +903,6 @@ export const CONTENT: Record<Lang, SiteContent> = {
       info: [
         { label: "Siège", value: "Dakar, Sénégal" },
         { label: "Email", value: "contact@fayama.ai" },
-        { label: "Web", value: "fayama.ai" },
-        { label: "LinkedIn", value: "/company/fayamaai" },
       ],
       fname: "Prénom",
       lname: "Nom",
@@ -995,37 +991,37 @@ export const CONTENT: Record<Lang, SiteContent> = {
       letters: [
         {
           char: "F",
-          word: "Ñàmbi (Food)",
+          word: "Food (Ñàmbi)",
           full: "Karangug Dund gu and ak IA",
           desc: "Dañuy jëfandikoo IA ngir xam, wone ak xeex ñak karangug dund ci gox yi ci Afrik, du suivi des cultures en temps réel ba ci joxe xibaar laata xiif di jot.",
         },
         {
           char: "A",
-          word: "Agriculture",
+          word: "Agriculture (Mbay)",
           full: "Sopp mbay mi",
           desc: "Dañuy dimbali baykat yu ndaw yi ak xibaar yi and ak IA ngir mbay gu and ak jawwu ji, alal gox yi ak jokkoo ak ja mi.",
         },
         {
           char: "Y",
-          word: "Dëkkal (Yield)",
+          word: "Yield (Dëkkal)",
           full: "Yokk meññent yi",
           desc: "Sistem yi and ak satellite dañuy yokk meññent yi ak joxe ndigal ngir baykat yi bay bu baax te jëfandikoo néewi alal ci jawwu yu soppiku.",
         },
         {
           char: "A",
-          word: "Jooy (Access)",
+          word: "Access (Jooy)",
           full: "Jokkoo ak Yamoo",
           desc: "Karangug dund gu wóor dafay sàaku yamoo alal yi ak ja mi. Dañuy def safara yu and ak jigéen ñi, ndaw yi ak gox yu sori yi.",
         },
         {
           char: "M",
-          word: "Carte (Mapping)",
+          word: "Mapping (Carte)",
           full: "Wone ñak ak jafe-jafe",
           desc: "Ak satellite ak IA géospatiale, dañuy def nataalu ñak bu mucc ayub ngir nguur yi ak ONG yi mën a dimbali ñi ko gën a yelloo.",
         },
         {
           char: "A",
-          word: "Action",
+          word: "Action (Jëf)",
           full: "Xibaar yu and ak jëf",
           desc: "Xibaar bu andul ak jëf amul solo. FAYAMA.AI dafay soppi xibaar yi ngir def ko nataalu liggéey ak ndigal ngir décideurs yi ci Afrik.",
         },
@@ -1270,8 +1266,6 @@ export const CONTENT: Record<Lang, SiteContent> = {
       info: [
         { label: "HQ", value: "Dakar, Senegaal" },
         { label: "Email", value: "contact@fayama.ai" },
-        { label: "Web", value: "fayama.ai" },
-        { label: "LinkedIn", value: "/company/fayamaai" },
       ],
       fname: "Prénom",
       lname: "Nom",
@@ -1360,37 +1354,37 @@ export const CONTENT: Record<Lang, SiteContent> = {
       letters: [
         {
           char: "F",
-          word: "Alimentación (Food)",
+          word: "Food (Alimentación)",
           full: "Inteligencia de Seguridad Alimentaria",
           desc: "Aprovechamos la IA para mapear, predecir y abordar la inseguridad alimentaria en las comunidades africanas, desde el monitoreo de cultivos en tiempo real hasta alertas tempranas de hambrunas.",
         },
         {
           char: "A",
-          word: "Agriculture",
+          word: "Agriculture (Agricultura)",
           full: "Transformación Agrícola",
           desc: "Empoderamos a los pequeños agricultores con asesoramiento agronómico basado en IA, prácticas agrícolas climáticamente inteligentes, insumos de precisión y acceso al mercado.",
         },
         {
           char: "Y",
-          word: "Rendimiento (Yield)",
+          word: "Yield (Rendimiento)",
           full: "Optimización de Rendimiento y Analítica",
           desc: "Modelos predictivos e imágenes satelitales maximizan los rendimientos con recomendaciones a nivel de parcela, produciendo más con menos bajo incertidumbre climática.",
         },
         {
           char: "A",
-          word: "Acceso (Access)",
+          word: "Access (Acceso)",
           full: "Acceso y Equidad",
           desc: "La verdadera seguridad alimentaria exige un acceso equitativo a recursos, mercados y finanzas. Diseñamos soluciones inclusivas priorizando a mujeres, jóvenes y zonas rurales.",
         },
         {
           char: "M",
-          word: "Mapeo (Mapping)",
+          word: "Mapping (Mapeo)",
           full: "Mapeo de Pobreza y Vulnerabilidad",
           desc: "Utilizando IA geoespacial y datos satelitales, construimos mapas de pobreza de alta resolución, permitiendo a gobiernos y ONG dirigir intervenciones con precisión quirúrgica.",
         },
         {
           char: "A",
-          word: "Action",
+          word: "Action (Acción)",
           full: "Inteligencia Acciónable",
           desc: "Los datos sin acción no tienen sentido. FAYAMA.AI convierte resultados complejos en paneles claros, resúmenes de políticas y herramientas de campo.",
         },
@@ -1636,8 +1630,6 @@ export const CONTENT: Record<Lang, SiteContent> = {
       info: [
         { label: "Sede", value: "Dakar, Senegal" },
         { label: "Email", value: "contact@fayama.ai" },
-        { label: "Web", value: "fayama.ai" },
-        { label: "LinkedIn", value: "/company/fayamaai" },
       ],
       fname: "Nombre",
       lname: "Apellido",
@@ -1726,37 +1718,37 @@ export const CONTENT: Record<Lang, SiteContent> = {
       letters: [
         {
           char: "F",
-          word: "Alimentação (Food)",
+          word: "Food (Alimentação)",
           full: "Inteligência de Segurança Alimentar",
           desc: "Aproveitamos a IA para mapear, prever e combater a insegurança alimentar nas comunidades africanas, do monitoramento em tempo real a alertas precoces.",
         },
         {
           char: "A",
-          word: "Agriculture",
+          word: "Agriculture (Agricultura)",
           full: "Transformação Agrícola",
           desc: "Capacitamos os pequenos agricultores com consultoria agronómica baseada em IA, práticas inteligentes para o clima, insumos de precisão e acesso ao mercado.",
         },
         {
           char: "Y",
-          word: "Rendimento (Yield)",
+          word: "Yield (Rendimento)",
           full: "Otimização de Rendimento e Analítica",
           desc: "Modelos preditivos e imagens de satélite maximizam a produtividade com recomendações ao nível da parcela, produzindo mais com menos.",
         },
         {
           char: "A",
-          word: "Acesso (Access)",
+          word: "Access (Acesso)",
           full: "Acesso e Equidade",
           desc: "A verdadeira segurança alimentar exige acesso equitativo a recursos, mercados e finanças. Desenvolvemos soluções inclusivas focadas em mulheres, jovens e zonas rurais.",
         },
         {
           char: "M",
-          word: "Mapeamento (Mapping)",
+          word: "Mapping (Mapeamento)",
           full: "Mapeamento da Pobreza e Vulnerabilidade",
           desc: "Usando IA geoespacial e dados de satélite, construímos mapas de pobreza de alta resolução para direcionar intervenções com precisão cirúrgica.",
         },
         {
           char: "A",
-          word: "Action",
+          word: "Action (Ação)",
           full: "Inteligência Prática",
           desc: "Dados sem ação são insignificantes. A FAYAMA.AI converte dados complexos em painéis claros, relatórios de políticas e ferramentas de campo.",
         },
@@ -2001,8 +1993,6 @@ export const CONTENT: Record<Lang, SiteContent> = {
       info: [
         { label: "Sede", value: "Dakar, Senegal" },
         { label: "Email", value: "contact@fayama.ai" },
-        { label: "Web", value: "fayama.ai" },
-        { label: "LinkedIn", value: "/company/fayamaai" },
       ],
       fname: "Nome",
       lname: "Apelido",
@@ -2091,37 +2081,37 @@ export const CONTENT: Record<Lang, SiteContent> = {
       letters: [
         {
           char: "F",
-          word: "Chakula (Food)",
+          word: "Food (Chakula)",
           full: "Ujasusi wa Usalama wa Chakula",
           desc: "Tunatumia AI kupanga, kutabiri na kushughulikia uhaba wa chakula katika jamii za Afrika, kuanzia ufuatiliaji wa mazao hadi tahadhari za njaa.",
         },
         {
           char: "A",
-          word: "Agriculture",
+          word: "Agriculture (Kilimo)",
           full: "Ubadilishaji wa Kilimo",
           desc: "Tunawawezesha wakulima wadogo kwa ushauri wa kilimo unaoendeshwa na AI, kilimo kinachostahimili tabianchi, pembejeo za usahihi na masoko.",
         },
         {
           char: "Y",
-          word: "Mavuno (Yield)",
+          word: "Yield (Mavuno)",
           full: "Uboreshaji wa Mavuno na Uchambuzi",
           desc: "Mifano ya utabiri na picha za satelaiti huongeza mavuno kwa mapendekezo ya kiwango cha shamba, kuzalisha zaidi kwa kutumia kidogo.",
         },
         {
           char: "A",
-          word: "Ufikiaji (Access)",
+          word: "Access (Ufikiaji)",
           full: "Upatikanaji na Usawa",
           desc: "Usalama wa kweli wa chakula unahitaji upatikanaji sawa wa rasilimali, masoko na fedha. Tunabuni suluhisho jumuishi kwa wanawake na vijana.",
         },
         {
           char: "M",
-          word: "Ramani (Mapping)",
+          word: "Mapping (Ramani)",
           full: "Ramani ya Umaskini na Umasikini",
           desc: "Kutumia AI ya kijiografia na data ya satelaiti, tunatengeneza ramani za umaskini za azimio la juu ili kulenga hatua kwa usahihi.",
         },
         {
           char: "A",
-          word: "Action",
+          word: "Action (Hatua)",
           full: "Ujasusi Unaoweza Kufanyiwa Kazi",
           desc: "Data bila hatua haina maana. FAYAMA.AI inabadilisha matokeo magumu kuwa dashibodi wazi, muhtasari wa sera na zana za nyanjani.",
         },
@@ -2367,7 +2357,6 @@ export const CONTENT: Record<Lang, SiteContent> = {
         { label: "Makao Makuu", value: "Dakar, Senegal" },
         { label: "Barua Pepe", value: "contact@fayama.ai" },
         { label: "Tovuti", value: "fayama.ai" },
-        { label: "LinkedIn", value: "/company/fayamaai" },
       ],
       fname: "Jina la Kwanza",
       lname: "Jina la Mwisho",

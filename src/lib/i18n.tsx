@@ -22,24 +22,16 @@ const LanguageContext = createContext<LanguageContextValue | null>(null);
 const STORAGE_KEY = "fayama_lang";
 
 export function LanguageProvider({ children }: { children: ReactNode }) {
-  const [lang, setLangState] = useState<Lang>("en");
-
-  // Restore saved choice or detect the browser language on mount.
-  useEffect(() => {
-    let initial: Lang | null = null;
+  const [lang, setLangState] = useState<Lang>(() => {
+    // Read synchronously on first render (client only) to avoid EN flash.
+    if (typeof window === "undefined") return "en";
     try {
       const saved = localStorage.getItem(STORAGE_KEY) as Lang | null;
-      if (saved && CONTENT[saved]) initial = saved;
-    } catch {
-      /* ignore */
-    }
-    if (!initial) {
-      const nav = (navigator.language || "en").slice(0, 2).toLowerCase();
-      if (nav in CONTENT) initial = nav as Lang;
-    }
-    // eslint-disable-next-line react-hooks/set-state-in-effect
-    if (initial) setLangState(initial);
-  }, []);
+      if (saved && CONTENT[saved]) return saved;
+    } catch { /* ignore */ }
+    const nav = (navigator.language || "en").slice(0, 2).toLowerCase();
+    return (nav in CONTENT ? nav : "en") as Lang;
+  });
 
   // Keep <html lang> and storage in sync.
   useEffect(() => {

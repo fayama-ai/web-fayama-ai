@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import { useRef, useCallback } from "react";
 import { useLanguage } from "@/lib/i18n";
 
 // Realistic images mapped to each FAYAMA letter, in order.
@@ -17,6 +18,40 @@ const LETTER_IMAGES = [
 export function AcronymBand() {
   const { c } = useLanguage();
   const letters = c.acronym.letters;
+  const outerRef = useRef<HTMLDivElement>(null);
+  const trackRef = useRef<HTMLDivElement>(null);
+  const isDragging = useRef(false);
+  const startX = useRef(0);
+  const scrollLeft = useRef(0);
+
+  const pauseTrack = () => {
+    if (trackRef.current) trackRef.current.style.animationPlayState = "paused";
+  };
+  const resumeTrack = () => {
+    if (trackRef.current) trackRef.current.style.animationPlayState = "running";
+  };
+
+  const onMouseDown = useCallback((e: React.MouseEvent) => {
+    isDragging.current = true;
+    startX.current = e.pageX - (outerRef.current?.offsetLeft ?? 0);
+    scrollLeft.current = outerRef.current?.scrollLeft ?? 0;
+    if (outerRef.current) outerRef.current.style.cursor = "grabbing";
+    pauseTrack();
+  }, []);
+
+  const onMouseUp = useCallback(() => {
+    isDragging.current = false;
+    if (outerRef.current) outerRef.current.style.cursor = "grab";
+    resumeTrack();
+  }, []);
+
+  const onMouseMove = useCallback((e: React.MouseEvent) => {
+    if (!isDragging.current || !outerRef.current) return;
+    e.preventDefault();
+    const x = e.pageX - outerRef.current.offsetLeft;
+    const walk = (x - startX.current) * 1.5;
+    outerRef.current.scrollLeft = scrollLeft.current - walk;
+  }, []);
 
   return (
     <div>
@@ -28,9 +63,16 @@ export function AcronymBand() {
         {c.acronym.sub}
       </p>
 
-      {/* Auto-scrolling marquee band */}
-      <div className="mt-8 overflow-hidden">
-        <div className="flex w-max animate-marquee gap-5 hover:[animation-play-state:paused] pb-6">
+      {/* Scrollable band — auto-scroll + drag to scroll manually */}
+      <div
+        ref={outerRef}
+        className="mt-8 overflow-x-auto cursor-grab select-none [&::-webkit-scrollbar]:hidden [-ms-overflow-style:none] [scrollbar-width:none]"
+        onMouseDown={onMouseDown}
+        onMouseUp={onMouseUp}
+        onMouseLeave={onMouseUp}
+        onMouseMove={onMouseMove}
+      >
+        <div ref={trackRef} className="flex w-max animate-marquee gap-5 pb-6">
           {[...letters, ...letters].map((l, i) => {
             const index = i % letters.length;
             const img = LETTER_IMAGES[index % LETTER_IMAGES.length];
@@ -83,3 +125,4 @@ export function AcronymBand() {
     </div>
   );
 }
+

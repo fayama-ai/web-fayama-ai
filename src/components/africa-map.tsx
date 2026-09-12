@@ -452,7 +452,7 @@ export function AfricaMap({ currentLang = "fr" }: AfricaMapProps) {
                           country.tier === "active" ? "bg-green-400" :
                           country.tier === "pilot" ? "bg-teal-400" : "bg-amber-400"
                         }`} />
-                        {country.name[lang]} — <span className={theme.text}>{country.status[lang]}</span>
+                        {country.name[lang]} : <span className={theme.text}>{country.status[lang]}</span>
                       </h3>
                       
                       <p className="mt-2 text-xs leading-relaxed text-white/70">

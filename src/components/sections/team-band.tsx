@@ -54,7 +54,7 @@ export function TeamBand() {
       <style jsx>{`
         .team-track {
           /* Slower than the acronym band (38s) for a calmer feel. */
-          animation: team-scroll 60s linear infinite;
+          animation: team-scroll 20s linear infinite;
         }
         .team-band:hover .team-track {
           animation-play-state: paused;

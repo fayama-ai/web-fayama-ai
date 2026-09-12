@@ -84,17 +84,11 @@ export function Hero() {
 
           <div className="mt-9 flex flex-wrap gap-3">
             <a
-              href="#solutions"
+              href="/solutions"
               className="group inline-flex items-center gap-2 rounded-full bg-brand px-6 py-3.5 font-semibold text-white transition-colors hover:bg-brand-600"
             >
               {c.hero.cta1}
               <ArrowRight className="size-4" />
-            </a>
-            <a
-              href="#contact"
-              className="inline-flex items-center rounded-full border border-white bg-transparent px-6 py-3.5 font-semibold text-white transition-colors hover:bg-white hover:text-black"
-            >
-              {c.hero.cta2}
             </a>
           </div>
         </div>

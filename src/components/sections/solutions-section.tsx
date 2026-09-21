@@ -5,7 +5,20 @@ import { useContent } from "@/lib/i18n";
 import { ICONS } from "@/components/icon-map";
 import { Reveal } from "@/components/reveal";
 
-const SOLUTION_ACCENT = ["bg-brand", "bg-gold", "bg-[#8D6E63]", "bg-brand-500"];
+const SOLUTION_ACCENT = [
+  "bg-brand", "bg-gold", "bg-[#8D6E63]", "bg-brand-500",
+  "bg-blue-600", "bg-green-600", "bg-amber-600",
+];
+
+const PILLAR_IMAGES = [
+  "https://images.unsplash.com/photo-1500382017468-9049fed747ef?q=80&w=150&h=150&auto=format&fit=crop",
+  "/images/insight_poverty_targeting.png",
+  "/images/fayama_hero_experts.png",
+  "https://images.unsplash.com/photo-1542838132-92c53300491e?q=80&w=150&h=150&auto=format&fit=crop",
+  "/images/insight_flood_mapping.jpg",
+  "/images/insight_carbon_credits.jpg",
+  "/images/insight_indigenous_knowledge.jpg",
+];
 
 export function SolutionsSection() {
   const c = useContent();
@@ -26,12 +39,8 @@ export function SolutionsSection() {
 
         <div className="mt-10 grid gap-5 sm:grid-cols-2">
           {c.solutions.pillars.map((p, i) => {
-            const iconImgs = [
-              "https://images.unsplash.com/photo-1500382017468-9049fed747ef?q=80&w=150&h=150&auto=format&fit=crop", // Food security
-              "/images/insight_poverty_targeting.png", // Poverty
-              "/images/fayama_hero_experts.png", // AI Advice
-              "https://images.unsplash.com/photo-1542838132-92c53300491e?q=80&w=150&h=150&auto=format&fit=crop", // Market
-            ];
+            const accent = SOLUTION_ACCENT[i % SOLUTION_ACCENT.length];
+            const img = PILLAR_IMAGES[i] ?? PILLAR_IMAGES[0];
             return (
               <Reveal
                 key={i}
@@ -39,10 +48,10 @@ export function SolutionsSection() {
                 className="group relative overflow-hidden rounded-2xl border border-border bg-sand p-7 transition-all hover:-translate-y-1 hover:shadow-[0_16px_44px_rgba(0,0,0,.08)]"
               >
                 <span
-                  className={`absolute inset-x-0 top-0 h-[3px] origin-left scale-x-0 transition-transform duration-300 group-hover:scale-x-100 ${SOLUTION_ACCENT[i]}`}
+                  className={`absolute inset-x-0 top-0 h-[3px] origin-left scale-x-0 transition-transform duration-300 group-hover:scale-x-100 ${accent}`}
                 />
                 <div className="mb-5 relative size-14 overflow-hidden rounded-full border-2 border-brand/20">
-                  <Image src={iconImgs[i]} alt={p.title} fill className="object-cover" />
+                  <Image src={img} alt={p.title} fill className="object-cover" />
                 </div>
                 <h3 className="font-heading text-lg font-bold text-earth">{p.title}</h3>
                 <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{p.desc}</p>

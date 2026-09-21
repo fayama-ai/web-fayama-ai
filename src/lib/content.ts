@@ -245,6 +245,21 @@ export const CONTENT: Record<Lang, SiteContent> = {
           title: "Market Intelligence Platform",
           desc: "Price forecasting, value-chain analytics, buyer-seller matching and export-opportunity discovery connecting farmers to premium markets.",
         },
+        {
+          icon: "waves",
+          title: "Flood & Climate Risk Mapping",
+          desc: "Real-time satellite flood detection, inundation zone mapping and 72-hour early-warning alerts for governments and humanitarian agencies across West Africa.",
+        },
+        {
+          icon: "leaf",
+          title: "Carbon Credits for Farmers",
+          desc: "AI-powered carbon accounting for smallholder farmers — measuring sequestration, generating verified credits and connecting cooperatives to international climate finance.",
+        },
+        {
+          icon: "bookOpen",
+          title: "AI + Traditional African Knowledge",
+          desc: "We digitize centuries of indigenous farming wisdom — soil reading, intercropping, seasonal signals — and integrate it into our models to build AI that truly understands African land.",
+        },
       ],
     },
     impact: {
@@ -646,6 +661,21 @@ export const CONTENT: Record<Lang, SiteContent> = {
           icon: "lineChart",
           title: "Plateforme d'Intelligence de Marché",
           desc: "Prévision des prix, analyse des chaînes de valeur, mise en relation acheteurs-vendeurs et détection d'opportunités d'export vers des marchés premium.",
+        },
+        {
+          icon: "waves",
+          title: "Cartographie des Inondations et Risques Climatiques",
+          desc: "Détection satellite des inondations en temps réel, cartographie des zones à risque et alertes précoces 72h pour gouvernements et agences humanitaires en Afrique de l'Ouest.",
+        },
+        {
+          icon: "leaf",
+          title: "Crédits Carbone pour Agriculteurs",
+          desc: "Comptabilité carbone par IA pour petits exploitants : mesure de la séquestration, génération de crédits vérifiés et accès au financement climatique international pour les coopératives.",
+        },
+        {
+          icon: "bookOpen",
+          title: "IA + Savoirs Traditionnels Africains",
+          desc: "Nous numérisons des siècles de sagesse agricole ancestrale — lecture des sols, associations culturales, signaux saisonniers — et les intégrons dans nos modèles pour une IA qui comprend vraiment la terre africaine.",
         },
       ],
     },
@@ -1052,6 +1082,21 @@ export const CONTENT: Record<Lang, SiteContent> = {
           title: "Plateforme Ja mi",
           desc: "Wone njaaxum alal yi, jokkoo baykat yi ak jëndkat yi ngir ja gu baax.",
         },
+        {
+          icon: "waves",
+          title: "Nataalu Ndaw ak Jafe Jawwu",
+          desc: "Détection satellite ndaw mi ci jamono ji, nataalu gox yu jafandoo ak alarme 72h ngir nguur yi ak ONG yi ci Afrik bu Sowwu.",
+        },
+        {
+          icon: "leaf",
+          title: "Crédit Carbone ngir Baykat",
+          desc: "Comptabilité carbone ak IA ngir baykat yu ndaw yi, meññent carbone séquestrée, crédit vérifiée ak jokkoo ak financement climatique international.",
+        },
+        {
+          icon: "bookOpen",
+          title: "IA ak Xam-Xam Tradisiyoneel Afrik",
+          desc: "Dañuy digitaliseer xam-xam mbay mi bu yëgëleel si dëkk bi — leer suuf, andal cultures, wactaaney — ak intégrer ci sunu modèle yi ngir IA bi xam tay yoon suuf Afrik.",
+        },
       ],
     },
     impact: {
@@ -1414,6 +1459,21 @@ export const CONTENT: Record<Lang, SiteContent> = {
           icon: "lineChart",
           title: "Plataforma de Inteligencia de Mercado",
           desc: "Pronóstico de precios, análisis de cadenas de valor, emparejamiento de compradores-vendedores y descubrimiento de oportunidades de exportación.",
+        },
+        {
+          icon: "waves",
+          title: "Cartografía de Inundaciones y Riesgos Climáticos",
+          desc: "Detección satelital de inundaciones en tiempo real, mapeo de zonas de riesgo y alertas tempranas de 72h para gobiernos y agencias humanitarias en África Occidental.",
+        },
+        {
+          icon: "leaf",
+          title: "Créditos de Carbono para Agricultores",
+          desc: "Contabilidad de carbono por IA para pequeños agricultores: medición de la secuestración, generación de créditos verificados y acceso al financiamiento climático internacional.",
+        },
+        {
+          icon: "bookOpen",
+          title: "IA + Saberes Tradicionales Africanos",
+          desc: "Digitalizamos siglos de sabiduría agrícola ancestral — lectura de suelos, asociaciones de cultivos, señales estacionales — e integramos en nuestros modelos para una IA que comprende de verdad la tierra africana.",
         },
       ],
     },
@@ -1779,6 +1839,21 @@ export const CONTENT: Record<Lang, SiteContent> = {
           title: "Plataforma de Inteligência de Mercado",
           desc: "Previsão de preços, análise da cadeia de valor, correspondência de compradores-vendedores e descoberta de oportunidades de exportação.",
         },
+        {
+          icon: "waves",
+          title: "Mapeamento de Cheias e Riscos Climáticos",
+          desc: "Deteção por satélite de cheias em tempo real, mapeamento de zonas de risco e alertas precoces de 72h para governos e agências humanitárias na África Ocidental.",
+        },
+        {
+          icon: "leaf",
+          title: "Créditos de Carbono para Agricultores",
+          desc: "Contabilidade de carbono por IA para pequenos agricultores: medição da sequestração, geração de créditos verificados e acesso ao financiamento climático internacional.",
+        },
+        {
+          icon: "bookOpen",
+          title: "IA + Saberes Tradicionais Africanos",
+          desc: "Digitalizamos séculos de sabedoria agrícola ancestral — leitura de solos, consociações de culturas, sinais sazonais — e integramos nos nossos modelos para uma IA que verdadeiramente compreende a terra africana.",
+        },
       ],
     },
     impact: {
@@ -2141,6 +2216,21 @@ export const CONTENT: Record<Lang, SiteContent> = {
           icon: "lineChart",
           title: "Jukwaa la Maarifa ya Soko",
           desc: "Utabiri wa bei, uchambuzi wa mnyororo wa thamani, ulinganishaji wa wanunuzi na wauzaji na ugunduzi wa fursa za kuuza nje.",
+        },
+        {
+          icon: "waves",
+          title: "Kuainisha Mafuriko na Hatari za Tabianchi",
+          desc: "Ugunduzi wa mafuriko kwa satelaiti katika wakati halisi, ramani za maeneo hatarishi na tahadhari za masaa 72 kwa serikali na mashirika ya kibinadamu Afrika Magharibi.",
+        },
+        {
+          icon: "leaf",
+          title: "Mikopo ya Kaboni kwa Wakulima",
+          desc: "Uhasibu wa kaboni kwa AI kwa wakulima wadogo: kupima usekwestraji, kuzalisha mikopo iliyothibitishwa na kuunganisha vyama vya ushirika na fedha za hali ya hewa.",
+        },
+        {
+          icon: "bookOpen",
+          title: "AI + Maarifa ya Jadi ya Afrika",
+          desc: "Tunabadilisha kwa kidijitali karne nyingi za hekima ya kilimo cha jadi ya wahenga, na kuzijumuisha katika mifano yetu ili kujenga AI inayoelewa ardhi ya Afrika kweli kweli.",
         },
       ],
     },

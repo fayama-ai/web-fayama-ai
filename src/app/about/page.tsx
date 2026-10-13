@@ -30,30 +30,14 @@ export default function AboutPage() {
       <main className="flex-1">
 
         {/* ── Hero Section ──────────────────────────────────────────────── */}
-        <section className="relative overflow-hidden bg-earth pt-32 pb-20 text-white">
-          {/* Background layers */}
-          <div
-            aria-hidden
-            className="pointer-events-none absolute inset-0 opacity-[0.08] mix-blend-luminosity"
-            style={{
-              backgroundImage: "url('/images/fayama_hero_satellite.png')",
-              backgroundSize: "cover",
-              backgroundPosition: "center",
-            }}
-          />
-          <div
-            aria-hidden
-            className="pointer-events-none absolute inset-0"
-            style={{
-              background:
-                "radial-gradient(60% 80% at 15% 20%, rgba(27,94,32,0.35) 0%, transparent 60%), radial-gradient(50% 60% at 85% 80%, rgba(249,168,37,0.15) 0%, transparent 60%)",
-            }}
-          />
+        <section className="relative overflow-hidden bg-sand pt-32 pb-20 text-earth">
+          {/* Subtle decorative line at bottom */}
+          <div aria-hidden className="pointer-events-none absolute inset-x-0 bottom-0 h-px bg-border" />
 
           <div className="section-shell relative">
             <Link
               href="/"
-              className="mb-8 inline-flex items-center gap-2 text-sm font-semibold text-white/60 transition-colors hover:text-white"
+              className="mb-8 inline-flex items-center gap-2 text-sm font-semibold text-earth/50 transition-colors hover:text-earth"
             >
               <ArrowLeft className="size-4" />
               {c.about.hero.back}
@@ -63,13 +47,13 @@ export default function AboutPage() {
               <span className="eyebrow text-gold">
                 {c.about.hero.tag}
               </span>
-              <h1 className="mt-3 font-heading text-[clamp(2.2rem,5vw,3.8rem)] font-bold leading-[1.1]">
+              <h1 className="mt-3 font-heading text-[clamp(2.2rem,5vw,3.8rem)] font-bold leading-[1.1] text-earth">
                 {c.about.hero.title1}
                 <br />
-                <span className="text-brand-300">{c.about.hero.title2}</span>
+                <span className="text-brand">{c.about.hero.title2}</span>
               </h1>
               <div className="mx-auto my-6 h-[3px] w-14 rounded bg-gold" />
-              <p className="text-base leading-relaxed text-white/70">
+              <p className="text-base leading-relaxed text-slate-600">
                 {c.about.hero.body}
               </p>
             </div>
@@ -78,7 +62,7 @@ export default function AboutPage() {
 
         <section className="bg-white py-20">
           <div className="section-shell">
-            <div className="mx-auto max-w-4xl relative overflow-hidden rounded-3xl bg-earth p-10 text-white shadow-xl text-center">
+            <div className="mx-auto max-w-4xl relative overflow-hidden rounded-3xl bg-white border border-brand/20 p-10 text-earth shadow-md text-center">
               <div
                 aria-hidden
                 className="pointer-events-none absolute inset-0"
@@ -91,8 +75,8 @@ export default function AboutPage() {
                 <h2 className="font-heading text-3xl font-bold">
                   {c.about.story.title}
                 </h2>
-                <div className="mx-auto my-5 h-[2px] w-12 rounded bg-gold/60" />
-                <p className="text-lg leading-relaxed text-white/90">
+                <div className="mx-auto my-5 h-[2px] w-12 rounded bg-gold" />
+                <p className="text-lg leading-relaxed text-slate-600">
                   {c.about.story.body}
                 </p>
               </div>
@@ -238,7 +222,7 @@ export default function AboutPage() {
             </p>
             <div className="mt-8 flex flex-wrap items-center justify-center gap-4">
               <Link
-                href="/#contact"
+                href="/contact"
                 className="rounded-full bg-brand px-8 py-3.5 font-bold text-white transition-all hover:-translate-y-0.5 hover:bg-brand-600 hover:shadow-lg"
               >
                 {c.nav.cta}

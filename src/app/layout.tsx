@@ -24,7 +24,7 @@ export const metadata: Metadata = {
     template: "%s · FAYAMA.AI",
   },
   description:
-    "FAYAMA.AI delivers artificial intelligence for food security, poverty targeting and agricultural transformation across Africa. Built in Dakar, Senegal - for Africa, scaling globally.",
+    "FAYAMA.AI provides commune-level risk signals for anticipatory action on food security, built on satellite, climate and survey data. Based in Dakar, Senegal.",
   keywords: [
     "food security AI Africa",
     "agritech Senegal",
@@ -39,8 +39,23 @@ export const metadata: Metadata = {
     siteName: "FAYAMA.AI",
     title: "FAYAMA.AI - Intelligence for a Food-Secure Africa",
     description:
-      "AI for food security, poverty targeting and agriculture - built in Africa, for Africa, scaling globally from Senegal.",
+      "Commune-level risk signals for anticipatory action on food security. Based in Dakar, Senegal. Pilot phase.",
     locale: "en_US",
+    images: [
+      {
+        url: "/og-image.png",
+        width: 1200,
+        height: 630,
+        alt: "FAYAMA.AI, Intelligence for a Food-Secure Africa",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "FAYAMA.AI - Intelligence for a Food-Secure Africa",
+    description:
+      "Commune-level risk signals for anticipatory action on food security. Based in Dakar, Senegal.",
+    images: ["/og-image.png"],
   },
   icons: {
     icon: "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231B5E20'/%3E%3Ctext x='50%25' y='52%25' dominant-baseline='middle' text-anchor='middle' font-family='Georgia,serif' font-size='40' font-weight='900' fill='%23F9A825'%3EF%3C/text%3E%3C/svg%3E",

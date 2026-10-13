@@ -2,7 +2,7 @@
 
 import { useEffect, useRef } from "react";
 
-// Parses a value like "282M", "60%", "4,7 Md$" into a number + suffix and counts
+// Parses a value like "307M", "20.2%", "2,3 Md" into a number + suffix and counts
 // up from 0 when it scrolls into view. Respects prefers-reduced-motion and always
 // guarantees the correct final value (safety fallback).
 export function CountUp({ value }: { value: string }) {
@@ -12,11 +12,16 @@ export function CountUp({ value }: { value: string }) {
   const match = value.match(/^([\d.,]+)(.*)$/);
   const rawNum = match ? match[1] : value;
   const suffix = match ? match[2] : "";
-  const decimals = rawNum.includes(",") ? rawNum.split(",")[1].length : 0;
-  const target = parseFloat(rawNum.replace(",", "."));
+  // A lone "," or "." followed by 1-2 digits is a decimal mark ("20,2" / "20.2").
+  const decimalMatch = rawNum.match(/^\d+([.,])(\d{1,2})$/);
+  const sep = decimalMatch ? decimalMatch[1] : ",";
+  const decimals = decimalMatch ? decimalMatch[2].length : 0;
+  const target = decimalMatch
+    ? parseFloat(rawNum.replace(",", "."))
+    : parseFloat(rawNum.replace(/[.,]/g, ""));
   const parseable = !Number.isNaN(target);
 
-  const format = (n: number) => n.toFixed(decimals).replace(".", ",") + suffix;
+  const format = (n: number) => n.toFixed(decimals).replace(".", sep) + suffix;
   const finalText = parseable ? format(target) : value;
 
   useEffect(() => {
@@ -73,9 +78,11 @@ export function CountUp({ value }: { value: string }) {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [value]);
 
+  // Render the final value in the HTML itself (SEO, link previews, no-JS);
+  // the animation then starts from 0 once the element is on screen.
   return (
     <span ref={ref} className="tabular-nums">
-      {parseable ? format(0) : value}
+      {finalText}
     </span>
   );
 }

@@ -17,6 +17,8 @@ import {
   Activity,
   Network,
   Microscope,
+  UserCheck,
+  Stethoscope,
   type LucideIcon,
 } from "lucide-react";
 
@@ -39,4 +41,6 @@ export const ICONS: Record<string, LucideIcon> = {
   activity: Activity,
   network: Network,
   microscope: Microscope,
+  userCheck: UserCheck,
+  stethoscope: Stethoscope,
 };

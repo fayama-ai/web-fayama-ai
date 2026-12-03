@@ -241,6 +241,26 @@ export const CONTENT: Record<Lang, SiteContent> = {
           desc: "At the household and cooperative level, our models identify which farmers are most at risk under a given scenario — enabling precision targeting of aid, credit and advisory resources where they will have the greatest impact.",
         },
         {
+          icon: "userCheck",
+          title: "Agricultural Digital Identity",
+          desc: "Most smallholder farmers in Africa have no digital footprint — no profile, no history, no path to credit. FAYAMA builds a verified digital record for each farmer: GPS-mapped parcels, crop practices, cooperative membership, season history and preferred language — making FAYAMA the reference agricultural database for the region.",
+        },
+        {
+          icon: "stethoscope",
+          title: "Remote Agronomic Advisory",
+          desc: "When a farmer spots a problem on their crops, the nearest agronomist may be 50 km away. The farmer photographs the issue; our AI delivers a first diagnosis; a human agronomist validates; the response arrives in the farmer's own language. A field technician is dispatched when needed.",
+        },
+        {
+          icon: "userCheck",
+          title: "Agricultural Digital Identity",
+          desc: "Most smallholder farmers in Africa have no digital footprint. FAYAMA builds a verified record for each farmer: GPS-mapped parcels, crop practices, cooperative membership, season history and preferred language. This registry unlocks credit access, enables precise NGO targeting and gives governments an accurate map of real production capacity.",
+        },
+        {
+          icon: "stethoscope",
+          title: "Remote Agronomic Advisory",
+          desc: "When a farmer spots a problem on their crops, the nearest agronomist may be 50 km away. The farmer photographs the issue; our AI delivers a first diagnosis; a human agronomist validates and refines; the response arrives in the farmer's own language. A field technician is dispatched when needed.",
+        },
+        {
           icon: "satellite",
           title: "Intelligent Satellite Monitoring",
           desc: "FAYAMA continuously analyzes satellite data to give agricultural stakeholders a clear picture of what is happening across their production zones — early anomaly detection, pre-harvest yield projections and risk scoring by area.",
@@ -681,6 +701,16 @@ export const CONTENT: Record<Lang, SiteContent> = {
           icon: "microscope",
           title: "Micro-Simulations",
           desc: "Au niveau du ménage et de la coopérative, nos modèles identifient quels agriculteurs sont les plus exposés sous un scénario donné, permettant un ciblage précis de l'aide, du crédit et des ressources d'accompagnement là où l'impact sera le plus fort.",
+        },
+        {
+          icon: "userCheck",
+          title: "Identité Numérique Agricole",
+          desc: "La majorité des petits agriculteurs africains n'ont aucune empreinte numérique. FAYAMA construit un registre vérifié pour chaque agriculteur : parcelles géolocalisées, pratiques culturales, appartenance coopérative, historique des saisons et langue de communication. Ce registre ouvre l'accès au crédit, cible les programmes ONG et donne aux gouvernements une carte réelle de leur production.",
+        },
+        {
+          icon: "stethoscope",
+          title: "Conseil Agronomique à Distance",
+          desc: "Quand un agriculteur détecte un problème sur ses cultures, l'agronome le plus proche peut être à 50 km. L'agriculteur photographie le problème ; notre IA formule un premier diagnostic ; un agronome humain valide et affine ; la réponse arrive dans la langue de l'agriculteur. Un technicien est envoyé si nécessaire.",
         },
         {
           icon: "satellite",

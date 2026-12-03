@@ -42,9 +42,6 @@ export const metadata: Metadata = {
       "AI for food security, poverty targeting and agriculture - built in Africa, for Africa, scaling globally from Senegal.",
     locale: "en_US",
   },
-  icons: {
-    icon: "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231B5E20'/%3E%3Ctext x='50%25' y='52%25' dominant-baseline='middle' text-anchor='middle' font-family='Georgia,serif' font-size='40' font-weight='900' fill='%23F9A825'%3EF%3C/text%3E%3C/svg%3E",
-  },
 };
 
 export const viewport: Viewport = {

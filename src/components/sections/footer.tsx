@@ -1,6 +1,7 @@
 "use client";
 
 import { useContent } from "@/lib/i18n";
+import Image from "next/image";
 import Link from "next/link";
 
 export function Footer() {
@@ -18,11 +19,8 @@ export function Footer() {
   return (
     <footer className="grid items-center gap-6 bg-[#0b0f0c] px-6 py-10 text-white/50 md:grid-cols-3 md:px-10">
       <div>
-        <div className="font-heading text-lg font-bold">
-          <span className="text-brand-500">FAYAMA</span>
-          <span className="text-gold">.AI</span>
-        </div>
-        <div className="mt-1 text-xs text-white/35">{c.footer.tagline}</div>
+        <Image src="/images/logo-light.png" alt="FAYAMA.AI" width={918} height={365} className="h-12 w-auto" />
+        <div className="mt-2 text-xs text-white/35">{c.footer.tagline}</div>
       </div>
 
       <nav className="flex flex-wrap justify-center gap-x-6 gap-y-2">

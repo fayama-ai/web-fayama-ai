@@ -6,7 +6,7 @@ import { useContent } from "@/lib/i18n";
 export function Insights() {
   const c = useContent();
   return (
-    <section id="insights" className="bg-sand py-24">
+    <section id="insights" className="bg-white py-36">
       <div className="section-shell">
         <div className="flex flex-col items-center text-center max-w-3xl mx-auto mb-16">
           <span className="text-[0.85rem] font-bold uppercase tracking-wider text-brand">

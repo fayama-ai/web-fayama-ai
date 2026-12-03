@@ -9,6 +9,14 @@ import {
   GraduationCap,
   Users,
   Handshake,
+  Satellite,
+  Aperture,
+  Waves,
+  Leaf,
+  BookOpen,
+  Activity,
+  Network,
+  Microscope,
   type LucideIcon,
 } from "lucide-react";
 
@@ -23,4 +31,12 @@ export const ICONS: Record<string, LucideIcon> = {
   graduationCap: GraduationCap,
   users: Users,
   handshake: Handshake,
+  satellite: Satellite,
+  aperture: Aperture,
+  waves: Waves,
+  leaf: Leaf,
+  bookOpen: BookOpen,
+  activity: Activity,
+  network: Network,
+  microscope: Microscope,
 };

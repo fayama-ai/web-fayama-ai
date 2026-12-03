@@ -146,6 +146,15 @@
     @apply font-sans;
     scroll-behavior: smooth;
   }
+  h1 {
+    letter-spacing: -0.04em;
+  }
+  h2 {
+    letter-spacing: -0.03em;
+  }
+  h3 {
+    letter-spacing: -0.02em;
+  }
   section[id] {
     scroll-margin-top: 5.5rem;
   }

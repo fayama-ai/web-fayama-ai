@@ -6,7 +6,7 @@ import { Reveal } from "@/components/reveal";
 export function Team() {
   const c = useContent();
   return (
-    <section id="team" className="bg-sand py-24">
+    <section id="team" className="bg-white py-36">
       <div className="section-shell">
         <div className="grid items-end gap-8 md:grid-cols-2">
           <div>

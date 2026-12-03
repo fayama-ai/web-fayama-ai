@@ -9,7 +9,7 @@ export function TechSection() {
   const c = useContent();
 
   return (
-    <section className="relative overflow-hidden bg-sand pt-32 pb-24">
+    <section className="relative overflow-hidden bg-white pt-40 pb-32">
       {/* Decorative background elements */}
       <div className="pointer-events-none absolute inset-0 overflow-hidden">
         <div className="absolute -right-[10%] -top-[20%] h-[50%] w-[50%] rounded-full bg-brand/5 blur-[120px]" />

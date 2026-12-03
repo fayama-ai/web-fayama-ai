@@ -5,6 +5,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowLeft, Check, Globe, MapPin, Sprout, Target, BarChart3, Users, Lightbulb, Shield } from "lucide-react";
 import { useContent } from "@/lib/i18n";
+import { CONTENT } from "@/lib/content";
 import { Navbar } from "@/components/sections/navbar";
 import { Footer } from "@/components/sections/footer";
 
@@ -19,6 +20,9 @@ const ICONS = {
 
 export default function AboutPage() {
   const c = useContent();
+  const about = (c.about && typeof c.about === "object" && (c.about as any).hero)
+    ? (c.about as any)
+    : CONTENT["en"].about;
 
   useEffect(() => {
     window.scrollTo(0, 0);
@@ -40,27 +44,27 @@ export default function AboutPage() {
               className="mb-8 inline-flex items-center gap-2 text-sm font-semibold text-earth/50 transition-colors hover:text-earth"
             >
               <ArrowLeft className="size-4" />
-              {c.about.hero.back}
+              {about.hero.back}
             </Link>
 
             <div className="mx-auto max-w-2xl text-center">
               <span className="eyebrow text-gold">
-                {c.about.hero.tag}
+                {about.hero.tag}
               </span>
               <h1 className="mt-3 font-heading text-[clamp(2.2rem,5vw,3.8rem)] font-bold leading-[1.1] text-earth">
-                {c.about.hero.title1}
+                {about.hero.title1}
                 <br />
-                <span className="text-brand">{c.about.hero.title2}</span>
+                <span className="text-brand">{about.hero.title2}</span>
               </h1>
               <div className="mx-auto my-6 h-[3px] w-14 rounded bg-gold" />
               <p className="text-base leading-relaxed text-slate-600">
-                {c.about.hero.body}
+                {about.hero.body}
               </p>
             </div>
           </div>
         </section>
 
-        <section className="bg-white py-20">
+        <section className="bg-white py-32">
           <div className="section-shell">
             <div className="mx-auto max-w-4xl relative overflow-hidden rounded-3xl bg-white border border-brand/20 p-10 text-earth shadow-md text-center">
               <div
@@ -73,11 +77,11 @@ export default function AboutPage() {
               />
               <div className="relative">
                 <h2 className="font-heading text-3xl font-bold">
-                  {c.about.story.title}
+                  {about.story.title}
                 </h2>
                 <div className="mx-auto my-5 h-[2px] w-12 rounded bg-gold" />
                 <p className="text-lg leading-relaxed text-slate-600">
-                  {c.about.story.body}
+                  {about.story.body}
                 </p>
               </div>
             </div>
@@ -85,18 +89,18 @@ export default function AboutPage() {
         </section>
 
         {/* ── Values Grid ──────────────────────────────────────────── */}
-        <section className="bg-sand py-20">
+        <section className="bg-white py-32">
           <div className="section-shell">
             <div className="mx-auto max-w-2xl text-center">
-              <span className="eyebrow">{c.about.values.tag}</span>
+              <span className="eyebrow">{about.values.tag}</span>
               <h2 className="mt-3 font-heading text-[clamp(1.8rem,3vw,2.6rem)] font-bold leading-tight text-earth">
-                {c.about.values.title}
+                {about.values.title}
               </h2>
               <div className="mx-auto my-5 h-[3px] w-11 rounded bg-gold" />
             </div>
 
             <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-              {c.about.values.items.map((v: any, i: number) => {
+              {about.values.items.map((v: any, i: number) => {
                 const valueImgs = [
                   "https://images.unsplash.com/photo-1464226184884-fa280b87c399?w=150&h=150&fit=crop", // Field
                   "https://images.unsplash.com/photo-1517048676732-d65bc937f952?w=150&h=150&fit=crop", // Action/Meeting
@@ -131,7 +135,7 @@ export default function AboutPage() {
 
 
         {/* ── Team (Horizontal Marquee) ─────────────────────────────────────────────────── */}
-        <section className="bg-white py-24 overflow-hidden">
+        <section className="bg-white py-36 overflow-hidden">
           <div className="section-shell">
             <div className="mx-auto max-w-2xl text-center mb-16">
               <span className="eyebrow">{c.team.tag}</span>
@@ -174,20 +178,20 @@ export default function AboutPage() {
         </section>
 
         {/* ── Location / HQ Strip ──────────────────────────────────── */}
-        <section className="bg-sand py-16">
+        <section className="bg-white py-28">
           <div className="section-shell">
             <div className="relative overflow-hidden rounded-3xl bg-white p-10 text-earth border border-border shadow-lg">
               <div className="relative grid items-center gap-10 lg:grid-cols-2 z-10">
                 <div>
                   <span className="eyebrow text-gold">
                     <MapPin className="mb-0.5 mr-1 inline-block size-3.5" />
-                    {c.about.hq.tag}
+                    {about.hq.tag}
                   </span>
                   <h2 className="mt-3 font-heading text-3xl font-bold">
-                    {c.about.hq.title || "Dakar, Sénégal"}
+                    {about.hq.title || "Dakar, Sénégal"}
                   </h2>
                   <p className="mt-4 text-sm leading-relaxed text-muted-foreground max-w-md">
-                    {c.about.hq.body}
+                    {about.hq.body}
                   </p>
 
                 </div>
@@ -212,13 +216,13 @@ export default function AboutPage() {
         </section>
 
         {/* ── CTA ──────────────────────────────────────────────────── */}
-        <section className="bg-white py-20">
+        <section className="bg-white py-32">
           <div className="section-shell text-center">
             <h2 className="font-heading text-[clamp(1.8rem,3vw,2.6rem)] font-bold text-earth">
-              {c.about.cta.title}
+              {about.cta.title}
             </h2>
             <p className="mx-auto mt-4 max-w-xl text-muted-foreground">
-              {c.about.cta.body}
+              {about.cta.body}
             </p>
             <div className="mt-8 flex flex-wrap items-center justify-center gap-4">
               <Link
@@ -231,7 +235,7 @@ export default function AboutPage() {
                 href="/"
                 className="rounded-full border-2 border-brand px-8 py-3.5 font-bold text-brand transition-all hover:-translate-y-0.5 hover:bg-brand-50"
               >
-                {c.about.hero.back}
+                {about.hero.back}
               </Link>
             </div>
           </div>

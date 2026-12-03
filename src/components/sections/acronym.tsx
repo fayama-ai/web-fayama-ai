@@ -6,7 +6,7 @@ import { Reveal } from "@/components/reveal";
 export function Acronym() {
   const c = useContent();
   return (
-    <section id="acronym" className="bg-sand py-24">
+    <section id="acronym" className="bg-white py-36">
       <div className="section-shell">
         <span className="eyebrow">{c.acronym.tag}</span>
         <h2 className="mt-3 font-heading text-[clamp(1.8rem,3vw,2.8rem)] font-bold leading-tight text-earth">

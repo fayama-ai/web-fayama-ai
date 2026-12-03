@@ -50,7 +50,7 @@ export function ImpactSection() {
         </div>
       </section>
 
-      <section className="bg-white py-24">
+      <section className="bg-white py-36">
         <div className="section-shell">
           <div className="text-center">
             <span className="eyebrow">{c.impact.tag}</span>

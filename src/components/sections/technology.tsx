@@ -7,7 +7,7 @@ import { Check } from "lucide-react";
 export function Technology() {
   const c = useContent();
   return (
-    <section id="tech" className="bg-sand py-24">
+    <section id="tech" className="bg-white py-36">
       <div className="section-shell grid items-center gap-14 lg:grid-cols-2">
         <div>
           <span className="eyebrow">{c.tech.tag}</span>

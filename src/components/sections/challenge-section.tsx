@@ -7,7 +7,7 @@ export function ChallengeSection() {
   const c = useContent();
 
   return (
-    <section id="challenge" className="bg-sand py-16 md:py-24">
+    <section id="challenge" className="bg-white py-24 md:py-36">
       <div className="section-shell space-y-12">
         <div className="relative overflow-hidden rounded-xl bg-white border border-slate-200 shadow-sm">
           <div className="relative grid items-center gap-8 p-8 md:grid-cols-2 md:p-12">

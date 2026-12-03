@@ -222,9 +222,34 @@ export const CONTENT: Record<Lang, SiteContent> = {
     },
     solutions: {
       tag: "What We Build",
-      title: "Four Core Solution Pillars",
-      sub: "FAYAMA.AI operates across four interconnected domains, each reinforcing the other to create a comprehensive, data-driven ecosystem for African food and agricultural systems.",
+      title: "Our Solutions",
+      sub: "FAYAMA.AI operates across interconnected domains, each reinforcing the other to create a comprehensive, data-driven ecosystem for African food and agricultural systems.",
       pillars: [
+        {
+          icon: "activity",
+          title: "Food Security & Agriculture Impact Assessments",
+          desc: "We measure the real-world effect of agricultural programs and food security interventions — before and after — giving governments, NGOs and funders rigorous evidence of what works, what does not and where to redirect resources.",
+        },
+        {
+          icon: "network",
+          title: "Macro-Simulations",
+          desc: "What happens to national food production if rainfall drops 20%? If fertilizer prices spike? FAYAMA models large-scale scenarios at country or regional level, enabling policymakers to anticipate shocks and design resilient strategies before they occur.",
+        },
+        {
+          icon: "microscope",
+          title: "Micro-Simulations",
+          desc: "At the household and cooperative level, our models identify which farmers are most at risk under a given scenario — enabling precision targeting of aid, credit and advisory resources where they will have the greatest impact.",
+        },
+        {
+          icon: "satellite",
+          title: "Intelligent Satellite Monitoring",
+          desc: "FAYAMA continuously analyzes satellite data to give agricultural stakeholders a clear picture of what is happening across their production zones — early anomaly detection, pre-harvest yield projections and risk scoring by area.",
+        },
+        {
+          icon: "aperture",
+          title: "Aerial Drone Inspection",
+          desc: "Where satellites give the overview, drones deliver field-level precision. FAYAMA deploys AI-equipped drones to produce high-resolution maps, detect problem zones and generate actionable reports — without costly ground missions.",
+        },
         {
           icon: "sprout",
           title: "Food Security Intelligence",
@@ -639,9 +664,34 @@ export const CONTENT: Record<Lang, SiteContent> = {
     },
     solutions: {
       tag: "Ce que nous construisons",
-      title: "Quatre piliers de solutions",
-      sub: "FAYAMA.AI opère sur quatre domaines interconnectés qui se renforcent mutuellement pour créer un écosystème complet, fondé sur la donnée, pour les systèmes alimentaires africains.",
+      title: "Nos Solutions",
+      sub: "FAYAMA.AI opère sur des domaines interconnectés qui se renforcent mutuellement pour créer un écosystème complet, fondé sur la donnée, pour les systèmes alimentaires africains.",
       pillars: [
+        {
+          icon: "activity",
+          title: "Évaluations d'Impact Sécurité Alimentaire & Agriculture",
+          desc: "Nous mesurons l'effet réel des programmes agricoles et des interventions de sécurité alimentaire, avant et après leur mise en oeuvre, pour donner aux gouvernements, ONG et bailleurs une preuve rigoureuse de ce qui fonctionne et où rediriger les ressources.",
+        },
+        {
+          icon: "network",
+          title: "Macro-Simulations",
+          desc: "Que se passe-t-il pour la production nationale si les pluies chutent de 20% ? Si les prix des intrants explosent ? FAYAMA modélise des scénarios à grande échelle pour permettre aux décideurs d'anticiper les chocs et de concevoir des stratégies résilientes avant qu'ils ne surviennent.",
+        },
+        {
+          icon: "microscope",
+          title: "Micro-Simulations",
+          desc: "Au niveau du ménage et de la coopérative, nos modèles identifient quels agriculteurs sont les plus exposés sous un scénario donné, permettant un ciblage précis de l'aide, du crédit et des ressources d'accompagnement là où l'impact sera le plus fort.",
+        },
+        {
+          icon: "satellite",
+          title: "Surveillance Satellite Intelligente",
+          desc: "FAYAMA analyse en continu les données satellitaires pour donner aux acteurs agricoles une vision claire de l'état de leurs zones de production : détection précoce d'anomalies, projection de rendements avant récolte et score de risque par zone.",
+        },
+        {
+          icon: "aperture",
+          title: "Inspection Aérienne par Drone",
+          desc: "Là où le satellite donne une vue d'ensemble, le drone descend au niveau du détail. FAYAMA déploie des drones équipés de capteurs IA pour produire des cartes précises, identifier les zones à problèmes et générer des rapports actionnables — sans missions terrain coûteuses.",
+        },
         {
           icon: "sprout",
           title: "Sécurité Alimentaire",

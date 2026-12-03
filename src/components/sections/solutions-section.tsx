@@ -11,6 +11,11 @@ const SOLUTION_ACCENT = [
 ];
 
 const PILLAR_IMAGES = [
+  "https://images.unsplash.com/photo-1551288049-bebda4e38f71?q=80&w=150&h=150&auto=format&fit=crop", // impact assessment
+  "https://images.unsplash.com/photo-1543286386-713bdd548da4?q=80&w=150&h=150&auto=format&fit=crop", // macro simulations
+  "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?q=80&w=150&h=150&auto=format&fit=crop", // micro simulations
+  "https://images.unsplash.com/photo-1446776811953-b23d57bd21aa?q=80&w=150&h=150&auto=format&fit=crop", // satellite
+  "https://images.unsplash.com/photo-1473968512647-3e447244af8f?q=80&w=150&h=150&auto=format&fit=crop", // drone
   "https://images.unsplash.com/photo-1500382017468-9049fed747ef?q=80&w=150&h=150&auto=format&fit=crop",
   "/images/insight_poverty_targeting.png",
   "/images/fayama_hero_experts.png",

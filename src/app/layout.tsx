@@ -18,7 +18,7 @@ const ibmMono = IBM_Plex_Mono({
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://fayama.ai"),
+  metadataBase: new URL("https://fayama-ai.netlify.app"),
   title: {
     default: "FAYAMA.AI - Intelligence for a Food-Secure Africa",
     template: "%s · FAYAMA.AI",

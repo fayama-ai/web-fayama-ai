@@ -7,6 +7,7 @@ import Link from "next/link";
 import { useLanguage } from "@/lib/i18n";
 import { cn } from "@/lib/utils";
 import type { Lang } from "@/lib/content";
+import { getRoadmap } from "@/lib/roadmap";
 
 const LANG_LABELS: Record<Lang, { label: string; native: string }> = {
   en: { label: "EN", native: "English" },
@@ -50,6 +51,7 @@ export function Navbar() {
     { href: "/solutions", label: c.nav.solutions, id: "/solutions" },
     { href: "/tech", label: c.nav.tech, id: "/tech" },
     { href: "/impact", label: c.nav.impact, id: "/impact" },
+    { href: "/roadmap", label: getRoadmap(lang).nav, id: "/roadmap" },
     { href: "/about", label: c.nav.about, id: "/about" },
     { href: "/contact", label: c.nav.contact, id: "/contact" },
   ];

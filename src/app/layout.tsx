@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { Poppins, IBM_Plex_Mono } from "next/font/google";
 import "./globals.css";
 import { LanguageProvider } from "@/lib/i18n";
+import { SITE_URL } from "@/lib/site";
 
 const poppins = Poppins({
   variable: "--font-poppins",
@@ -18,7 +19,7 @@ const ibmMono = IBM_Plex_Mono({
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://fayama-ai.netlify.app"),
+  metadataBase: new URL(SITE_URL),
   title: {
     default: "FAYAMA.AI - Intelligence for a Food-Secure Africa",
     template: "%s · FAYAMA.AI",

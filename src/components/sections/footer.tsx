@@ -24,7 +24,6 @@ export function Footer() {
     { href: "/solutions", label: c.nav.solutions },
     { href: "/tech", label: c.nav.tech },
     { href: "/impact", label: c.nav.impact },
-    { href: "/ecosystem", label: c.nav.ecosystem },
     { href: "/about", label: c.nav.about },
     { href: "/contact", label: c.nav.contact },
   ];

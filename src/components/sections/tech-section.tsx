@@ -3,7 +3,6 @@
 import { Check } from "lucide-react";
 import { useContent } from "@/lib/i18n";
 import { Reveal } from "@/components/reveal";
-import { cn } from "@/lib/utils";
 
 export function TechSection() {
   const c = useContent();

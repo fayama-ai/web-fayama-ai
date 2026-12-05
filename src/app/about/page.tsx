@@ -3,26 +3,16 @@
 import { useEffect } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowLeft, Check, Globe, MapPin, Sprout, Target, BarChart3, Users, Lightbulb, Shield } from "lucide-react";
+import { ArrowLeft, MapPin } from "lucide-react";
 import { useContent } from "@/lib/i18n";
-import { CONTENT } from "@/lib/content";
+import { CONTENT, type AboutContent } from "@/lib/content";
 import { Navbar } from "@/components/sections/navbar";
 import { Footer } from "@/components/sections/footer";
 
-const ICONS = {
-  "Field Reality First": MapPin,
-  "La réalité du terrain d'abord": MapPin,
-  "Actions, Not Promises": Target,
-  "Des actes, pas des promesses": Target,
-  "By and For Locals": Users,
-  "Pour et par les locaux": Users,
-};
-
 export default function AboutPage() {
   const c = useContent();
-  const about = (c.about && typeof c.about === "object" && (c.about as any).hero)
-    ? (c.about as any)
-    : CONTENT["en"].about;
+  // Only English and French have an About text so far; other languages fall back to English.
+  const about = (c.about ?? CONTENT.en.about) as AboutContent;
 
   useEffect(() => {
     window.scrollTo(0, 0);
@@ -100,24 +90,19 @@ export default function AboutPage() {
             </div>
 
             <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-              {about.values.items.map((v: any, i: number) => {
-                const valueImgs = [
-                  "https://images.unsplash.com/photo-1464226184884-fa280b87c399?w=150&h=150&fit=crop", // Field
-                  "https://images.unsplash.com/photo-1517048676732-d65bc937f952?w=150&h=150&fit=crop", // Action/Meeting
-                  "https://images.unsplash.com/photo-1542601906990-b4d3fb778b09?w=150&h=150&fit=crop"  // Locals/Nature
-                ];
+              {about.values.items.map((v, i) => {
                 return (
                   <div
                     key={i}
                     className="group relative overflow-hidden rounded-2xl border border-border bg-white p-7 transition-all hover:-translate-y-1 hover:shadow-[0_16px_44px_rgba(0,0,0,.08)]"
                   >
                     <span
-                      className={`absolute inset-x-0 top-0 h-1 origin-left scale-x-0 bg-gradient-to-r ${v.gradient} transition-transform duration-300 group-hover:scale-x-100`}
+                      className={`absolute inset-x-0 top-0 h-1 origin-left scale-x-0 bg-gradient-to-r ${v.gradient ?? "from-brand to-gold"} transition-transform duration-300 group-hover:scale-x-100`}
                     />
                     <div
                       className={`mb-5 relative size-14 overflow-hidden rounded-full shadow-sm border-2 border-white`}
                     >
-                      <Image src={valueImgs[i] || valueImgs[0]} alt="" fill className="object-cover" />
+                      <Image src={v.img} alt="" fill className="object-cover" />
                     </div>
                     <h3 className="font-heading text-lg font-bold text-earth">
                       {v.title}
@@ -154,7 +139,7 @@ export default function AboutPage() {
 
             <div className="animate-marquee flex gap-6 px-4 py-4 hover:[animation-play-state:paused]">
               {/* We double the list to create a seamless infinite loop */}
-              {[...c.team.members, ...c.team.members].map((m: any, i: number) => (
+              {[...c.team.members, ...c.team.members].map((m, i) => (
                 <div
                   key={i}
                   className="group flex w-[380px] shrink-0 flex-col gap-5 rounded-3xl border border-border bg-white p-8 transition-all hover:-translate-y-2 hover:border-gold hover:shadow-[0_16px_40px_rgba(0,0,0,.06)]"
@@ -196,7 +181,7 @@ export default function AboutPage() {
 
                 </div>
                 <div className="flex flex-wrap gap-4 relative z-10">
-                  {c.coverage.countries.map((country: any) => (
+                  {c.coverage.countries.map((country) => (
                     <span
                       key={country.name}
                       className="flex items-center gap-3 rounded-full border border-border bg-sand pr-5 pl-2.5 py-2.5 text-base font-bold text-earth transition-colors hover:bg-sand/70 shadow-sm"

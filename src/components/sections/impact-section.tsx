@@ -2,7 +2,6 @@
 
 import Image from "next/image";
 import { useContent } from "@/lib/i18n";
-import { ICONS } from "@/components/icon-map";
 import { Reveal } from "@/components/reveal";
 
 export function ImpactSection() {
@@ -74,7 +73,7 @@ export function ImpactSection() {
           {c.impact.story && (
             <div className="mt-16 mx-auto max-w-3xl rounded-2xl bg-brand-50/50 p-8 text-center border border-brand/10">
               <p className="text-lg leading-relaxed text-earth/80 italic font-medium">
-                "{c.impact.story}"
+                &ldquo;{c.impact.story}&rdquo;
               </p>
             </div>
           )}

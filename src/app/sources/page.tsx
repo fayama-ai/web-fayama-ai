@@ -4,7 +4,7 @@ import { Footer } from "@/components/sections/footer";
 import { SourcesSection } from "@/components/sections/sources-section";
 
 export const metadata: Metadata = {
-  title: "Sources | FAYAMA.AI",
+  title: "Sources",
   description: "Figures, open data and studies cited on the FAYAMA.AI website.",
 };
 

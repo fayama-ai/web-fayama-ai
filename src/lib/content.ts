@@ -46,6 +46,14 @@ export interface Post {
   url?: string;
 }
 
+export interface AboutContent {
+  hero: { back: string; tag: string; title1: string; title2: string; body: string };
+  story: { title: string; body: string };
+  values: { tag: string; title: string; items: { title: string; desc: string; img: string; gradient?: string }[] };
+  hq: { tag: string; title: string; body: string; explore: string };
+  cta: { title: string; body: string };
+}
+
 export interface SiteContent {
   nav: {
     challenge: string;
@@ -105,7 +113,7 @@ export interface SiteContent {
     success: string;
   };
   footer: { tagline: string; rights: string; location: string };
-  about?: any;
+  about?: AboutContent;
 }
 
 const IMG = {
@@ -827,11 +835,13 @@ export const CONTENT: Record<Lang, SiteContent> = {
             title: "Des actes, pas des promesses",
             desc: "Nous visons à mesurer notre succès par des résultats vérifiables sur le terrain, et non par le volume de données traitées.",
             gradient: "from-[#1565C0] to-[#1976D2]",
+            img: "/images/insight_crop_disease.webp",
           },
           {
             title: "Pour et par les locaux",
             desc: "Toutes nos solutions sont la propriété de l'écosystème local. Nous valorisons les langues nationales et les savoirs traditionnels agricoles.",
             gradient: "from-gold to-gold-400",
+            img: "/images/fayama_hero_experts.webp",
           }
         ]
       },

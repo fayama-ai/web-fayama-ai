@@ -2,7 +2,6 @@
 
 import Image from "next/image";
 import { useContent } from "@/lib/i18n";
-import { ICONS } from "@/components/icon-map";
 import { Reveal } from "@/components/reveal";
 
 const SOLUTION_ACCENT = [

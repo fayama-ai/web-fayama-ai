@@ -32,14 +32,16 @@ function shouldSkip(): boolean {
 
 export function IntroOverlay() {
   const { lang } = useLanguage();
-  const [visible, setVisible] = useState(true);
-  const [mounted, setMounted] = useState(false);
-  const [instant, setInstant] = useState(false);
-  const [src, setSrc] = useState<string | null>(null);
+  // "pending" during prerender and the first client render, then decided once in the browser.
+  const [mode, setMode] = useState<"pending" | "play" | "skip">("pending");
+  const [hidden, setHidden] = useState(false);
+  const visible = mode !== "skip" && !hidden;
+  const instant = mode === "skip";
+  const src = mode === "play" ? "/videos/intro.mp4" : null;
   const videoRef = useRef<HTMLVideoElement>(null);
 
   const hide = () => {
-    setVisible(false);
+    setHidden(true);
     playedThisLoad = true;
     try {
       sessionStorage.setItem(SEEN_KEY, "1");
@@ -49,14 +51,10 @@ export function IntroOverlay() {
   };
 
   useEffect(() => {
-    setMounted(true);
-    if (shouldSkip()) {
-      setInstant(true);
-      setVisible(false);
-      return;
-    }
-    // The video is only requested once we know it will be shown.
-    setSrc("/videos/intro.mp4");
+    // The decision reads browser-only APIs (sessionStorage, matchMedia, connection), so it
+    // cannot run during the static prerender. The video is only requested once it will be shown.
+    // eslint-disable-next-line react-hooks/set-state-in-effect
+    setMode(shouldSkip() ? "skip" : "play");
   }, []);
 
   useEffect(() => {
@@ -92,7 +90,7 @@ export function IntroOverlay() {
             onEnded={hide}
             onError={hide}
           />
-          {mounted && (
+          {mode !== "pending" && (
             <button
               type="button"
               onClick={hide}

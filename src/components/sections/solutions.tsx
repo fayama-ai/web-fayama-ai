@@ -26,8 +26,8 @@ export function Solutions() {
           {c.solutions.pillars.map((p, i) => {
             const iconImgs = [
               "https://images.unsplash.com/photo-1500382017468-9049fed747ef?q=80&w=150&h=150&auto=format&fit=crop", // Food security
-              "/images/insight_poverty_targeting.png", // Poverty
-              "/images/fayama_hero_experts.png", // AI Advice
+              "/images/insight_poverty_targeting.webp", // Poverty
+              "/images/fayama_hero_experts.webp", // AI Advice
               "https://images.unsplash.com/photo-1542838132-92c53300491e?q=80&w=150&h=150&auto=format&fit=crop", // Market
             ];
             return (

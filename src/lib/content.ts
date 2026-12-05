@@ -117,9 +117,9 @@ export interface SiteContent {
 }
 
 const IMG = {
-  field: "/images/insight_food_security.png",
-  satellite: "/images/insight_poverty_targeting.png",
-  phone: "/images/insight_crop_disease.png",
+  field: "/images/insight_food_security.webp",
+  satellite: "/images/insight_poverty_targeting.webp",
+  phone: "/images/insight_crop_disease.webp",
 };
 
 export const CONTENT: Record<Lang, SiteContent> = {
@@ -461,17 +461,17 @@ export const CONTENT: Record<Lang, SiteContent> = {
           {
             title: "Field Reality First",
             desc: "We design our tools to work where connectivity is low and challenges are immense. No gadgets, just concrete solutions.",
-            img: "/images/insight_food_security.png",
+            img: "/images/insight_food_security.webp",
           },
           {
             title: "Actions, Not Promises",
             desc: "We aim to measure our success by outcomes that can be verified in the field, not by the volume of data processed.",
-            img: "/images/insight_crop_disease.png",
+            img: "/images/insight_crop_disease.webp",
           },
           {
             title: "By and For Locals",
             desc: "All our solutions are owned by the local ecosystem. We value national languages and traditional agricultural knowledge.",
-            img: "/images/fayama_hero_experts.png",
+            img: "/images/fayama_hero_experts.webp",
           }
         ]
       },
@@ -879,7 +879,7 @@ export const CONTENT: Record<Lang, SiteContent> = {
             title: "La réalité du terrain d'abord",
             desc: "Nous concevons nos outils pour qu'ils fonctionnent là où la connexion est faible et où les défis sont immenses. Pas de gadgets, que du concret.",
             gradient: "from-brand to-brand-600",
-            img: "/images/insight_food_security.png",
+            img: "/images/insight_food_security.webp",
           },
           {
             title: "Des actes, pas des promesses",

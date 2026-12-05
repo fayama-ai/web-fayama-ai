@@ -7,6 +7,7 @@ import Link from "next/link";
 import { useLanguage } from "@/lib/i18n";
 import { cn } from "@/lib/utils";
 import type { Lang } from "@/lib/content";
+import { getRoadmap } from "@/lib/roadmap";
 
 const LANG_LABELS: Record<Lang, { label: string; native: string }> = {
   en: { label: "EN", native: "English" },
@@ -50,6 +51,7 @@ export function Navbar() {
     { href: "/solutions", label: c.nav.solutions, id: "/solutions" },
     { href: "/tech", label: c.nav.tech, id: "/tech" },
     { href: "/impact", label: c.nav.impact, id: "/impact" },
+    { href: "/roadmap", label: getRoadmap(lang).nav, id: "/roadmap" },
     { href: "/about", label: c.nav.about, id: "/about" },
     { href: "/contact", label: c.nav.contact, id: "/contact" },
   ];
@@ -80,13 +82,13 @@ export function Navbar() {
         </a>
 
         {/* Nav Links - Desktop */}
-        <ul className="hidden items-center gap-8 lg:flex flex-1 justify-center">
+        <ul className="hidden items-center gap-5 xl:gap-8 lg:flex flex-1 justify-center">
           {links.map((l) => (
             <li key={l.href}>
               <Link
                 href={l.href}
                 className={cn(
-                  "text-sm font-semibold uppercase tracking-wider relative group transition-all duration-200",
+                  "whitespace-nowrap text-sm font-semibold uppercase tracking-wider relative group transition-all duration-200",
                   pathname === l.href
                     ? "text-brand"
                     : "text-slate-600 dark:text-slate-300 hover:text-brand"

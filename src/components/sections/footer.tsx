@@ -1,6 +1,7 @@
 "use client";
 
-import { useContent } from "@/lib/i18n";
+import { useContent, useLanguage } from "@/lib/i18n";
+import { getRoadmap } from "@/lib/roadmap";
 import Image from "next/image";
 import Link from "next/link";
 
@@ -19,11 +20,13 @@ const SOCIALS = [
 
 export function Footer() {
   const c = useContent();
+  const { lang } = useLanguage();
   const links = [
     { href: "/", label: c.nav.challenge },
     { href: "/solutions", label: c.nav.solutions },
     { href: "/tech", label: c.nav.tech },
     { href: "/impact", label: c.nav.impact },
+    { href: "/roadmap", label: getRoadmap(lang).nav },
     { href: "/about", label: c.nav.about },
     { href: "/contact", label: c.nav.contact },
   ];

@@ -50,6 +50,16 @@ export function Insights() {
                 <div className="mt-auto pt-5 text-[0.8rem] font-medium text-slate-400">
                   {post.date}
                 </div>
+                {post.url && (
+                  <a
+                    href={post.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="mt-3 text-sm font-semibold text-brand underline-offset-2 hover:underline"
+                  >
+                    {c.insights.read ?? "Read the study"}
+                  </a>
+                )}
               </div>
             </div>
           ))}

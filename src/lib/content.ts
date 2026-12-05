@@ -1,5 +1,5 @@
 // ────────────────────────────────────────────────────────────────────────────
-// FAYAMA.AI — structured, fully-typed multilingual content (EN / FR / WO / ES / PT / SW).
+// FAYAMA.AI: structured, fully-typed multilingual content (EN / FR / WO / ES / PT / SW).
 // The shape is identical across languages so components stay language-agnostic.
 // ────────────────────────────────────────────────────────────────────────────
 
@@ -10,7 +10,7 @@ export interface Stat {
   label: string;
 }
 export interface IconCard {
-  icon: string; // lucide icon key — see ICONS registry in components
+  icon: string; // lucide icon key; see ICONS registry in components
   title: string;
   desc: string;
 }
@@ -43,6 +43,15 @@ export interface Post {
   date: string;
   img: string;
   featured?: boolean;
+  url?: string;
+}
+
+export interface AboutContent {
+  hero: { back: string; tag: string; title1: string; title2: string; body: string };
+  story: { title: string; body: string };
+  values: { tag: string; title: string; items: { title: string; desc: string; img: string; gradient?: string }[] };
+  hq: { tag: string; title: string; body: string; explore: string };
+  cta: { title: string; body: string };
 }
 
 export interface SiteContent {
@@ -64,7 +73,6 @@ export interface SiteContent {
     cta1: string;
     cta2: string;
     stats: Stat[];
-    globeCaption: string;
   };
   problem: { tag: string; title: string; body: string; cards: Stat[] };
   acronym: { tag: string; title: string; sub: string; letters: Letter[] };
@@ -75,14 +83,6 @@ export interface SiteContent {
     sub: string;
     story?: string;
     counters: { num: string; label: string; icon: string }[];
-  };
-  showcase: {
-    titleA: string;
-    titleB: string;
-    hint: string;
-    date: string;
-    heading: string;
-    body: string;
   };
   tech: {
     tag: string;
@@ -96,7 +96,7 @@ export interface SiteContent {
   coverage: { tag: string; title: string; body: string; countries: Country[] };
   team: { tag: string; title: string; sub: string; members: Member[] };
   partners: { label: string; list: string[] };
-  insights: { tag: string; title: string; sub: string; posts: Post[] };
+  insights: { tag: string; title: string; sub: string; read?: string; posts: Post[] };
   contact: {
     tag: string;
     title: string;
@@ -113,13 +113,13 @@ export interface SiteContent {
     success: string;
   };
   footer: { tagline: string; rights: string; location: string };
-  about?: any;
+  about?: AboutContent;
 }
 
 const IMG = {
-  field: "/images/insight_food_security.png",
-  satellite: "/images/insight_poverty_targeting.png",
-  phone: "/images/insight_crop_disease.png",
+  field: "/images/insight_food_security.webp",
+  satellite: "/images/insight_poverty_targeting.webp",
+  phone: "/images/insight_crop_disease.webp",
 };
 
 export const CONTENT: Record<Lang, SiteContent> = {
@@ -143,34 +143,21 @@ export const CONTENT: Record<Lang, SiteContent> = {
       cta1: "Explore solutions",
       cta2: "Request a demo",
       stats: [
-        { num: "307M", label: "Undernourished in Africa, 2024 (SOFI 2025)" },
-        { num: "20.2%", label: "Of Africa's population, 2024 (SOFI 2025)" },
-        { num: "2.3B", label: "In moderate or severe food insecurity worldwide, 2024" },
+        { num: "309M", label: "Facing hunger in Africa, 2025 (SOFI 2026)" },
+        { num: "20%", label: "Of Africa's population, 2025 (SOFI 2026)" },
+        { num: "54.8M", label: "In Crisis or worse, Sahel and West Africa, lean season 2026" },
         { num: "2030", label: "Target date of SDG 2, Zero Hunger" },
       ],
-      globeCaption: "Live coverage · West Africa & beyond",
     },
     problem: {
       tag: "The challenge",
       title: "Anticipating food crises",
       body: "The gap is not only a shortage of resources: it is a shortage of timely, local information. FAYAMA.AI works to turn satellite, climate and survey data into early risk signals that organisations can act on before a crisis peaks.",
       cards: [
-        {
-          num: "307M",
-          label: "People undernourished in Africa in 2024 (FAO et al., SOFI 2025).",
-        },
-        {
-          num: "20.2%",
-          label: "Share of Africa's population that is undernourished, 2024 (SOFI 2025).",
-        },
-        {
-          num: "2.3B",
-          label: "People worldwide in moderate or severe food insecurity in 2024, or 28% of the global population (SOFI 2025).",
-        },
-        {
-          num: "2030",
-          label: "Target date of Sustainable Development Goal 2. Our pilot focuses on commune-level risk signals to support anticipatory action in Senegal.",
-        },
+        { num: "309M", label: "People facing hunger in Africa in 2025 (FAO et al., SOFI 2026)." },
+        { num: "20%", label: "Share of Africa's population facing hunger in 2025 (SOFI 2026)." },
+        { num: "54.8M", label: "People in Crisis phase or worse in the Sahel, West Africa and Cameroon, June to August 2026 (Cadre Harmonisé). No valid analysis was available for Burkina Faso." },
+        { num: "2030", label: "Target date of Sustainable Development Goal 2. Our pilot focuses on commune-level risk signals to support anticipatory action in Senegal." },
       ],
     },
     acronym: {
@@ -223,83 +210,73 @@ export const CONTENT: Record<Lang, SiteContent> = {
       pillars: [
         {
           icon: "activity",
-          title: "Food Security & Agriculture Impact Assessments",
-          desc: "We measure the real-world effect of agricultural programs and food security interventions — before and after — giving governments, NGOs and funders rigorous evidence of what works, what does not and where to redirect resources.",
+          title: "Impact Evaluations",
+          desc: "We measure the real effect of agricultural and food security programs by comparing beneficiaries with a comparison group, giving governments, NGOs and funders evidence of what works and where to redirect resources.",
         },
         {
           icon: "network",
           title: "Macro-Simulations",
-          desc: "What happens to national food production if rainfall drops 20%? If fertilizer prices spike? FAYAMA models large-scale scenarios at country or regional level, enabling policymakers to anticipate shocks and design resilient strategies before they occur.",
+          desc: "What happens to national food production if rainfall drops 20% or fertilizer prices spike? We model country and regional scenarios so that policymakers can anticipate shocks and prepare their response.",
         },
         {
           icon: "microscope",
           title: "Micro-Simulations",
-          desc: "At the household and cooperative level, our models identify which farmers are most at risk under a given scenario — enabling precision targeting of aid, credit and advisory resources where they will have the greatest impact.",
+          desc: "At household and cooperative level, our models identify who would be most affected by a given scenario, to help target aid, credit and advisory services.",
         },
         {
           icon: "userCheck",
           title: "Agricultural Digital Identity",
-          desc: "Most smallholder farmers in Africa have no digital footprint — no profile, no history, no path to credit. FAYAMA builds a verified digital record for each farmer: GPS-mapped parcels, crop practices, cooperative membership, season history and preferred language — making FAYAMA the reference agricultural database for the region.",
+          desc: "With their consent, we build a verified record for each farmer: GPS-mapped plots, crop practices, cooperative, season history and preferred language. It can make credit easier to access and is designed to complement public farmer registries.",
         },
         {
           icon: "stethoscope",
           title: "Remote Agronomic Advisory",
-          desc: "When a farmer spots a problem on their crops, the nearest agronomist may be 50 km away. The farmer photographs the issue; our AI delivers a first diagnosis; a human agronomist validates; the response arrives in the farmer's own language. A field technician is dispatched when needed.",
-        },
-        {
-          icon: "userCheck",
-          title: "Agricultural Digital Identity",
-          desc: "Most smallholder farmers in Africa have no digital footprint. FAYAMA builds a verified record for each farmer: GPS-mapped parcels, crop practices, cooperative membership, season history and preferred language. This registry unlocks credit access, enables precise NGO targeting and gives governments an accurate map of real production capacity.",
-        },
-        {
-          icon: "stethoscope",
-          title: "Remote Agronomic Advisory",
-          desc: "When a farmer spots a problem on their crops, the nearest agronomist may be 50 km away. The farmer photographs the issue; our AI delivers a first diagnosis; a human agronomist validates and refines; the response arrives in the farmer's own language. A field technician is dispatched when needed.",
+          desc: "When a farmer spots a problem on their crops, the nearest agronomist may be dozens of kilometres away. The farmer sends a photo or a voice message, an agronomist reviews it and replies in the farmer's language, and a technician visits when needed.",
         },
         {
           icon: "satellite",
-          title: "Intelligent Satellite Monitoring",
-          desc: "FAYAMA continuously analyzes satellite data to give agricultural stakeholders a clear picture of what is happening across their production zones — early anomaly detection, pre-harvest yield projections and risk scoring by area.",
+          title: "Satellite Monitoring",
+          desc: "We analyze free Sentinel-2 imagery, renewed about every five days, together with CHIRPS rainfall estimates to flag anomalies, estimate yields before harvest and score risk by area. Estimates are validated in the field before they are shared.",
         },
         {
           icon: "aperture",
-          title: "Aerial Drone Inspection",
-          desc: "Where satellites give the overview, drones deliver field-level precision. FAYAMA deploys AI-equipped drones to produce high-resolution maps, detect problem zones and generate actionable reports — without costly ground missions.",
+          title: "Drone Inspection",
+          desc: "Where satellites give the overview, sensor-equipped drones bring plot-level detail: precise maps, on-site checks of what satellites show, and data to calibrate our models.",
         },
         {
           icon: "sprout",
           title: "Food Security Intelligence",
-          desc: "AI early-warning systems, food-basket analytics, nutrition mapping and national food-balance intelligence for governments and humanitarian agencies.",
+          desc: "Early-warning signals at municipality and cooperative level, designed to complement existing systems such as the Cadre Harmonisé, WFP HungerMap LIVE and the GEOGLAM Crop Monitor.",
         },
         {
           icon: "mapPinned",
-          title: "Poverty Targeting Engine",
-          desc: "Dynamic vulnerability indices, ML proxy-means testing and real-time beneficiary identification for social-protection programs across the continent.",
+          title: "Poverty Targeting",
+          desc: "Vulnerability indices built from household surveys and satellite imagery to help identify beneficiaries of social protection programs, with the final decision made by people and a right of appeal.",
         },
         {
           icon: "bot",
-          title: "Agricultural AI Advisory",
-          desc: "Crop-disease detection via smartphone, weather-adaptive cropping calendars, digital soil mapping and input recommendations in local languages.",
+          title: "Advisory in Local Languages",
+          desc: "Weather-adapted cropping calendars, soil information and input advice, delivered by SMS and voice message in local languages.",
         },
         {
           icon: "lineChart",
-          title: "Market Intelligence Platform",
-          desc: "Price forecasting, value-chain analytics, buyer-seller matching and export-opportunity discovery connecting farmers to premium markets.",
+          title: "Market Intelligence",
+          desc: "Price forecasting, value-chain analysis and buyer-seller matching to help cooperatives sell at better prices.",
         },
         {
           icon: "waves",
-          title: "Flood & Climate Risk Mapping",
-          desc: "Real-time satellite flood detection, inundation zone mapping and 72-hour early-warning alerts for governments and humanitarian agencies across West Africa.",
+          title: "Flood and Climate Risk Mapping",
+          desc: "Satellite flood detection, mapping of at-risk areas and relay of national meteorological alerts to the communities concerned.",
         },
         {
           icon: "leaf",
-          title: "Carbon Credits for Farmers",
-          desc: "AI-powered carbon accounting for smallholder farmers — measuring sequestration, generating verified credits and connecting cooperatives to international climate finance.",
+          title: "Carbon Measurement for Farmers",
+          desc: "Measuring the carbon stored by farming practices to help cooperatives prepare for climate finance.",
         },
         {
           icon: "bookOpen",
-          title: "AI + Traditional African Knowledge",
-          desc: "We digitize centuries of indigenous farming wisdom — soil reading, intercropping, seasonal signals — and integrate it into our models to build AI that truly understands African land.",
+          title: "AI and Traditional Knowledge",
+          desc: "With communities, we document local farming knowledge (soil reading, intercropping, seasonal signals) and take it into account in our models.",
         },
       ],
     },
@@ -315,25 +292,17 @@ export const CONTENT: Record<Lang, SiteContent> = {
         { num: "500+", label: "Partner cooperatives", icon: "handshake" },
       ],
     },
-    showcase: {
-      titleA: "Africa",
-      titleB: "in Focus",
-      hint: "Scroll to expand",
-      date: "Satellite-grade monitoring",
-      heading: "From orbit to the field, in one intelligence layer",
-      body: "FAYAMA.AI fuses satellite imagery, ground surveys and market signals into a single living map of African food systems, refreshed continuously, readable by a minister or a cooperative leader alike, online or offline.",
-    },
     tech: {
       tag: "Technology",
       title: "How FAYAMA.AI Works",
       sub: "Cutting-edge AI at the intersection of food security, poverty reduction and agricultural transformation, locally owned, Africa-first.",
       features: [
-        "Satellite imagery and geospatial AI for real-time field monitoring",
-        "Machine-learning poverty-targeting models trained on African household data",
-        "Smartphone computer vision for crop-disease diagnosis in the field",
-        "90-day rolling food-security outlooks powered by predictive forecasting",
-        "Offline-first architecture for low-connectivity rural environments",
-        "SMS and voice advisory in local languages",
+        "Open satellite and climate data (Sentinel-2, CHIRPS, ERA5, WaPOR) combined with field surveys",
+        "Poverty-targeting models trained on African household surveys, with human review",
+        "Forecasts validated against field measurements before they are shared",
+        "90-day food-security outlooks published with their margin of uncertainty",
+        "Offline-first design for low-connectivity rural areas",
+        "SMS and voice advice in local languages",
       ],
       pipelineLabel: "FAYAMA.AI Data Pipeline",
       pipeline: [
@@ -360,7 +329,7 @@ export const CONTENT: Record<Lang, SiteContent> = {
         {
           n: "05",
           name: "Impact Measurement",
-          desc: "Verified indicators, yields gained, resources targeted",
+          desc: "Indicators set from the start, active users, comparison groups",
         },
       ],
     },
@@ -461,17 +430,17 @@ export const CONTENT: Record<Lang, SiteContent> = {
           {
             title: "Field Reality First",
             desc: "We design our tools to work where connectivity is low and challenges are immense. No gadgets, just concrete solutions.",
-            img: "/images/insight_food_security.png",
+            img: "/images/insight_food_security.webp",
           },
           {
             title: "Actions, Not Promises",
             desc: "We aim to measure our success by outcomes that can be verified in the field, not by the volume of data processed.",
-            img: "/images/insight_crop_disease.png",
+            img: "/images/insight_crop_disease.webp",
           },
           {
             title: "By and For Locals",
             desc: "All our solutions are owned by the local ecosystem. We value national languages and traditional agricultural knowledge.",
-            img: "/images/fayama_hero_experts.png",
+            img: "/images/fayama_hero_experts.webp",
           }
         ]
       },
@@ -487,33 +456,35 @@ export const CONTENT: Record<Lang, SiteContent> = {
       }
     },
     insights: {
-      tag: "Insights & Research",
-      title: "From the FAYAMA.AI Lab",
-      sub: "Thought leadership, field reports and AI research at the intersection of agriculture and food security in Africa.",
+      tag: "Research",
+      title: "What the research shows",
+      sub: "Published studies that guide our work, with their limits. These are findings from other teams, not FAYAMA.AI results.",
+      read: "Read the study",
       posts: [
         {
-          cat: "Food Security",
-          title:
-            "AI-Powered Early Warning: Predicting Food Crises 90 Days Before They Hit",
-          desc: "Our forecasting engine combines climate data, crop models and market simulations to give governments a crucial window to act.",
-          date: "May 2026 · 8 min read",
+          cat: "Digital advisory",
+          title: "Advice by phone: real but modest effects",
+          desc: "Across six studies, agricultural information sent by phone raised yields by about 4% on average and made the adoption of recommended inputs more likely, at very low cost.",
+          date: "Fabregas, Kremer and Schilbach, Science, 2019",
           img: IMG.field,
+          url: "https://doi.org/10.1126/science.aay3038",
           featured: true,
         },
         {
-          cat: "Poverty Targeting",
-          title:
-            "Beyond Proxy Means Testing: Machine Learning for Social Protection",
-          desc: "How ensemble ML models trained on household survey data outperform traditional targeting by 40%.",
-          date: "April 2026 · 6 min read",
+          cat: "Poverty mapping",
+          title: "Mapping poverty from space, with care",
+          desc: "Satellite imagery and machine learning explain up to 75% of the variation in local wealth in five African countries. In Togo, machine-learning targeting reduced exclusion errors compared with geographic targeting, but remained less accurate than a full social registry.",
+          date: "Jean et al., Science, 2016; Aiken et al., Nature, 2022",
           img: IMG.satellite,
+          url: "https://doi.org/10.1126/science.aaf7894",
         },
         {
-          cat: "Agri AI",
-          title: "Crop Disease Detection with a Smartphone: Field Results",
-          desc: "Computer vision reaching 87% accuracy on maize-disease diagnosis under field conditions in southern Senegal.",
-          date: "March 2026 · 5 min read",
+          cat: "Yield estimates",
+          title: "Small plots need field validation",
+          desc: "On smallholder maize plots in Kenya, satellite yield estimates matched field measurements with an R² of 0.4 at best, and only when plot areas were measured accurately.",
+          date: "Burke and Lobell, PNAS, 2017",
           img: IMG.phone,
+          url: "https://doi.org/10.1073/pnas.1616919114",
         },
       ],
     },
@@ -570,34 +541,21 @@ export const CONTENT: Record<Lang, SiteContent> = {
       cta1: "Découvrir nos solutions",
       cta2: "Demander une démo",
       stats: [
-        { num: "307 M", label: "Personnes sous-alimentées en Afrique, 2024 (SOFI 2025)" },
-        { num: "20,2 %", label: "De la population africaine, 2024 (SOFI 2025)" },
-        { num: "2,3 Md", label: "En insécurité alimentaire modérée ou grave dans le monde, 2024" },
+        { num: "309 M", label: "Personnes souffrant de la faim en Afrique, 2025 (SOFI 2026)" },
+        { num: "20 %", label: "De la population africaine, 2025 (SOFI 2026)" },
+        { num: "54,8 M", label: "En phase Crise ou pire, Sahel et Afrique de l'Ouest, soudure 2026" },
         { num: "2030", label: "Échéance de l'ODD 2, Faim zéro" },
       ],
-      globeCaption: "Couverture en temps réel · Afrique de l'Ouest et au-delà",
     },
     problem: {
       tag: "Le défi",
       title: "Anticiper les crises alimentaires",
       body: "Le problème n'est pas seulement un manque de ressources : c'est un manque d'information locale et disponible au bon moment. FAYAMA.AI travaille à transformer les données satellite, climatiques et d'enquêtes en signaux de risque précoces, sur lesquels les organisations peuvent agir avant le pic d'une crise.",
       cards: [
-        {
-          num: "307 M",
-          label: "Personnes sous-alimentées en Afrique en 2024 (FAO et al., SOFI 2025).",
-        },
-        {
-          num: "20,2 %",
-          label: "Part de la population africaine sous-alimentée, 2024 (SOFI 2025).",
-        },
-        {
-          num: "2,3 Md",
-          label: "Personnes en insécurité alimentaire modérée ou grave dans le monde en 2024, soit 28 % de la population mondiale (SOFI 2025).",
-        },
-        {
-          num: "2030",
-          label: "Échéance de l'Objectif de développement durable 2. Notre pilote porte sur des signaux de risque à l'échelle communale pour appuyer l'action anticipatoire au Sénégal.",
-        },
+        { num: "309 M", label: "Personnes souffrant de la faim en Afrique en 2025 (FAO et al., SOFI 2026)." },
+        { num: "20 %", label: "Part de la population africaine souffrant de la faim en 2025 (SOFI 2026)." },
+        { num: "54,8 M", label: "Personnes en phase Crise ou pire au Sahel, en Afrique de l'Ouest et au Cameroun, de juin à août 2026 (Cadre Harmonisé). Aucune analyse valide n'était disponible pour le Burkina Faso." },
+        { num: "2030", label: "Échéance de l'Objectif de développement durable 2. Notre pilote porte sur des signaux de risque à l'échelle de la commune, pour appuyer l'action anticipatoire au Sénégal." },
       ],
     },
     acronym: {
@@ -650,73 +608,73 @@ export const CONTENT: Record<Lang, SiteContent> = {
       pillars: [
         {
           icon: "activity",
-          title: "Évaluations d'Impact Sécurité Alimentaire & Agriculture",
-          desc: "Nous mesurons l'effet réel des programmes agricoles et des interventions de sécurité alimentaire, avant et après leur mise en oeuvre, pour donner aux gouvernements, ONG et bailleurs une preuve rigoureuse de ce qui fonctionne et où rediriger les ressources.",
+          title: "Évaluations d'impact",
+          desc: "Nous mesurons l'effet réel des programmes agricoles et alimentaires en comparant leurs bénéficiaires à un groupe de comparaison, pour montrer aux gouvernements, ONG et bailleurs ce qui fonctionne et où réorienter les moyens.",
         },
         {
           icon: "network",
-          title: "Macro-Simulations",
-          desc: "Que se passe-t-il pour la production nationale si les pluies chutent de 20% ? Si les prix des intrants explosent ? FAYAMA modélise des scénarios à grande échelle pour permettre aux décideurs d'anticiper les chocs et de concevoir des stratégies résilientes avant qu'ils ne surviennent.",
+          title: "Macro-simulations",
+          desc: "Que devient la production alimentaire nationale si les pluies baissent de 20 % ou si le prix des engrais flambe ? Nous modélisons des scénarios à l'échelle d'un pays ou d'une région pour aider les décideurs à anticiper les chocs et à préparer leur réponse.",
         },
         {
           icon: "microscope",
-          title: "Micro-Simulations",
-          desc: "Au niveau du ménage et de la coopérative, nos modèles identifient quels agriculteurs sont les plus exposés sous un scénario donné, permettant un ciblage précis de l'aide, du crédit et des ressources d'accompagnement là où l'impact sera le plus fort.",
+          title: "Micro-simulations",
+          desc: "Au niveau des ménages et des coopératives, nos modèles identifient ceux qui seraient les plus touchés par un scénario donné, pour mieux cibler l'aide, le crédit et le conseil.",
         },
         {
           icon: "userCheck",
-          title: "Identité Numérique Agricole",
-          desc: "La majorité des petits agriculteurs africains n'ont aucune empreinte numérique. FAYAMA construit un registre vérifié pour chaque agriculteur : parcelles géolocalisées, pratiques culturales, appartenance coopérative, historique des saisons et langue de communication. Ce registre ouvre l'accès au crédit, cible les programmes ONG et donne aux gouvernements une carte réelle de leur production.",
+          title: "Identité numérique agricole",
+          desc: "Avec son consentement, nous construisons pour chaque agriculteur un profil vérifié : parcelles localisées par GPS, pratiques culturales, coopérative, historique des saisons et langue. Ce profil peut faciliter l'accès au crédit et complète les registres publics de producteurs.",
         },
         {
           icon: "stethoscope",
-          title: "Conseil Agronomique à Distance",
-          desc: "Quand un agriculteur détecte un problème sur ses cultures, l'agronome le plus proche peut être à 50 km. L'agriculteur photographie le problème ; notre IA formule un premier diagnostic ; un agronome humain valide et affine ; la réponse arrive dans la langue de l'agriculteur. Un technicien est envoyé si nécessaire.",
+          title: "Conseil agronomique à distance",
+          desc: "Quand un agriculteur remarque un problème sur ses cultures, l'agronome le plus proche peut être à des dizaines de kilomètres. Il envoie une photo ou un message vocal, un agronome examine la demande et répond dans sa langue, et un technicien se déplace si besoin.",
         },
         {
           icon: "satellite",
-          title: "Surveillance Satellite Intelligente",
-          desc: "FAYAMA analyse en continu les données satellitaires pour donner aux acteurs agricoles une vision claire de l'état de leurs zones de production : détection précoce d'anomalies, projection de rendements avant récolte et score de risque par zone.",
+          title: "Surveillance satellite",
+          desc: "Nous analysons les images gratuites de Sentinel-2, renouvelées environ tous les cinq jours, avec les estimations de pluie CHIRPS, pour repérer les anomalies, estimer les rendements avant la récolte et évaluer le risque par zone. Les estimations sont validées sur le terrain avant d'être diffusées.",
         },
         {
           icon: "aperture",
-          title: "Inspection Aérienne par Drone",
-          desc: "Là où le satellite donne une vue d'ensemble, le drone descend au niveau du détail. FAYAMA déploie des drones équipés de capteurs IA pour produire des cartes précises, identifier les zones à problèmes et générer des rapports actionnables — sans missions terrain coûteuses.",
+          title: "Inspection par drone",
+          desc: "Le satellite donne la vue d'ensemble ; le drone, équipé de capteurs, apporte le détail : cartes précises des parcelles, vérification sur place de ce que montre le satellite et données pour calibrer nos modèles.",
         },
         {
           icon: "sprout",
-          title: "Sécurité Alimentaire",
-          desc: "Systèmes d'alerte précoce par IA, analyse du panier alimentaire, cartographie nutritionnelle et bilans alimentaires nationaux pour gouvernements et agences humanitaires.",
+          title: "Intelligence pour la sécurité alimentaire",
+          desc: "Des signaux d'alerte précoce à l'échelle de la commune et de la coopérative, conçus en complément des systèmes existants comme le Cadre Harmonisé, HungerMap LIVE du PAM et le GEOGLAM Crop Monitor.",
         },
         {
           icon: "mapPinned",
-          title: "Moteur de Ciblage de la Pauvreté",
-          desc: "Indices de vulnérabilité dynamiques, tests de moyens par ML et identification en temps réel des bénéficiaires pour les programmes de protection sociale.",
+          title: "Ciblage de la pauvreté",
+          desc: "Des indices de vulnérabilité construits à partir d'enquêtes auprès des ménages et d'images satellites, pour aider à identifier les bénéficiaires des programmes de protection sociale, avec une décision finale humaine et un droit de recours.",
         },
         {
           icon: "bot",
-          title: "Conseil Agricole par IA",
-          desc: "Détection des maladies par smartphone, calendriers culturaux adaptés au climat, cartographie des sols et recommandations d'intrants en langues locales.",
+          title: "Conseil en langues locales",
+          desc: "Calendriers culturaux adaptés à la météo, informations sur les sols et conseils sur les intrants, envoyés par SMS et message vocal en langues locales.",
         },
         {
           icon: "lineChart",
-          title: "Plateforme d'Intelligence de Marché",
-          desc: "Prévision des prix, analyse des chaînes de valeur, mise en relation acheteurs-vendeurs et détection d'opportunités d'export vers des marchés premium.",
+          title: "Intelligence de marché",
+          desc: "Prévision des prix, analyse des chaînes de valeur et mise en relation entre acheteurs et vendeurs, pour aider les coopératives à mieux vendre.",
         },
         {
           icon: "waves",
-          title: "Cartographie des Inondations et Risques Climatiques",
-          desc: "Détection satellite des inondations en temps réel, cartographie des zones à risque et alertes précoces 72h pour gouvernements et agences humanitaires en Afrique de l'Ouest.",
+          title: "Cartographie des inondations et des risques climatiques",
+          desc: "Détection des inondations par satellite, cartographie des zones à risque et relais des alertes des services météorologiques nationaux auprès des populations concernées.",
         },
         {
           icon: "leaf",
-          title: "Crédits Carbone pour Agriculteurs",
-          desc: "Comptabilité carbone par IA pour petits exploitants : mesure de la séquestration, génération de crédits vérifiés et accès au financement climatique international pour les coopératives.",
+          title: "Mesure du carbone pour les agriculteurs",
+          desc: "Mesurer le carbone stocké par les pratiques agricoles pour aider les coopératives à se préparer au financement climatique.",
         },
         {
           icon: "bookOpen",
-          title: "IA + Savoirs Traditionnels Africains",
-          desc: "Nous numérisons des siècles de sagesse agricole ancestrale — lecture des sols, associations culturales, signaux saisonniers — et les intégrons dans nos modèles pour une IA qui comprend vraiment la terre africaine.",
+          title: "IA et savoirs traditionnels",
+          desc: "Avec les communautés, nous documentons les savoirs agricoles locaux (lecture des sols, associations de cultures, signaux saisonniers) et nous les prenons en compte dans nos modèles.",
         },
       ],
     },
@@ -732,25 +690,17 @@ export const CONTENT: Record<Lang, SiteContent> = {
         { num: "500+", label: "Coopératives partenaires", icon: "handshake" },
       ],
     },
-    showcase: {
-      titleA: "L'Afrique",
-      titleB: "en focus",
-      hint: "Défilez pour agrandir",
-      date: "Surveillance de niveau satellite",
-      heading: "De l'orbite au champ, dans une seule couche d'intelligence",
-      body: "FAYAMA.AI fusionne imagerie satellite, enquêtes de terrain et signaux de marché en une carte vivante des systèmes alimentaires africains, actualisée en continu, lisible par un ministre comme par un chef de coopérative, en ligne ou hors ligne.",
-    },
     tech: {
       tag: "Technologie",
       title: "Comment fonctionne FAYAMA.AI",
       sub: "Une IA de pointe au carrefour de la sécurité alimentaire, de la réduction de la pauvreté et de la transformation agricole, possédée localement, Afrique d'abord.",
       features: [
-        "Imagerie satellite et IA géospatiale pour le suivi des parcelles en temps réel",
-        "Modèles de ciblage de la pauvreté entraînés sur des données de ménages africains",
-        "Vision par ordinateur sur smartphone pour le diagnostic des maladies au champ",
-        "Perspectives de sécurité alimentaire glissantes à 90 jours par prévision prédictive",
-        "Architecture offline-first pour les environnements ruraux à faible connectivité",
-        "Conseil par SMS et voix en langues locales",
+        "Données satellitaires et climatiques ouvertes (Sentinel-2, CHIRPS, ERA5, WaPOR) combinées aux enquêtes de terrain",
+        "Modèles de ciblage de la pauvreté entraînés sur des enquêtes africaines auprès des ménages, avec revue humaine",
+        "Prévisions validées par des mesures de terrain avant d'être diffusées",
+        "Perspectives de sécurité alimentaire à 90 jours publiées avec leur marge d'incertitude",
+        "Conception hors ligne d'abord pour les zones rurales mal connectées",
+        "Conseils par SMS et message vocal en langues locales",
       ],
       pipelineLabel: "Pipeline de données FAYAMA.AI",
       pipeline: [
@@ -777,7 +727,7 @@ export const CONTENT: Record<Lang, SiteContent> = {
         {
           n: "05",
           name: "Mesure d'Impact",
-          desc: "Indicateurs vérifiés, rendements obtenus, ressources ciblées",
+          desc: "Indicateurs fixés dès le départ, utilisateurs actifs, groupes de comparaison",
         },
       ],
     },
@@ -879,17 +829,19 @@ export const CONTENT: Record<Lang, SiteContent> = {
             title: "La réalité du terrain d'abord",
             desc: "Nous concevons nos outils pour qu'ils fonctionnent là où la connexion est faible et où les défis sont immenses. Pas de gadgets, que du concret.",
             gradient: "from-brand to-brand-600",
-            img: "/images/insight_food_security.png",
+            img: "/images/insight_food_security.webp",
           },
           {
             title: "Des actes, pas des promesses",
             desc: "Nous visons à mesurer notre succès par des résultats vérifiables sur le terrain, et non par le volume de données traitées.",
             gradient: "from-[#1565C0] to-[#1976D2]",
+            img: "/images/insight_crop_disease.webp",
           },
           {
             title: "Pour et par les locaux",
             desc: "Toutes nos solutions sont la propriété de l'écosystème local. Nous valorisons les langues nationales et les savoirs traditionnels agricoles.",
             gradient: "from-gold to-gold-400",
+            img: "/images/fayama_hero_experts.webp",
           }
         ]
       },
@@ -905,34 +857,35 @@ export const CONTENT: Record<Lang, SiteContent> = {
       }
     },
     insights: {
-      tag: "Analyses & recherche",
-      title: "Depuis le lab FAYAMA.AI",
-      sub: "Réflexions de fond, rapports de terrain et recherche en IA au carrefour de l'agriculture et de la sécurité alimentaire en Afrique.",
+      tag: "Recherche",
+      title: "Ce que dit la recherche",
+      sub: "Des études publiées qui guident notre travail, avec leurs limites. Ce sont les résultats d'autres équipes, pas ceux de FAYAMA.AI.",
+      read: "Lire l'étude",
       posts: [
         {
-          cat: "Sécurité Alimentaire",
-          title:
-            "Alerte Précoce par IA : Prédire les Crises Alimentaires 90 Jours à l'Avance",
-          desc: "Notre moteur de prévision combine données climatiques, modèles de cultures et simulations de marché pour offrir aux États une fenêtre cruciale pour agir.",
-          date: "Mai 2026 · 8 min de lecture",
+          cat: "Conseil numérique",
+          title: "Le conseil par téléphone : des effets réels mais modestes",
+          desc: "Sur six études, l'information agricole envoyée par téléphone a augmenté les rendements d'environ 4 % en moyenne et rendu plus probable l'adoption des intrants recommandés, pour un coût très faible.",
+          date: "Fabregas, Kremer et Schilbach, Science, 2019",
           img: IMG.field,
+          url: "https://doi.org/10.1126/science.aay3038",
           featured: true,
         },
         {
-          cat: "Ciblage de la Pauvreté",
-          title:
-            "Au-delà du Test de Moyens : le Machine Learning pour la Protection Sociale",
-          desc: "Comment des modèles ML d'ensemble entraînés sur des enquêtes ménages surpassent de 40 % le ciblage traditionnel.",
-          date: "Avril 2026 · 6 min de lecture",
+          cat: "Cartographie de la pauvreté",
+          title: "Cartographier la pauvreté depuis l'espace, avec prudence",
+          desc: "Les images satellites et l'apprentissage automatique expliquent jusqu'à 75 % des variations de la richesse locale dans cinq pays africains. Au Togo, le ciblage par apprentissage automatique a réduit les erreurs d'exclusion par rapport au ciblage géographique, mais reste moins précis qu'un registre social complet.",
+          date: "Jean et al., Science, 2016 ; Aiken et al., Nature, 2022",
           img: IMG.satellite,
+          url: "https://doi.org/10.1126/science.aaf7894",
         },
         {
-          cat: "IA Agricole",
-          title:
-            "Détection des Maladies par Smartphone : Résultats de Terrain",
-          desc: "Une vision par ordinateur atteignant 87 % de précision sur le diagnostic des maladies du maïs au sud du Sénégal.",
-          date: "Mars 2026 · 5 min de lecture",
+          cat: "Estimation des rendements",
+          title: "Les petites parcelles exigent une validation sur le terrain",
+          desc: "Sur des parcelles de maïs de petits producteurs au Kenya, les rendements estimés par satellite correspondaient aux mesures de terrain avec un R² de 0,4 au mieux, et seulement lorsque la surface des parcelles était mesurée avec précision.",
+          date: "Burke et Lobell, PNAS, 2017",
           img: IMG.phone,
+          url: "https://doi.org/10.1073/pnas.1616919114",
         },
       ],
     },
@@ -990,34 +943,21 @@ export const CONTENT: Record<Lang, SiteContent> = {
       cta1: "Gis Safara yi",
       cta2: "Sàaku Demo",
       stats: [
-        { num: "307 M", label: "Nit ñu dul lekk bu baax ci Afrik, 2024 (SOFI 2025)" },
-        { num: "20,2 %", label: "Ci nit ñi ci Afrik, 2024 (SOFI 2025)" },
-        { num: "2,3 Md", label: "Ñu am insécurité alimentaire ci àdduna, 2024" },
-        { num: "2030", label: "Bés bi ODD 2 (Faim zéro) war a am" },
+        { num: "309 M", label: "Personnes souffrant de la faim en Afrique, 2025 (SOFI 2026)" },
+        { num: "20 %", label: "De la population africaine, 2025 (SOFI 2026)" },
+        { num: "54,8 M", label: "En phase Crise ou pire, Sahel et Afrique de l'Ouest, soudure 2026" },
+        { num: "2030", label: "Échéance de l'ODD 2, Faim zéro" },
       ],
-      globeCaption: "Suivi ci jamono ji · Afrik bu Sowwu ak fu sori",
     },
     problem: {
       tag: "Jafe-jafe bi",
       title: "Xaar ngir jàll jafe-jafe lekk",
       body: "Jafe-jafe bi du rekk ñàkk ressources : xibaar yu baax ci waxtu bi la ñàkk. FAYAMA.AI di liggéey ngir tekki données satellite, climat ak enquêtes ci signaux risque yu jëkk, ngir organisations yi mën a jëf laata crise bi di yokku.",
       cards: [
-        {
-          num: "307 M",
-          label: "Nit ñu dul lekk bu baax ci Afrik ci 2024 (FAO et al., SOFI 2025).",
-        },
-        {
-          num: "20,2 %",
-          label: "Ci nit ñi ci Afrik ñu dul lekk bu baax, 2024 (SOFI 2025).",
-        },
-        {
-          num: "2,3 Md",
-          label: "Nit ñi ci àdduna ñu am insécurité alimentaire ci 2024, ñu ngi tollu ci 28 % ci nit ñi (SOFI 2025).",
-        },
-        {
-          num: "2030",
-          label: "Bés bi ODD 2 war a am. Sunu pilote di xool signaux risque ci niveau commune ngir action anticipatoire ci Senegaal.",
-        },
+        { num: "309 M", label: "Personnes souffrant de la faim en Afrique en 2025 (FAO et al., SOFI 2026)." },
+        { num: "20 %", label: "Part de la population africaine souffrant de la faim en 2025 (SOFI 2026)." },
+        { num: "54,8 M", label: "Personnes en phase Crise ou pire au Sahel, en Afrique de l'Ouest et au Cameroun, de juin à août 2026 (Cadre Harmonisé). Aucune analyse valide n'était disponible pour le Burkina Faso." },
+        { num: "2030", label: "Échéance de l'Objectif de développement durable 2. Notre pilote porte sur des signaux de risque à l'échelle de la commune, pour appuyer l'action anticipatoire au Sénégal." },
       ],
     },
     acronym: {
@@ -1069,39 +1009,74 @@ export const CONTENT: Record<Lang, SiteContent> = {
       sub: "FAYAMA.AI mungi liggéey ci juróom-benn gox yu and ngir am liggéey bu rëy ci dund ak mbay mi ci Afrik.",
       pillars: [
         {
+          icon: "activity",
+          title: "Évaluations d'impact",
+          desc: "Nous mesurons l'effet réel des programmes agricoles et alimentaires en comparant leurs bénéficiaires à un groupe de comparaison, pour montrer aux gouvernements, ONG et bailleurs ce qui fonctionne et où réorienter les moyens.",
+        },
+        {
+          icon: "network",
+          title: "Macro-simulations",
+          desc: "Que devient la production alimentaire nationale si les pluies baissent de 20 % ou si le prix des engrais flambe ? Nous modélisons des scénarios à l'échelle d'un pays ou d'une région pour aider les décideurs à anticiper les chocs et à préparer leur réponse.",
+        },
+        {
+          icon: "microscope",
+          title: "Micro-simulations",
+          desc: "Au niveau des ménages et des coopératives, nos modèles identifient ceux qui seraient les plus touchés par un scénario donné, pour mieux cibler l'aide, le crédit et le conseil.",
+        },
+        {
+          icon: "userCheck",
+          title: "Identité numérique agricole",
+          desc: "Avec son consentement, nous construisons pour chaque agriculteur un profil vérifié : parcelles localisées par GPS, pratiques culturales, coopérative, historique des saisons et langue. Ce profil peut faciliter l'accès au crédit et complète les registres publics de producteurs.",
+        },
+        {
+          icon: "stethoscope",
+          title: "Conseil agronomique à distance",
+          desc: "Quand un agriculteur remarque un problème sur ses cultures, l'agronome le plus proche peut être à des dizaines de kilomètres. Il envoie une photo ou un message vocal, un agronome examine la demande et répond dans sa langue, et un technicien se déplace si besoin.",
+        },
+        {
+          icon: "satellite",
+          title: "Surveillance satellite",
+          desc: "Nous analysons les images gratuites de Sentinel-2, renouvelées environ tous les cinq jours, avec les estimations de pluie CHIRPS, pour repérer les anomalies, estimer les rendements avant la récolte et évaluer le risque par zone. Les estimations sont validées sur le terrain avant d'être diffusées.",
+        },
+        {
+          icon: "aperture",
+          title: "Inspection par drone",
+          desc: "Le satellite donne la vue d'ensemble ; le drone, équipé de capteurs, apporte le détail : cartes précises des parcelles, vérification sur place de ce que montre le satellite et données pour calibrer nos modèles.",
+        },
+        {
           icon: "sprout",
-          title: "Karangug Dund",
-          desc: "Sistem xibaar laata jafe-jafe di jot ak nataalu dund ngir nguur yi ak ONG yi.",
+          title: "Intelligence pour la sécurité alimentaire",
+          desc: "Des signaux d'alerte précoce à l'échelle de la commune et de la coopérative, conçus en complément des systèmes existants comme le Cadre Harmonisé, HungerMap LIVE du PAM et le GEOGLAM Crop Monitor.",
         },
         {
           icon: "mapPinned",
-          title: "Cibla Ñak bi",
-          desc: "Sistem cibla ñi gën a yelloo dimbali ci jamono ji ngir porogaraam protection sociale.",
+          title: "Ciblage de la pauvreté",
+          desc: "Des indices de vulnérabilité construits à partir d'enquêtes auprès des ménages et d'images satellites, pour aider à identifier les bénéficiaires des programmes de protection sociale, avec une décision finale humaine et un droit de recours.",
         },
         {
           icon: "bot",
-          title: "Ndigal Mbay ak IA",
-          desc: "Détection woppi mbay ak téléphone, almana bay gu and ak jawwu ji ci lammeñu gox yi.",
+          title: "Conseil en langues locales",
+          desc: "Calendriers culturaux adaptés à la météo, informations sur les sols et conseils sur les intrants, envoyés par SMS et message vocal en langues locales.",
         },
         {
           icon: "lineChart",
-          title: "Plateforme Ja mi",
-          desc: "Wone njaaxum alal yi, jokkoo baykat yi ak jëndkat yi ngir ja gu baax.",
+          title: "Intelligence de marché",
+          desc: "Prévision des prix, analyse des chaînes de valeur et mise en relation entre acheteurs et vendeurs, pour aider les coopératives à mieux vendre.",
         },
         {
           icon: "waves",
-          title: "Nataalu Ndaw ak Jafe Jawwu",
-          desc: "Détection satellite ndaw mi ci jamono ji, nataalu gox yu jafandoo ak alarme 72h ngir nguur yi ak ONG yi ci Afrik bu Sowwu.",
+          title: "Cartographie des inondations et des risques climatiques",
+          desc: "Détection des inondations par satellite, cartographie des zones à risque et relais des alertes des services météorologiques nationaux auprès des populations concernées.",
         },
         {
           icon: "leaf",
-          title: "Crédit Carbone ngir Baykat",
-          desc: "Comptabilité carbone ak IA ngir baykat yu ndaw yi, meññent carbone séquestrée, crédit vérifiée ak jokkoo ak financement climatique international.",
+          title: "Mesure du carbone pour les agriculteurs",
+          desc: "Mesurer le carbone stocké par les pratiques agricoles pour aider les coopératives à se préparer au financement climatique.",
         },
         {
           icon: "bookOpen",
-          title: "IA ak Xam-Xam Tradisiyoneel Afrik",
-          desc: "Dañuy digitaliseer xam-xam mbay mi bu yëgëleel si dëkk bi — leer suuf, andal cultures, wactaaney — ak intégrer ci sunu modèle yi ngir IA bi xam tay yoon suuf Afrik.",
+          title: "IA et savoirs traditionnels",
+          desc: "Avec les communautés, nous documentons les savoirs agricoles locaux (lecture des sols, associations de cultures, signaux saisonniers) et nous les prenons en compte dans nos modèles.",
         },
       ],
     },
@@ -1116,25 +1091,17 @@ export const CONTENT: Record<Lang, SiteContent> = {
         { num: "500+", label: "Kureel yu ñu andal", icon: "handshake" },
       ],
     },
-    showcase: {
-      titleA: "Afrik",
-      titleB: "ci Focus",
-      hint: "Suxël ngir yaatal",
-      date: "Wone and ak satellite",
-      heading: "Jóge satellite ba ci gox mi, ci benn liggéey",
-      body: "FAYAMA.AI dafay andal nataalu satellite, enquêtes gox mi ak ja mi ci benn nataalu dund ci Afrik, refreshed continuously, readable by a minister or cooperative leader.",
-    },
     tech: {
       tag: "Xarala",
       title: "Naka la FAYAMA.AI di liggéeyé",
       sub: "IA bu bees ci karangug dund, yokk alal ak sopp mbay mi, sunu alal, Afrik dafay jiitu.",
       features: [
-        "Satellite ak IA ngir wone mbay mi ci jamono ji",
-        "Sistem cibla ñak and ak alal gox yu Afrik",
-        "Vision ordinateur ci téléphone ngir woppi mbay mi ci gox mi",
-        "Xibaar dund ci 90 fan yu and ak wone jafe-jafe",
-        "Sistem offline-first ngir rural yi amul réseau bu baax",
-        "Conseil SMS ak baat ci lammeñu gox yi",
+        "Données satellitaires et climatiques ouvertes (Sentinel-2, CHIRPS, ERA5, WaPOR) combinées aux enquêtes de terrain",
+        "Modèles de ciblage de la pauvreté entraînés sur des enquêtes africaines auprès des ménages, avec revue humaine",
+        "Prévisions validées par des mesures de terrain avant d'être diffusées",
+        "Perspectives de sécurité alimentaire à 90 jours publiées avec leur marge d'incertitude",
+        "Conception hors ligne d'abord pour les zones rurales mal connectées",
+        "Conseils par SMS et message vocal en langues locales",
       ],
       pipelineLabel: "Liggéey Xibaar FAYAMA.AI",
       pipeline: [
@@ -1161,7 +1128,7 @@ export const CONTENT: Record<Lang, SiteContent> = {
         {
           n: "05",
           name: "Rëy Liggéey bi",
-          desc: "Indicateurs yu ñu seetlu, rendement yu am, ressources yu ñu jublu",
+          desc: "Indicateurs fixés dès le départ, utilisateurs actifs, groupes de comparaison",
         },
       ],
     },
@@ -1243,32 +1210,35 @@ export const CONTENT: Record<Lang, SiteContent> = {
       ],
     },
     insights: {
-      tag: "Recherche & Analyses",
-      title: "Jóge Lab bu FAYAMA.AI",
-      sub: "Recherche en IA ak rapports gox mi ci mbay mi ak karangug dund ci Afrik.",
+      tag: "Recherche",
+      title: "Ce que dit la recherche",
+      sub: "Des études publiées qui guident notre travail, avec leurs limites. Ce sont les résultats d'autres équipes, pas ceux de FAYAMA.AI.",
+      read: "Lire l'étude",
       posts: [
         {
-          cat: "Karangug Dund",
-          title:
-            "Alerte Précoce and ak IA: Wone Jafe-jafe Dund 90 Fan laata mu jot",
-          desc: "Sunu engine di wone mbay mi, jawwu ji ak ja mi ngir nguur yi mën a jëf.",
-          date: "May 2026 · 8 min read",
+          cat: "Conseil numérique",
+          title: "Le conseil par téléphone : des effets réels mais modestes",
+          desc: "Sur six études, l'information agricole envoyée par téléphone a augmenté les rendements d'environ 4 % en moyenne et rendu plus probable l'adoption des intrants recommandés, pour un coût très faible.",
+          date: "Fabregas, Kremer et Schilbach, Science, 2019",
           img: IMG.field,
+          url: "https://doi.org/10.1126/science.aay3038",
           featured: true,
         },
         {
-          cat: "Cibla Ñak bi",
-          title: "Au-delà de PMT: Machine Learning ngir Protection Sociale",
-          desc: "Naka la modèles ML di surpasser cibla traditionnel ci 40% ci surveys yi.",
-          date: "April 2026 · 6 min read",
+          cat: "Cartographie de la pauvreté",
+          title: "Cartographier la pauvreté depuis l'espace, avec prudence",
+          desc: "Les images satellites et l'apprentissage automatique expliquent jusqu'à 75 % des variations de la richesse locale dans cinq pays africains. Au Togo, le ciblage par apprentissage automatique a réduit les erreurs d'exclusion par rapport au ciblage géographique, mais reste moins précis qu'un registre social complet.",
+          date: "Jean et al., Science, 2016 ; Aiken et al., Nature, 2022",
           img: IMG.satellite,
+          url: "https://doi.org/10.1126/science.aaf7894",
         },
         {
-          cat: "IA Agricole",
-          title: "Smartphone wone woppi mbay: Liggéey gox mi",
-          desc: "Computer vision and ak 87% précision ci maize-disease gox bu sud bu Senegaal.",
-          date: "March 2026 · 5 min read",
+          cat: "Estimation des rendements",
+          title: "Les petites parcelles exigent une validation sur le terrain",
+          desc: "Sur des parcelles de maïs de petits producteurs au Kenya, les rendements estimés par satellite correspondaient aux mesures de terrain avec un R² de 0,4 au mieux, et seulement lorsque la surface des parcelles était mesurée avec précision.",
+          date: "Burke et Lobell, PNAS, 2017",
           img: IMG.phone,
+          url: "https://doi.org/10.1073/pnas.1616919114",
         },
       ],
     },
@@ -1326,34 +1296,21 @@ export const CONTENT: Record<Lang, SiteContent> = {
       cta1: "Explorar Soluciones",
       cta2: "Solicitar Demo",
       stats: [
-        { num: "307 M", label: "Personas subalimentadas en África, 2024 (SOFI 2025)" },
-        { num: "20,2 %", label: "De la población de África, 2024 (SOFI 2025)" },
-        { num: "2.300 M", label: "En inseguridad alimentaria moderada o grave en el mundo, 2024" },
-        { num: "2030", label: "Fecha límite del ODS 2, Hambre cero" },
+        { num: "309 M", label: "Personas con hambre en África, 2025 (SOFI 2026)" },
+        { num: "20 %", label: "De la población de África, 2025 (SOFI 2026)" },
+        { num: "54,8 M", label: "En Crisis o peor, Sahel y África Occidental, período de escasez 2026" },
+        { num: "2030", label: "Fecha meta del ODS 2, Hambre Cero" },
       ],
-      globeCaption: "Cobertura en vivo · África Occidental y más allá",
     },
     problem: {
       tag: "El Desafío",
       title: "Anticipar las crisis alimentarias",
       body: "La brecha no es solo una falta de recursos: es una falta de información local y oportuna. FAYAMA.AI trabaja para convertir datos satelitales, climáticos y de encuestas en señales tempranas de riesgo sobre las que las organizaciones puedan actuar antes de que una crisis alcance su punto máximo.",
       cards: [
-        {
-          num: "307 M",
-          label: "Personas subalimentadas en África en 2024 (FAO et al., SOFI 2025).",
-        },
-        {
-          num: "20,2 %",
-          label: "Proporción de la población africana subalimentada, 2024 (SOFI 2025).",
-        },
-        {
-          num: "2.300 M",
-          label: "Personas en inseguridad alimentaria moderada o grave en el mundo en 2024, el 28 % de la población mundial (SOFI 2025).",
-        },
-        {
-          num: "2030",
-          label: "Fecha límite del Objetivo de Desarrollo Sostenible 2. Nuestro piloto se centra en señales de riesgo a escala comunal para apoyar la acción anticipatoria en Senegal.",
-        },
+        { num: "309 M", label: "Personas que padecían hambre en África en 2025 (FAO et al., SOFI 2026)." },
+        { num: "20 %", label: "Proporción de la población de África que padecía hambre en 2025 (SOFI 2026)." },
+        { num: "54,8 M", label: "Personas en fase de Crisis o peor en el Sahel, África Occidental y Camerún, de junio a agosto de 2026 (Cadre Harmonisé). No se disponía de un análisis válido para Burkina Faso." },
+        { num: "2030", label: "Fecha meta del Objetivo de Desarrollo Sostenible 2. Nuestro piloto se centra en señales de riesgo a nivel de comuna para apoyar la acción anticipatoria en Senegal." },
       ],
     },
     acronym: {
@@ -1405,39 +1362,74 @@ export const CONTENT: Record<Lang, SiteContent> = {
       sub: "FAYAMA.AI opera en cuatro dominios interconectados que se refuerzan mutuamente para crear un ecosistema integral para los sistemas agrícolas y alimentarios de África.",
       pillars: [
         {
+          icon: "activity",
+          title: "Evaluaciones de impacto",
+          desc: "Medimos el efecto real de los programas agrícolas y de seguridad alimentaria comparando a los beneficiarios con un grupo de comparación, para ofrecer a gobiernos, ONG y financiadores evidencia sobre lo que funciona y hacia dónde reorientar los recursos.",
+        },
+        {
+          icon: "network",
+          title: "Macrosimulaciones",
+          desc: "¿Qué ocurre con la producción nacional de alimentos si las lluvias disminuyen un 20 % o si los precios de los fertilizantes se disparan? Modelamos escenarios nacionales y regionales para que los responsables de políticas puedan anticipar las crisis y preparar su respuesta.",
+        },
+        {
+          icon: "microscope",
+          title: "Microsimulaciones",
+          desc: "A nivel de hogares y cooperativas, nuestros modelos identifican quiénes se verían más afectados por un escenario determinado, para ayudar a focalizar la ayuda, el crédito y los servicios de asesoría.",
+        },
+        {
+          icon: "userCheck",
+          title: "Identidad digital agrícola",
+          desc: "Con su consentimiento, creamos un registro verificado para cada agricultor: parcelas georreferenciadas por GPS, prácticas de cultivo, cooperativa, historial de temporadas e idioma preferido. Puede facilitar el acceso al crédito y está diseñado para complementar los registros públicos de agricultores.",
+        },
+        {
+          icon: "stethoscope",
+          title: "Asesoría agronómica a distancia",
+          desc: "Cuando un agricultor detecta un problema en sus cultivos, el agrónomo más cercano puede estar a decenas de kilómetros. El agricultor envía una foto o un mensaje de voz, un agrónomo lo revisa y responde en el idioma del agricultor, y un técnico realiza una visita cuando es necesario.",
+        },
+        {
+          icon: "satellite",
+          title: "Monitoreo satelital",
+          desc: "Analizamos imágenes gratuitas de Sentinel-2, que se renuevan aproximadamente cada cinco días, junto con las estimaciones de lluvia de CHIRPS para detectar anomalías, estimar los rendimientos antes de la cosecha y calificar el riesgo por zona. Las estimaciones se validan en campo antes de compartirse.",
+        },
+        {
+          icon: "aperture",
+          title: "Inspección con drones",
+          desc: "Donde los satélites ofrecen la visión de conjunto, los drones equipados con sensores aportan el detalle a nivel de parcela: mapas precisos, verificaciones sobre el terreno de lo que muestran los satélites y datos para calibrar nuestros modelos.",
+        },
+        {
           icon: "sprout",
-          title: "Inteligencia de Seguridad Alimentaria",
-          desc: "Sistemas de alerta temprana de IA, análisis de la canasta alimentaria, mapeo de nutrición y balances alimentarios nacionales para gobiernos y agencias.",
+          title: "Inteligencia sobre seguridad alimentaria",
+          desc: "Señales de alerta temprana a nivel de municipio y de cooperativa, diseñadas para complementar los sistemas existentes, como el Cadre Harmonisé, HungerMap LIVE del PMA y el GEOGLAM Crop Monitor.",
         },
         {
           icon: "mapPinned",
-          title: "Motor de Focalización de la Pobreza",
-          desc: "Índices de vulnerabilidad dinámicos, pruebas de medios indirectos mediante ML e identificación en tiempo real de beneficiarios para programas de protección social.",
+          title: "Focalización de la pobreza",
+          desc: "Índices de vulnerabilidad elaborados a partir de encuestas de hogares e imágenes satelitales para ayudar a identificar a los beneficiarios de los programas de protección social, con la decisión final a cargo de personas y un derecho de apelación.",
         },
         {
           icon: "bot",
-          title: "Asesoramiento Agrícola por IA",
-          desc: "Detección de enfermedades de cultivos por smartphone, calendarios de siembra adaptados al clima, mapeo digital de suelos y recomendaciones en idiomas locales.",
+          title: "Asesoría en idiomas locales",
+          desc: "Calendarios de cultivo adaptados al clima, información sobre suelos y recomendaciones sobre insumos, enviados por SMS y mensajes de voz en idiomas locales.",
         },
         {
           icon: "lineChart",
-          title: "Plataforma de Inteligencia de Mercado",
-          desc: "Pronóstico de precios, análisis de cadenas de valor, emparejamiento de compradores-vendedores y descubrimiento de oportunidades de exportación.",
+          title: "Inteligencia de mercado",
+          desc: "Previsión de precios, análisis de cadenas de valor y vinculación entre compradores y vendedores para ayudar a las cooperativas a vender a mejores precios.",
         },
         {
           icon: "waves",
-          title: "Cartografía de Inundaciones y Riesgos Climáticos",
-          desc: "Detección satelital de inundaciones en tiempo real, mapeo de zonas de riesgo y alertas tempranas de 72h para gobiernos y agencias humanitarias en África Occidental.",
+          title: "Mapeo de riesgos climáticos y de inundación",
+          desc: "Detección satelital de inundaciones, mapeo de las zonas en riesgo y difusión de las alertas meteorológicas nacionales a las comunidades afectadas.",
         },
         {
           icon: "leaf",
-          title: "Créditos de Carbono para Agricultores",
-          desc: "Contabilidad de carbono por IA para pequeños agricultores: medición de la secuestración, generación de créditos verificados y acceso al financiamiento climático internacional.",
+          title: "Medición de carbono para agricultores",
+          desc: "Medición del carbono almacenado gracias a las prácticas agrícolas para ayudar a las cooperativas a prepararse para el financiamiento climático.",
         },
         {
           icon: "bookOpen",
-          title: "IA + Saberes Tradicionales Africanos",
-          desc: "Digitalizamos siglos de sabiduría agrícola ancestral — lectura de suelos, asociaciones de cultivos, señales estacionales — e integramos en nuestros modelos para una IA que comprende de verdad la tierra africana.",
+          title: "IA y conocimientos tradicionales",
+          desc: "Junto con las comunidades, documentamos los conocimientos agrícolas locales (lectura del suelo, cultivos asociados, señales estacionales) y los tenemos en cuenta en nuestros modelos.",
         },
       ],
     },
@@ -1452,25 +1444,17 @@ export const CONTENT: Record<Lang, SiteContent> = {
         { num: "500+", label: "Cooperativas asociadas", icon: "handshake" },
       ],
     },
-    showcase: {
-      titleA: "África",
-      titleB: "en Foco",
-      hint: "Desplazar para expandir",
-      date: "Monitoreo de grado satelital",
-      heading: "Desde la órbita hasta el campo, en una sola capa de inteligencia",
-      body: "FAYAMA.AI fusiona imágenes satelitales, encuestas de campo y señales de mercado en un solo mapa vivo de los sistemas alimentarios africanos, actualizado continuamente.",
-    },
     tech: {
       tag: "Tecnología",
       title: "Cómo Funciona FAYAMA.AI",
       sub: "IA de vanguardia en la intersección de seguridad alimentaria, reducción de pobreza y transformación agrícola, propiedad local, África primero.",
       features: [
-        "Imágenes satelitales e IA geoespacial para monitoreo de parcelas en tiempo real",
-        "Modelos de focalización de pobreza mediante ML entrenados con datos de hogares africanos",
-        "Visión por computadora en smartphone para diagnóstico de enfermedades de cultivos en el campo",
-        "Perspectivas de seguridad alimentaria a 90 días mediante modelos predictivos",
-        "Arquitectura offline-first para entornos rurales con baja conectividad",
-        "Asesoramiento por SMS y voz en idiomas locales",
+        "Datos satelitales y climáticos abiertos (Sentinel-2, CHIRPS, ERA5, WaPOR) combinados con encuestas de campo",
+        "Modelos de focalización de la pobreza entrenados con encuestas de hogares africanas, con revisión humana",
+        "Previsiones validadas con mediciones de campo antes de compartirse",
+        "Perspectivas de seguridad alimentaria a 90 días publicadas con su margen de incertidumbre",
+        "Diseño que funciona primero sin conexión, para zonas rurales con baja conectividad",
+        "Asesoría por SMS y mensajes de voz en idiomas locales",
       ],
       pipelineLabel: "Pipeline de Datos de FAYAMA.AI",
       pipeline: [
@@ -1497,7 +1481,7 @@ export const CONTENT: Record<Lang, SiteContent> = {
         {
           n: "05",
           name: "Medición de Impacto",
-          desc: "Indicadores verificados, rendimientos logrados, recursos focalizados",
+          desc: "Indicadores definidos desde el inicio, usuarios activos, grupos de comparación",
         },
       ],
     },
@@ -1579,33 +1563,35 @@ export const CONTENT: Record<Lang, SiteContent> = {
       ],
     },
     insights: {
-      tag: "Investigación y Perspectivas",
-      title: "Desde el Laboratorio FAYAMA.AI",
-      sub: "Liderazgo de opinión, informes de campo e investigación en IA en la intersección de agricultura y seguridad alimentaria en África.",
+      tag: "Investigación",
+      title: "Lo que muestra la investigación",
+      sub: "Estudios publicados que orientan nuestro trabajo, con sus limitaciones. Son resultados de otros equipos, no resultados de FAYAMA.AI.",
+      read: "Leer el estudio",
       posts: [
         {
-          cat: "Seguridad Alimentaria",
-          title:
-            "Alerta Temprana por IA: Predicción de Crisis Alimentarias 90 Días Antes de que Ocurran",
-          desc: "Nuestro motor predictivo combina datos climáticos, modelos de cultivos y simulaciones de mercado para dar a los gobiernos una ventana crítica para actuar.",
-          date: "Mayo 2026 · 8 min de lectura",
+          cat: "Asesoría digital",
+          title: "Asesoría por teléfono: efectos reales pero modestos",
+          desc: "En seis estudios, la información agrícola enviada por teléfono aumentó los rendimientos en alrededor de un 4 % en promedio e hizo más probable la adopción de los insumos recomendados, a un costo muy bajo.",
+          date: "Fabregas, Kremer y Schilbach, Science, 2019",
           img: IMG.field,
+          url: "https://doi.org/10.1126/science.aay3038",
           featured: true,
         },
         {
-          cat: "Focalización de Pobreza",
-          title:
-            "Más Allá de las Pruebas Indirectas de Medios: ML para la Protección Social",
-          desc: "Cómo los modelos ML entrenados con encuestas de hogares superan a los métodos de focalización tradicionales en un 40%.",
-          date: "Abril 2026 · 6 min de lectura",
+          cat: "Mapeo de la pobreza",
+          title: "Mapear la pobreza desde el espacio, con cautela",
+          desc: "Las imágenes satelitales y el aprendizaje automático explican hasta el 75 % de la variación de la riqueza local en cinco países africanos. En Togo, la focalización mediante aprendizaje automático redujo los errores de exclusión en comparación con la focalización geográfica, pero siguió siendo menos precisa que un registro social completo.",
+          date: "Jean et al., Science, 2016; Aiken et al., Nature, 2022",
           img: IMG.satellite,
+          url: "https://doi.org/10.1126/science.aaf7894",
         },
         {
-          cat: "IA Agrícola",
-          title: "Detección de Enfermedades de Cultivos con Smartphone: Resultados de Campo",
-          desc: "Visión artificial que alcanza el 87% de precisión en el diagnóstico de enfermedades del maíz en el sur de Senegal.",
-          date: "Marzo 2026 · 5 min de lectura",
+          cat: "Estimaciones de rendimiento",
+          title: "Las parcelas pequeñas requieren validación en campo",
+          desc: "En parcelas de maíz de pequeños productores en Kenia, las estimaciones satelitales de rendimiento coincidieron con las mediciones de campo con un R² de 0,4 en el mejor de los casos, y solo cuando la superficie de las parcelas se midió con precisión.",
+          date: "Burke y Lobell, PNAS, 2017",
           img: IMG.phone,
+          url: "https://doi.org/10.1073/pnas.1616919114",
         },
       ],
     },
@@ -1663,34 +1649,21 @@ export const CONTENT: Record<Lang, SiteContent> = {
       cta1: "Explorar Soluções",
       cta2: "Solicitar Demo",
       stats: [
-        { num: "307 M", label: "Pessoas subalimentadas em África, 2024 (SOFI 2025)" },
-        { num: "20,2 %", label: "Da população de África, 2024 (SOFI 2025)" },
-        { num: "2,3 mil M", label: "Em insegurança alimentar moderada ou grave no mundo, 2024" },
-        { num: "2030", label: "Prazo do ODS 2, Fome zero" },
+        { num: "309 M", label: "Enfrentam a fome em África, 2025 (SOFI 2026)" },
+        { num: "20 %", label: "Da população de África, 2025 (SOFI 2026)" },
+        { num: "54,8 M", label: "Em Crise ou pior, Sahel e África Ocidental, período de escassez 2026" },
+        { num: "2030", label: "Data-alvo do ODS 2, Fome Zero" },
       ],
-      globeCaption: "Cobertura ao vivo · África Ocidental e além",
     },
     problem: {
       tag: "O Desafio",
       title: "Antecipar as crises alimentares",
       body: "A lacuna não é apenas falta de recursos: é falta de informação local e oportuna. A FAYAMA.AI trabalha para transformar dados de satélite, clima e inquéritos em sinais precoces de risco, sobre os quais as organizações possam agir antes de uma crise atingir o pico.",
       cards: [
-        {
-          num: "307 M",
-          label: "Pessoas subalimentadas em África em 2024 (FAO et al., SOFI 2025).",
-        },
-        {
-          num: "20,2 %",
-          label: "Proporção da população africana subalimentada, 2024 (SOFI 2025).",
-        },
-        {
-          num: "2,3 mil M",
-          label: "Pessoas em insegurança alimentar moderada ou grave no mundo em 2024, ou 28 % da população mundial (SOFI 2025).",
-        },
-        {
-          num: "2030",
-          label: "Prazo do Objetivo de Desenvolvimento Sustentável 2. O nosso piloto centra-se em sinais de risco à escala comunal para apoiar a ação antecipatória no Senegal.",
-        },
+        { num: "309 M", label: "Pessoas que enfrentam a fome em África em 2025 (FAO et al., SOFI 2026)." },
+        { num: "20 %", label: "Proporção da população de África que enfrenta a fome em 2025 (SOFI 2026)." },
+        { num: "54,8 M", label: "Pessoas em fase de Crise ou pior no Sahel, na África Ocidental e nos Camarões, de junho a agosto de 2026 (Cadre Harmonisé). Não estava disponível nenhuma análise válida para o Burkina Faso." },
+        { num: "2030", label: "Data-alvo do Objetivo de Desenvolvimento Sustentável 2. O nosso projeto-piloto centra-se em sinais de risco ao nível da comuna para apoiar a ação antecipatória no Senegal." },
       ],
     },
     acronym: {
@@ -1742,39 +1715,74 @@ export const CONTENT: Record<Lang, SiteContent> = {
       sub: "A FAYAMA.AI opera em quatro áreas interligadas que se reforçam mutuamente para criar um ecossistema completo para os sistemas agrícolas e alimentares de África.",
       pillars: [
         {
+          icon: "activity",
+          title: "Avaliações de Impacto",
+          desc: "Medimos o efeito real dos programas agrícolas e de segurança alimentar comparando os beneficiários com um grupo de comparação, fornecendo aos governos, às ONG e aos financiadores evidências sobre o que funciona e sobre onde redirecionar os recursos.",
+        },
+        {
+          icon: "network",
+          title: "Macrossimulações",
+          desc: "O que acontece à produção alimentar nacional se a precipitação cair 20 % ou se os preços dos fertilizantes dispararem? Modelamos cenários nacionais e regionais para que os decisores políticos possam antecipar choques e preparar a sua resposta.",
+        },
+        {
+          icon: "microscope",
+          title: "Microssimulações",
+          desc: "Ao nível dos agregados familiares e das cooperativas, os nossos modelos identificam quem seria mais afetado por um determinado cenário, para ajudar a orientar a ajuda, o crédito e os serviços de aconselhamento.",
+        },
+        {
+          icon: "userCheck",
+          title: "Identidade Digital Agrícola",
+          desc: "Com o seu consentimento, criamos um registo verificado para cada agricultor: parcelas cartografadas por GPS, práticas culturais, cooperativa, histórico das campanhas agrícolas e língua preferida. Pode facilitar o acesso ao crédito e foi concebido para complementar os registos públicos de agricultores.",
+        },
+        {
+          icon: "stethoscope",
+          title: "Aconselhamento Agronómico à Distância",
+          desc: "Quando um agricultor deteta um problema nas suas culturas, o agrónomo mais próximo pode estar a dezenas de quilómetros. O agricultor envia uma fotografia ou uma mensagem de voz, um agrónomo analisa-a e responde na língua do agricultor, e um técnico desloca-se ao local quando necessário.",
+        },
+        {
+          icon: "satellite",
+          title: "Monitorização por Satélite",
+          desc: "Analisamos imagens gratuitas Sentinel-2, renovadas aproximadamente a cada cinco dias, juntamente com as estimativas de precipitação CHIRPS, para assinalar anomalias, estimar os rendimentos antes da colheita e atribuir uma pontuação de risco por zona. As estimativas são validadas no terreno antes de serem partilhadas.",
+        },
+        {
+          icon: "aperture",
+          title: "Inspeção por Drone",
+          desc: "Onde os satélites dão a visão de conjunto, os drones equipados com sensores trazem o detalhe ao nível da parcela: mapas precisos, verificações no local do que os satélites mostram e dados para calibrar os nossos modelos.",
+        },
+        {
           icon: "sprout",
-          title: "Inteligência de Segurança Alimentar",
-          desc: "Sistemas de alerta precoce baseados em IA, análises da cesta básica, mapeamento nutricional e balanço alimentar para governos e agencias.",
+          title: "Inteligência em Segurança Alimentar",
+          desc: "Sinais de alerta precoce ao nível do município e da cooperativa, concebidos para complementar os sistemas existentes, como o Cadre Harmonisé, o HungerMap LIVE do PAM e o GEOGLAM Crop Monitor.",
         },
         {
           icon: "mapPinned",
-          title: "Motor de Direcionamento da Pobreza",
-          desc: "Índices de vulnerabilidade dinâmicos, testes de meios indiretos com ML e identificação de beneficiários em tempo real para programas sociais.",
+          title: "Focalização da Pobreza",
+          desc: "Índices de vulnerabilidade construídos a partir de inquéritos aos agregados familiares e de imagens de satélite para ajudar a identificar os beneficiários de programas de proteção social, sendo a decisão final tomada por pessoas e com direito de recurso.",
         },
         {
           icon: "bot",
-          title: "Consultoria Agrícola por IA",
-          desc: "Detecção de doenças agrícolas por smartphone, calendários agrícolas adaptados ao clima, mapeamento digital do solo e conselhos em línguas locais.",
+          title: "Aconselhamento em Línguas Locais",
+          desc: "Calendários agrícolas adaptados às condições meteorológicas, informação sobre os solos e conselhos sobre insumos, transmitidos por SMS e por mensagem de voz em línguas locais.",
         },
         {
           icon: "lineChart",
-          title: "Plataforma de Inteligência de Mercado",
-          desc: "Previsão de preços, análise da cadeia de valor, correspondência de compradores-vendedores e descoberta de oportunidades de exportação.",
+          title: "Inteligência de Mercado",
+          desc: "Previsão de preços, análise das cadeias de valor e ligação entre compradores e vendedores para ajudar as cooperativas a vender a melhores preços.",
         },
         {
           icon: "waves",
-          title: "Mapeamento de Cheias e Riscos Climáticos",
-          desc: "Deteção por satélite de cheias em tempo real, mapeamento de zonas de risco e alertas precoces de 72h para governos e agências humanitárias na África Ocidental.",
+          title: "Mapeamento de Riscos de Inundação e Climáticos",
+          desc: "Deteção de inundações por satélite, mapeamento das zonas de risco e retransmissão dos alertas meteorológicos nacionais às comunidades em causa.",
         },
         {
           icon: "leaf",
-          title: "Créditos de Carbono para Agricultores",
-          desc: "Contabilidade de carbono por IA para pequenos agricultores: medição da sequestração, geração de créditos verificados e acesso ao financiamento climático internacional.",
+          title: "Medição de Carbono para Agricultores",
+          desc: "Medição do carbono armazenado pelas práticas agrícolas para ajudar as cooperativas a preparar-se para o financiamento climático.",
         },
         {
           icon: "bookOpen",
-          title: "IA + Saberes Tradicionais Africanos",
-          desc: "Digitalizamos séculos de sabedoria agrícola ancestral — leitura de solos, consociações de culturas, sinais sazonais — e integramos nos nossos modelos para uma IA que verdadeiramente compreende a terra africana.",
+          title: "IA e Conhecimentos Tradicionais",
+          desc: "Com as comunidades, documentamos os conhecimentos agrícolas locais (leitura dos solos, consociação de culturas, sinais sazonais) e tomamo-los em conta nos nossos modelos.",
         },
       ],
     },
@@ -1789,25 +1797,17 @@ export const CONTENT: Record<Lang, SiteContent> = {
         { num: "500+", label: "Cooperativas parceiras", icon: "handshake" },
       ],
     },
-    showcase: {
-      titleA: "África",
-      titleB: "em Foco",
-      hint: "Deslize para expandir",
-      date: "Monitoramento de nível satelital",
-      heading: "Da órbita ao campo, numa única camada de inteligência",
-      body: "A FAYAMA.AI funde imagens de satélite, dados de campo e sinais de mercado num único mapa vivo dos sistemas alimentares de África, atualizado continuamente.",
-    },
     tech: {
       tag: "Tecnologia",
       title: "Como Funciona a FAYAMA.AI",
       sub: "IA de ponta na interseção entre segurança alimentar, redução da pobreza e transformação agrícola, propriedade local, África primeiro.",
       features: [
-        "Imagens de satélite e IA geoespacial para monitoramento de parcelas em tempo real",
-        "Modelos de direcionamento de pobreza baseados em ML com dados de famílias africanas",
-        "Visão computacional em smartphone para diagnóstico de doenças de culturas no campo",
-        "Perspetivas de segurança alimentar a 90 dias através de modelos preditivos",
-        "Arquitetura offline-first para ambientes rurais com baixa conectividade",
-        "Consultoria por SMS e voz em línguas locais",
+        "Dados abertos de satélite e climáticos (Sentinel-2, CHIRPS, ERA5, WaPOR) combinados com inquéritos de terreno",
+        "Modelos de focalização da pobreza treinados com inquéritos a agregados familiares africanos, com revisão humana",
+        "Previsões validadas com medições de terreno antes de serem partilhadas",
+        "Perspetivas de segurança alimentar a 90 dias publicadas com a respetiva margem de incerteza",
+        "Conceção prioritariamente offline para zonas rurais com fraca conectividade",
+        "Aconselhamento por SMS e por voz em línguas locais",
       ],
       pipelineLabel: "Fluxo de Dados da FAYAMA.AI",
       pipeline: [
@@ -1834,7 +1834,7 @@ export const CONTENT: Record<Lang, SiteContent> = {
         {
           n: "05",
           name: "Medição de Impacto",
-          desc: "Indicadores verificados, rendimentos obtidos, recursos direcionados",
+          desc: "Indicadores definidos desde o início, utilizadores ativos, grupos de comparação",
         },
       ],
     },
@@ -1916,32 +1916,35 @@ export const CONTENT: Record<Lang, SiteContent> = {
       ],
     },
     insights: {
-      tag: "Investigação e Perspetivas",
-      title: "Do Laboratório FAYAMA.AI",
-      sub: "Liderança de opinião, relatórios de campo e investigação em IA na interseção entre agricultura e segurança alimentar em África.",
+      tag: "Investigação",
+      title: "O que a investigação mostra",
+      sub: "Estudos publicados que orientam o nosso trabalho, com os seus limites. Trata-se de resultados de outras equipas, não de resultados da FAYAMA.AI.",
+      read: "Ler o estudo",
       posts: [
         {
-          cat: "Segurança Alimentar",
-          title:
-            "Alerta Precoce por IA: Prever Crises Alimentares 90 Dias Antes de Acontecerem",
-          desc: "Nosso motor de previsão combina dados climáticos, modelos de culturas e simulações de mercado para dar aos governos uma janela crítica para agir.",
-          date: "Maio 2026 · 8 min de leitura",
+          cat: "Aconselhamento digital",
+          title: "Aconselhamento por telefone: efeitos reais mas modestos",
+          desc: "Em seis estudos, a informação agrícola enviada por telefone aumentou os rendimentos das culturas em cerca de 4 % em média e tornou mais provável a adoção dos insumos recomendados, a um custo muito baixo.",
+          date: "Fabregas, Kremer e Schilbach, Science, 2019",
           img: IMG.field,
+          url: "https://doi.org/10.1126/science.aay3038",
           featured: true,
         },
         {
-          cat: "Direcionamento da Pobreza",
-          title: "Além dos Testes Indiretos de Meios: ML para Proteção Social",
-          desc: "Como modelos ML treinados com inquéritos familiares superam o direcionamento tradicional em 40%.",
-          date: "Abril 2026 · 6 min de leitura",
+          cat: "Mapeamento da pobreza",
+          title: "Mapear a pobreza a partir do espaço, com cautela",
+          desc: "As imagens de satélite e a aprendizagem automática explicam até 75 % da variação da riqueza local em cinco países africanos. No Togo, a focalização por aprendizagem automática reduziu os erros de exclusão em comparação com a focalização geográfica, mas continuou a ser menos precisa do que um registo social completo.",
+          date: "Jean et al., Science, 2016; Aiken et al., Nature, 2022",
           img: IMG.satellite,
+          url: "https://doi.org/10.1126/science.aaf7894",
         },
         {
-          cat: "IA Agrícola",
-          title: "Detecção de Doenças em Culturas por Smartphone: Resultados de Campo",
-          desc: "Visão computacional atingindo 87% de precisão no diagnóstico de doenças do milho no sul do Senegal.",
-          date: "Março 2026 · 5 min de leitura",
+          cat: "Estimativas de rendimento",
+          title: "Parcelas pequenas exigem validação no terreno",
+          desc: "Em parcelas de milho de pequenos agricultores no Quénia, as estimativas de rendimento por satélite corresponderam às medições de terreno com um R² de 0,4, no máximo, e apenas quando as áreas das parcelas foram medidas com precisão.",
+          date: "Burke e Lobell, PNAS, 2017",
           img: IMG.phone,
+          url: "https://doi.org/10.1073/pnas.1616919114",
         },
       ],
     },
@@ -1999,34 +2002,21 @@ export const CONTENT: Record<Lang, SiteContent> = {
       cta1: "Gundua Suluhisho",
       cta2: "Omba Onyesho",
       stats: [
-        { num: "307M", label: "Watu wenye utapiamlo Afrika, 2024 (SOFI 2025)" },
-        { num: "20.2%", label: "Ya idadi ya watu wa Afrika, 2024 (SOFI 2025)" },
-        { num: "2.3B", label: "Wenye ukosefu wa wastani au mkubwa wa chakula duniani, 2024" },
-        { num: "2030", label: "Mwaka lengwa wa SDG 2, Njaa Sifuri" },
+        { num: "309M", label: "Wanakabiliwa na njaa Afrika, 2025 (SOFI 2026)" },
+        { num: "20%", label: "Ya wakazi wa Afrika, 2025 (SOFI 2026)" },
+        { num: "54.8M", label: "Katika Mgogoro au hali mbaya zaidi, Sahel na Afrika Magharibi, msimu wa uhaba 2026" },
+        { num: "2030", label: "Mwaka lengwa wa SDG 2, Kutokomeza Njaa" },
       ],
-      globeCaption: "Matangazo ya moja kwa moja · Afrika Magharibi na kwingineko",
     },
     problem: {
       tag: "Changamoto",
       title: "Kutarajia migogoro ya chakula",
       body: "Pengo si ukosefu wa rasilimali pekee: ni ukosefu wa taarifa za wakati na za eneo husika. FAYAMA.AI inafanya kazi kugeuza data za setilaiti, hali ya hewa na tafiti kuwa ishara za mapema za hatari ambazo mashirika yanaweza kuzitumia kabla mgogoro haujafikia kilele.",
       cards: [
-        {
-          num: "307M",
-          label: "Watu wenye utapiamlo Afrika mwaka 2024 (FAO na wengine, SOFI 2025).",
-        },
-        {
-          num: "20.2%",
-          label: "Sehemu ya idadi ya watu wa Afrika yenye utapiamlo, 2024 (SOFI 2025).",
-        },
-        {
-          num: "2.3B",
-          label: "Watu duniani wenye ukosefu wa wastani au mkubwa wa usalama wa chakula mwaka 2024, au 28% ya watu wote duniani (SOFI 2025).",
-        },
-        {
-          num: "2030",
-          label: "Mwaka lengwa wa Lengo la Maendeleo Endelevu 2. Majaribio yetu yanalenga ishara za hatari kwa ngazi ya jumuiya ili kusaidia hatua za mapema nchini Senegal.",
-        },
+        { num: "309M", label: "Watu wanaokabiliwa na njaa Afrika mwaka 2025 (FAO et al., SOFI 2026)." },
+        { num: "20%", label: "Sehemu ya wakazi wa Afrika wanaokabiliwa na njaa mwaka 2025 (SOFI 2026)." },
+        { num: "54.8M", label: "Watu walio katika awamu ya Mgogoro au hali mbaya zaidi katika Sahel, Afrika Magharibi na Kamerun, Juni hadi Agosti 2026 (Cadre Harmonisé). Hakukuwa na uchambuzi halali uliopatikana kwa Burkina Faso." },
+        { num: "2030", label: "Mwaka lengwa wa Lengo la Maendeleo Endelevu namba 2. Mradi wetu wa majaribio unalenga ishara za hatari katika ngazi ya kata (commune) ili kusaidia hatua za kutarajia (anticipatory action) nchini Senegal." },
       ],
     },
     acronym: {
@@ -2078,39 +2068,74 @@ export const CONTENT: Record<Lang, SiteContent> = {
       sub: "FAYAMA.AI inafanya kazi katika nyanja nne zilizounganishwa ambazo huimarishana ili kuunda mfumo kamili wa chakula na kilimo Afrika.",
       pillars: [
         {
+          icon: "activity",
+          title: "Tathmini za Athari",
+          desc: "Tunapima athari halisi ya programu za kilimo na usalama wa chakula kwa kulinganisha wanufaika na kikundi linganishi, hivyo kuzipa serikali, mashirika yasiyo ya kiserikali (NGOs) na wafadhili ushahidi wa kinachofanya kazi na mahali pa kuelekeza upya rasilimali.",
+        },
+        {
+          icon: "network",
+          title: "Uigaji wa Kiwango cha Jumla",
+          desc: "Nini hutokea kwa uzalishaji wa chakula wa kitaifa ikiwa mvua itapungua kwa 20% au bei za mbolea zikipanda ghafla? Tunaiga hali tarajiwa (scenarios) za nchi na kanda ili watunga sera waweze kutarajia mishtuko na kuandaa hatua zao za kukabiliana nayo.",
+        },
+        {
+          icon: "microscope",
+          title: "Uigaji wa Kiwango cha Chini",
+          desc: "Katika ngazi ya kaya na vyama vya ushirika, mifano yetu inabaini ni nani angeathirika zaidi na hali fulani, ili kusaidia kulenga misaada, mikopo na huduma za ushauri.",
+        },
+        {
+          icon: "userCheck",
+          title: "Utambulisho wa Kidijitali wa Kilimo",
+          desc: "Kwa ridhaa yao, tunaunda rekodi iliyothibitishwa kwa kila mkulima: mashamba yaliyopimwa kwa GPS, mbinu za kilimo, chama cha ushirika, historia ya misimu na lugha anayoipendelea. Inaweza kurahisisha upatikanaji wa mikopo na imeundwa kukamilisha sajili za umma za wakulima.",
+        },
+        {
+          icon: "stethoscope",
+          title: "Ushauri wa Kilimo kwa Mbali",
+          desc: "Mkulima anapoona tatizo kwenye mazao yake, mtaalamu wa kilimo aliye karibu zaidi anaweza kuwa umbali wa makumi ya kilomita. Mkulima hutuma picha au ujumbe wa sauti, mtaalamu wa kilimo huukagua na kujibu kwa lugha ya mkulima, na fundi wa kilimo hutembelea inapohitajika.",
+        },
+        {
+          icon: "satellite",
+          title: "Ufuatiliaji kwa Satelaiti",
+          desc: "Tunachambua picha za bure za Sentinel-2, zinazosasishwa takriban kila siku tano, pamoja na makadirio ya mvua ya CHIRPS ili kubaini hali zisizo za kawaida, kukadiria mavuno kabla ya kuvuna na kupima viwango vya hatari kwa kila eneo. Makadirio huthibitishwa shambani kabla ya kushirikiwa.",
+        },
+        {
+          icon: "aperture",
+          title: "Ukaguzi kwa Ndege Nyuki",
+          desc: "Pale ambapo satelaiti hutoa picha ya jumla, ndege nyuki (drones) zenye vihisi huleta undani wa ngazi ya shamba: ramani sahihi, ukaguzi wa papo hapo wa kile satelaiti zinachoonyesha, na data za kurekebisha (calibrate) mifano yetu.",
+        },
+        {
           icon: "sprout",
-          title: "Ujasusi wa Usalama wa Chakula",
-          desc: "Mifumo ya tahadhari ya mapema ya AI, uchambuzi wa kikapu cha chakula, ramani ya lishe na urari wa chakula wa kitaifa.",
+          title: "Taarifa za Kina za Usalama wa Chakula",
+          desc: "Ishara za tahadhari ya mapema katika ngazi ya manispaa na vyama vya ushirika, zilizoundwa kukamilisha mifumo iliyopo kama vile Cadre Harmonisé, WFP HungerMap LIVE na GEOGLAM Crop Monitor.",
         },
         {
           icon: "mapPinned",
-          title: "Injini ya Kulenga Umaskini",
-          desc: "Fahirisi za udhaifu, vipimo vya ML na utambuzi wa walengwa katika wakati halisi kwa programu za hifadhi ya jamii.",
+          title: "Ulengaji wa Umaskini",
+          desc: "Fahirisi za hali hatarishi (vulnerability) zilizojengwa kutokana na tafiti za kaya na picha za satelaiti ili kusaidia kubaini wanufaika wa programu za hifadhi ya jamii, huku uamuzi wa mwisho ukifanywa na binadamu na kukiwa na haki ya kukata rufaa.",
         },
         {
           icon: "bot",
-          title: "Ushauri wa Kilimo wa AI",
-          desc: "Utambuzi wa magonjwa ya mazao kwa smartphone, kalenda za kilimo zinazoendana na hali ya hewa, na ramani ya kidijitali ya udongo kwa lugha za asili.",
+          title: "Ushauri kwa Lugha za Wenyeji",
+          desc: "Kalenda za upandaji zilizorekebishwa kulingana na hali ya hewa, taarifa za udongo na ushauri kuhusu pembejeo, zinazotolewa kwa SMS na ujumbe wa sauti kwa lugha za wenyeji.",
         },
         {
           icon: "lineChart",
-          title: "Jukwaa la Maarifa ya Soko",
-          desc: "Utabiri wa bei, uchambuzi wa mnyororo wa thamani, ulinganishaji wa wanunuzi na wauzaji na ugunduzi wa fursa za kuuza nje.",
+          title: "Taarifa za Masoko",
+          desc: "Utabiri wa bei, uchambuzi wa mnyororo wa thamani na kuunganisha wanunuzi na wauzaji ili kusaidia vyama vya ushirika kuuza kwa bei bora zaidi.",
         },
         {
           icon: "waves",
-          title: "Kuainisha Mafuriko na Hatari za Tabianchi",
-          desc: "Ugunduzi wa mafuriko kwa satelaiti katika wakati halisi, ramani za maeneo hatarishi na tahadhari za masaa 72 kwa serikali na mashirika ya kibinadamu Afrika Magharibi.",
+          title: "Ramani za Hatari za Mafuriko na Tabianchi",
+          desc: "Ugunduzi wa mafuriko kwa satelaiti, uchoraji wa ramani za maeneo yaliyo hatarini na kufikisha tahadhari za kitaifa za hali ya hewa kwa jamii husika.",
         },
         {
           icon: "leaf",
-          title: "Mikopo ya Kaboni kwa Wakulima",
-          desc: "Uhasibu wa kaboni kwa AI kwa wakulima wadogo: kupima usekwestraji, kuzalisha mikopo iliyothibitishwa na kuunganisha vyama vya ushirika na fedha za hali ya hewa.",
+          title: "Upimaji wa Kaboni kwa Wakulima",
+          desc: "Kupima kaboni inayohifadhiwa kupitia mbinu za kilimo ili kusaidia vyama vya ushirika kujiandaa kwa ufadhili wa tabianchi.",
         },
         {
           icon: "bookOpen",
-          title: "AI + Maarifa ya Jadi ya Afrika",
-          desc: "Tunabadilisha kwa kidijitali karne nyingi za hekima ya kilimo cha jadi ya wahenga, na kuzijumuisha katika mifano yetu ili kujenga AI inayoelewa ardhi ya Afrika kweli kweli.",
+          title: "Akili Bandia na Maarifa ya Jadi",
+          desc: "Pamoja na jamii, tunaweka kumbukumbu za maarifa ya kilimo ya wenyeji (kusoma udongo, kilimo cha mazao mchanganyiko, ishara za misimu) na kuyazingatia katika mifano yetu.",
         },
       ],
     },
@@ -2125,25 +2150,17 @@ export const CONTENT: Record<Lang, SiteContent> = {
         { num: "500+", label: "Vyama vya ushirika mbia", icon: "handshake" },
       ],
     },
-    showcase: {
-      titleA: "Afrika",
-      titleB: "Kwenye Lengo",
-      hint: "Sogeza ili kupanua",
-      date: "Ufuatiliaji wa kiwango cha satelaiti",
-      heading: "Kutoka angani hadi shambani, katika safu moja ya ujasusi",
-      body: "FAYAMA.AI inaunganisha picha za satelaiti, tafiti za nyanjani na ishara za soko kuwa ramani moja hai ya mifumo ya chakula Afrika, inayosasishwa mara kwa mara.",
-    },
     tech: {
       tag: "Teknolojia",
       title: "Jinsi FAYAMA.AI Inavyofanya Kazi",
       sub: "AI ya kisasa katika makutano ya usalama wa chakula, kupunguza umaskini na ubadilishaji wa kilimo, inayomilikiwa ndani, Afrika kwanza.",
       features: [
-        "Picha za satelaiti na AI ya kijiografia kwa ufuatiliaji wa wakati halisi wa mashamba",
-        "Mifano ya kulenga umaskini ya ML iliyofundishwa kwa data ya kaya za Afrika",
-        "Maono ya kompyuta kwenye smartphone kwa utambuzi wa magonjwa ya mazao shambani",
-        "Mitazamo ya usalama wa chakula ya siku 90 inayotegemea utabiri",
-        "Muundo wa kwanza wa offline kwa mazingira ya vijijini yenye muunganisho mdogo",
-        "Ushauri wa SMS na sauti kwa lugha za kienyeji",
+        "Data huria za satelaiti na tabianchi (Sentinel-2, CHIRPS, ERA5, WaPOR) zikiunganishwa na tafiti za nyanjani",
+        "Mifano ya ulengaji wa umaskini iliyofunzwa kwa tafiti za kaya za Afrika, ikikaguliwa na binadamu",
+        "Utabiri unaothibitishwa dhidi ya vipimo vya shambani kabla ya kushirikiwa",
+        "Mitazamo ya usalama wa chakula ya siku 90 inayochapishwa pamoja na kiwango chake cha kutokuwa na uhakika",
+        "Muundo unaotanguliza matumizi bila intaneti (offline-first) kwa maeneo ya vijijini yenye mtandao hafifu",
+        "Ushauri kwa SMS na sauti kwa lugha za wenyeji",
       ],
       pipelineLabel: "Mchakato wa Data wa FAYAMA.AI",
       pipeline: [
@@ -2170,7 +2187,7 @@ export const CONTENT: Record<Lang, SiteContent> = {
         {
           n: "05",
           name: "Kupima Athari",
-          desc: "Viashiria vilivyothibitishwa, mavuno yaliyopatikana, rasilimali zilizolengwa",
+          desc: "Viashiria vilivyowekwa tangu mwanzo, watumiaji hai, vikundi linganishi",
         },
       ],
     },
@@ -2252,32 +2269,35 @@ export const CONTENT: Record<Lang, SiteContent> = {
       ],
     },
     insights: {
-      tag: "Utafiti na Maarifa",
-      title: "Kutoka Maabara ya FAYAMA.AI",
-      sub: "Uongozi wa mawazo, ripoti za nyanjani na utafiti wa AI katika makutano ya kilimo na usalama wa chakula barani Afrika.",
+      tag: "Utafiti",
+      title: "Utafiti unaonyesha nini",
+      sub: "Tafiti zilizochapishwa zinazoongoza kazi yetu, pamoja na mipaka yake. Haya ni matokeo ya timu nyingine, si matokeo ya FAYAMA.AI.",
+      read: "Soma utafiti",
       posts: [
         {
-          cat: "Usalama wa Chakula",
-          title:
-            "Utabiri wa Mapema wa AI: Kutabiri Migogoro ya Chakula Siku 90 Kabla ya Kutokea",
-          desc: "Injini yetu ya utabiri inachanganya data ya tabianchi, mifano ya mazao na uigizaji wa soko ili kuzipa serikali nafasi muhimu ya kuchukua hatua.",
-          date: "Mei 2026 · Dakika 8 kusoma",
+          cat: "Ushauri wa kidijitali",
+          title: "Ushauri kwa simu: athari halisi lakini za wastani",
+          desc: "Katika tafiti sita, taarifa za kilimo zilizotumwa kwa simu ziliongeza mavuno kwa takriban 4% kwa wastani na kuongeza uwezekano wa kutumia pembejeo zilizopendekezwa, kwa gharama ndogo sana.",
+          date: "Fabregas, Kremer na Schilbach, Science, 2019",
           img: IMG.field,
+          url: "https://doi.org/10.1126/science.aay3038",
           featured: true,
         },
         {
-          cat: "Kulenga Umaskini",
-          title: "Zaidi ya Vipimo vya Njia za Kati: ML kwa Hifadhi ya Jamii",
-          desc: "Jinsi mifano ya ML iliyofundishwa kwa tafiti za kaya inavyofanya vizuri kuliko njia za jadi kwa 40%.",
-          date: "Aprili 2026 · Dakika 6 kusoma",
+          cat: "Ramani za umaskini",
+          title: "Kuchora ramani ya umaskini kutoka angani, kwa uangalifu",
+          desc: "Picha za satelaiti na ujifunzaji wa mashine (machine learning) zinaeleza hadi 75% ya tofauti za utajiri wa maeneo katika nchi tano za Afrika. Nchini Togo, ulengaji kwa ujifunzaji wa mashine ulipunguza makosa ya kuwaacha nje wanaostahili ikilinganishwa na ulengaji wa kijiografia, lakini ulibaki kuwa na usahihi mdogo kuliko sajili kamili ya kijamii.",
+          date: "Jean et al., Science, 2016; Aiken et al., Nature, 2022",
           img: IMG.satellite,
+          url: "https://doi.org/10.1126/science.aaf7894",
         },
         {
-          cat: "Msaada wa AI",
-          title: "Utambuzi wa Magonjwa ya Mazao kwa Smartphone: Matokeo Nyanjani",
-          desc: "Uwezo wa kompyuta kuona unafikia usahihi wa 87% katika utambuzi wa magonjwa ya mahindi kusini mwa Senegal.",
-          date: "Machi 2026 · Dakika 5 kusoma",
+          cat: "Makadirio ya mavuno",
+          title: "Mashamba madogo yanahitaji uthibitisho wa shambani",
+          desc: "Katika mashamba madogo ya mahindi nchini Kenya, makadirio ya mavuno kwa satelaiti yalilingana na vipimo vya shambani kwa R² ya 0.4 kwa kiwango cha juu kabisa, na hilo pale tu ukubwa wa mashamba ulipopimwa kwa usahihi.",
+          date: "Burke na Lobell, PNAS, 2017",
           img: IMG.phone,
+          url: "https://doi.org/10.1073/pnas.1616919114",
         },
       ],
     },

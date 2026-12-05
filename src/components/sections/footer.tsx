@@ -2,6 +2,7 @@
 
 import { useContent, useLanguage } from "@/lib/i18n";
 import { getRoadmap } from "@/lib/roadmap";
+import { getSourcesText } from "@/lib/sources";
 import Image from "next/image";
 import Link from "next/link";
 
@@ -29,6 +30,7 @@ export function Footer() {
     { href: "/roadmap", label: getRoadmap(lang).nav },
     { href: "/about", label: c.nav.about },
     { href: "/contact", label: c.nav.contact },
+    { href: "/sources", label: getSourcesText(lang).nav },
   ];
 
   return (

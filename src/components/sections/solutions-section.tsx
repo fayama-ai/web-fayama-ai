@@ -2,7 +2,6 @@
 
 import Image from "next/image";
 import { useContent } from "@/lib/i18n";
-import { ICONS } from "@/components/icon-map";
 import { Reveal } from "@/components/reveal";
 
 const SOLUTION_ACCENT = [
@@ -19,12 +18,12 @@ const PILLAR_IMAGES = [
   "https://images.unsplash.com/photo-1446776811953-b23d57bd21aa?q=80&w=150&h=150&auto=format&fit=crop", // satellite
   "https://images.unsplash.com/photo-1473968512647-3e447244af8f?q=80&w=150&h=150&auto=format&fit=crop", // drone
   "https://images.unsplash.com/photo-1500382017468-9049fed747ef?q=80&w=150&h=150&auto=format&fit=crop",
-  "/images/insight_poverty_targeting.png",
-  "/images/fayama_hero_experts.png",
+  "/images/insight_poverty_targeting.webp",
+  "/images/fayama_hero_experts.webp",
   "https://images.unsplash.com/photo-1542838132-92c53300491e?q=80&w=150&h=150&auto=format&fit=crop",
-  "/images/insight_flood_mapping.jpg",
-  "/images/insight_carbon_credits.jpg",
-  "/images/insight_indigenous_knowledge.jpg",
+  "/images/insight_flood_mapping.webp",
+  "/images/insight_carbon_credits.webp",
+  "/images/insight_indigenous_knowledge.webp",
 ];
 
 export function SolutionsSection() {

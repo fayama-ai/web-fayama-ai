@@ -7,8 +7,8 @@ import { useLanguage } from "@/lib/i18n";
 import { motion, AnimatePresence } from "framer-motion";
 
 const HERO_IMAGES = [
-  "/images/fayama_hero_plant.png",
-  "/images/fayama_hero_experts.png"
+  "/images/fayama_hero_plant.webp",
+  "/images/fayama_hero_experts.webp"
 ];
 
 export function Hero() {

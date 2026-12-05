@@ -7,12 +7,12 @@ import { useLanguage } from "@/lib/i18n";
 // Realistic images mapped to each FAYAMA letter, in order.
 // Generated and placed in /public/acronym/.
 const LETTER_IMAGES = [
-  "/images/food_new.png",
-  "/images/agriculture.png",
-  "/images/yield.png",
-  "/images/access.png",
-  "/images/mapping.png",
-  "/images/action.png",
+  "/images/food_new.webp",
+  "/images/agriculture.webp",
+  "/images/yield.webp",
+  "/images/access.webp",
+  "/images/mapping.webp",
+  "/images/action.webp",
 ];
 
 export function AcronymBand() {
@@ -63,7 +63,7 @@ export function AcronymBand() {
         {c.acronym.sub}
       </p>
 
-      {/* Scrollable band — auto-scroll + drag to scroll manually */}
+      {/* Scrollable band: auto-scroll + drag to scroll manually */}
       <div
         ref={outerRef}
         className="mt-8 overflow-x-auto cursor-grab select-none [&::-webkit-scrollbar]:hidden [-ms-overflow-style:none] [scrollbar-width:none]"

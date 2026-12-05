@@ -63,7 +63,7 @@ export function AcronymBand() {
         {c.acronym.sub}
       </p>
 
-      {/* Scrollable band — auto-scroll + drag to scroll manually */}
+      {/* Scrollable band: auto-scroll + drag to scroll manually */}
       <div
         ref={outerRef}
         className="mt-8 overflow-x-auto cursor-grab select-none [&::-webkit-scrollbar]:hidden [-ms-overflow-style:none] [scrollbar-width:none]"

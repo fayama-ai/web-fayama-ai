@@ -66,7 +66,7 @@ export function CountUp({ value }: { value: string }) {
     const rect = el.getBoundingClientRect();
     if (rect.top < window.innerHeight && rect.bottom > 0) run();
 
-    // Safety net: never leave a stuck "0,0" — force the final value after 4s.
+    // Safety net: never leave a stuck "0,0"; force the final value after 4s.
     const safety = window.setTimeout(() => {
       if (!started.current) el.textContent = finalText;
     }, 4000);

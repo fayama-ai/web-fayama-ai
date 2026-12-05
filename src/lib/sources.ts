@@ -23,7 +23,7 @@ export const SOURCE_GROUPS: SourceRef[][] = [
     { cite: "CILSS / AGRHYMET (2026). Cadre Harmonisé, fiche de communication, analyse de mars 2026, situation projetée juin à août 2026.", url: "https://agrhymet.cilss.int/wp-content/uploads/2026/07/CH-FICHE-COMMUNICATION-JUIN-2026_english.pdf" },
   ],
   [
-    { cite: "European Space Agency (n.d.). Copernicus Sentinel-2 mission; data access through the Copernicus Data Space Ecosystem (", url: "https://www.esa.int/Applications/Observing_the_Earth/Copernicus/Sentinel-2" },
+    { cite: "European Space Agency (n.d.). Copernicus Sentinel-2 mission; data access through the Copernicus Data Space Ecosystem (dataspace.copernicus.eu).", url: "https://www.esa.int/Applications/Observing_the_Earth/Copernicus/Sentinel-2" },
     { cite: "Funk, C. et al. (2015). The climate hazards infrared precipitation with stations: a new environmental record for monitoring extremes. Scientific Data 2, 150066.", url: "https://www.chc.ucsb.edu/data/chirps" },
     { cite: "Hersbach, H. et al. (2020). The ERA5 global reanalysis. Quarterly Journal of the Royal Meteorological Society 146(730): 1999-2049.", url: "https://cds.climate.copernicus.eu/datasets/reanalysis-era5-single-levels" },
     { cite: "FAO (n.d.). WaPOR, remote sensing for water productivity (version 3).", url: "https://www.fao.org/in-action/remote-sensing-for-water-productivity/wapor-data/en" },

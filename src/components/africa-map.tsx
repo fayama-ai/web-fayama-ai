@@ -19,154 +19,40 @@ interface CountryData {
 const COUNTRIES: Record<string, CountryData> = {
   SEN: {
     name: { en: "Senegal", fr: "Sénégal" },
-    status: { en: "🏢 HQ & Design Center", fr: "🏢 Siège social & Conception" },
+    status: { en: "🏢 HQ · Pilot phase", fr: "🏢 Siège · Phase pilote" },
     desc: {
-      en: "FAYAMA.AI headquarters in Dakar. Heart of machine learning models, local-language advisory, and regional hubs.",
-      fr: "Siège social de FAYAMA.AI à Dakar. Cœur des modèles IA, du conseil agricole en langues locales et des hubs régionaux.",
+      en: "FAYAMA.AI is based in Dakar. The pilot phase focuses on commune-level risk signals to support anticipatory action.",
+      fr: "FAYAMA.AI est basée à Dakar. La phase pilote porte sur des signaux de risque à l'échelle communale pour appuyer l'action anticipatoire.",
     },
     tier: "hq",
     details: {
       en: [
-        "Regional hubs: Kaolack, Saint-Louis, Tambacounda, Ziguinchor",
-        "Deep Learning models customized for West African cropping systems",
-        "Last-mile SMS/voice advisory in local languages"
+        "Commune-level risk signals for anticipatory action (pilot)",
+        "Models being calibrated for West African cropping systems",
+        "Advisory in local languages (planned)"
       ],
       fr: [
-        "Hubs régionaux : Kaolack, Saint-Louis, Tambacounda, Ziguinchor",
-        "Modèles de Deep Learning calibrés pour les cultures ouest-africaines",
-        "Conseil par SMS/voix en langues locales au dernier kilomètre"
-      ]
-    }
-  },
-  KEN: {
-    name: { en: "Kenya", fr: "Kenya" },
-    status: { en: "🏢 East Africa Hub", fr: "🏢 Hub Afrique de l'Est" },
-    desc: {
-      en: "Regional headquarters in Nairobi coordinating Swahili AI models and East African crop intelligence operations.",
-      fr: "Siège régional à Nairobi coordonnant les modèles IA en Swahili et les opérations d'intelligence agricole de l'Est.",
-    },
-    tier: "hq",
-    details: {
-      en: [
-        "Nairobi engineering team optimizing Swahili Natural Language Processing",
-        "Integration with East African mobile money APIs (M-Pesa) for micro-credits",
-        "Partnerships with East African research centers"
-      ],
-      fr: [
-        "Équipe d'ingénierie à Nairobi optimisant le NLP en Kiswahili",
-        "Intégration aux APIs de paiement mobile (M-Pesa) pour micro-crédits",
-        "Partenariats avec des instituts de recherche est-africains"
+        "Signaux de risque à l'échelle communale pour l'action anticipatoire (pilote)",
+        "Modèles en cours de calibrage pour les systèmes de culture ouest-africains",
+        "Conseil en langues locales (prévu)"
       ]
     }
   },
   MLI: {
     name: { en: "Mali", fr: "Mali" },
-    status: { en: "🌾 Active Deployment", fr: "🌾 Déploiement actif" },
+    status: { en: "🌍 Area of interest (Sahel)", fr: "🌍 Zone d'intérêt (Sahel)" },
     desc: {
-      en: "Food security forecasting and crop health monitoring deployed in collaboration with local farm cooperatives.",
-      fr: "Modèles de sécurité alimentaire et suivi des récoltes déployés avec les coopératives agricoles locales.",
+      en: "Part of the Sahel, our area of interest. No operations are in place at this stage.",
+      fr: "Fait partie du Sahel, notre zone d'intérêt. Aucune opération n'est en place à ce stade.",
     },
-    tier: "active",
-    details: {
-      en: [
-        "Over 12,000 smallholder farmers mapped via satellite imagery",
-        "Soil moisture profiling and localized crop calendars active",
-        "Real-time yield estimation models updated weekly"
-      ],
-      fr: [
-        "Plus de 12 000 petits producteurs cartographiés par satellite",
-        "Suivi de l'humidité du sol et calendriers de culture locaux actifs",
-        "Estimation des rendements en temps réel mise à jour chaque semaine"
-      ]
-    }
+    tier: "planned",
   },
   BFA: {
     name: { en: "Burkina Faso", fr: "Burkina Faso" },
-    status: { en: "🌾 Active Deployment", fr: "🌾 Déploiement actif" },
+    status: { en: "🌍 Area of interest (Sahel)", fr: "🌍 Zone d'intérêt (Sahel)" },
     desc: {
-      en: "Poverty targeting engine and dynamic vulnerability index mapping applied to national social protection initiatives.",
-      fr: "Moteur de ciblage de la pauvreté et cartographie de vulnérabilité appliqués aux programmes nationaux de protection sociale.",
-    },
-    tier: "active",
-    details: {
-      en: [
-        "Proxy Means Testing models trained on household consumption patterns",
-        "Socio-economic vulnerability heatmaps updated dynamically via satellite proxy",
-        "Assisting public targeting of agricultural subsidies to vulnerable families"
-      ],
-      fr: [
-        "Modèles Proxy Means Testing entraînés sur la consommation des ménages",
-        "Cartes de vulnérabilité socio-économique rafraîchies via proxy satellite",
-        "Assistance au ciblage des subventions agricoles aux familles vulnérables"
-      ]
-    }
-  },
-  NGA: {
-    name: { en: "Nigeria", fr: "Nigéria" },
-    status: { en: "🧪 Pilot Deployment", fr: "🧪 Déploiement pilote" },
-    desc: {
-      en: "Testing localized agricultural advisory algorithms and low-bandwidth, offline-first agricultural telemetry.",
-      fr: "Phase de test des conseils agronomiques locaux et télémétrie agricole hors-ligne à faible bande passante.",
-    },
-    tier: "pilot",
-    details: {
-      en: [
-        "Pilot testing of offline-first mobile data collection tools",
-        "Cassava crop disease computer vision models localized for local farms",
-        "Cooperative scaling strategy in northern zones"
-      ],
-      fr: [
-        "Tests pilotes d'outils de collecte de données mobiles hors-ligne",
-        "Modèles de vision par ordinateur pour les maladies du manioc adaptés aux fermes locales",
-        "Stratégie d'extension avec les coopératives dans le nord"
-      ]
-    }
-  },
-  RWA: {
-    name: { en: "Rwanda", fr: "Rwanda" },
-    status: { en: "🧪 Pilot Deployment", fr: "🧪 Déploiement pilote" },
-    desc: {
-      en: "Soil nutrient mapping, high-resolution topography analytics, and smallholder digital registry trial.",
-      fr: "Cartographie des nutriments des sols, analyses topographiques haute résolution et essai du registre numérique des producteurs.",
-    },
-    tier: "pilot",
-    details: {
-      en: [
-        "Digital terrain model analysis for erosion risk prediction",
-        "Integration with national agronomic database platforms",
-        "Dynamic soil nutrition telemetry mapping"
-      ],
-      fr: [
-        "Analyse de modèles numériques de terrain pour le risque d'érosion",
-        "Intégration aux plateformes de bases de données agronomiques nationales",
-        "Cartographie dynamique de la nutrition des sols"
-      ]
-    }
-  },
-  GIN: {
-    name: { en: "Guinea", fr: "Guinée" },
-    status: { en: "📅 Planned Scaling (2026)", fr: "📅 Extension planifiée (2026)" },
-    desc: {
-      en: "Rollout of agronomic AI calendars and mobile crop disease detection tools for rice and cash crops.",
-      fr: "Lancement des calendriers agronomiques IA et outils de détection mobile des maladies du riz et des cultures de rente.",
-    },
-    tier: "planned",
-  },
-  GHA: {
-    name: { en: "Ghana", fr: "Ghana" },
-    status: { en: "🤝 Partnership Design", fr: "🤝 Partenariat en conception" },
-    desc: {
-      en: "Co-designing predictive pricing models with cocoa and grain cooperatives to prevent value-chain losses.",
-      fr: "Conception conjointe de modèles de prix prédictifs avec les coopératives de cacao et de céréales.",
-    },
-    tier: "planned",
-  },
-  ETH: {
-    name: { en: "Ethiopia", fr: "Éthiopie" },
-    status: { en: "📅 Planned Scaling (2027)", fr: "📅 Extension planifiée (2027)" },
-    desc: {
-      en: "Large-scale vulnerability mapping and food-balance sheet predictive modeling integration.",
-      fr: "Intégration de la cartographie de vulnérabilité et de la modélisation prédictive du bilan alimentaire.",
+      en: "Part of the Sahel, our area of interest. No operations are in place at this stage.",
+      fr: "Fait partie du Sahel, notre zone d'intérêt. Aucune opération n'est en place à ce stade.",
     },
     tier: "planned",
   },
@@ -224,29 +110,17 @@ const TIER_THEME: Record<
 
 const MARKERS: Record<string, { x: number; y: number }> = {
   SEN: { x: 41.1, y: 233.8 },
-  KEN: { x: 427.9, y: 333.1 },
   MLI: { x: 112.6, y: 229.4 },
   BFA: { x: 135.6, y: 248.2 },
-  NGA: { x: 212.1, y: 268.0 },
-  RWA: { x: 371.8, y: 355.8 },
-  GIN: { x: 67.6, y: 264.1 },
-  GHA: { x: 141.1, y: 281.8 },
-  ETH: { x: 436.1, y: 269.2 }
 };
 
 const PATH_ID_TO_COUNTRY_KEY: Record<string, string> = {
   SEN: "SEN",
-  KEN: "KEN",
   MAL: "MLI",
-  RWA: "RWA",
-  GHA: "GHA",
-  ETH: "ETH",
 };
 
 function getCountryKey(pathId: string, pathName: string): string | null {
   if (pathId === "BUR" && pathName === "Burkina Faso") return "BFA";
-  if (pathId === "GUI" && pathName === "Guinea") return "GIN";
-  if (pathId === "NIG" && pathName === "Nigeria") return "NGA";
   return PATH_ID_TO_COUNTRY_KEY[pathId] || null;
 }
 
@@ -277,8 +151,8 @@ export function AfricaMap({ currentLang = "fr" }: AfricaMapProps) {
         ) : (
           <span className="opacity-60">
             {lang === "fr" 
-              ? "Survolez ou cliquez sur un pays actif pour explorer"
-              : "Hover or click on an active country to explore"}
+              ? "Survolez ou cliquez sur un pays pour explorer"
+              : "Hover or click on a country to explore"}
           </span>
         )}
       </div>
@@ -415,10 +289,8 @@ export function AfricaMap({ currentLang = "fr" }: AfricaMapProps) {
       <div className="flex flex-wrap justify-between items-center gap-3 w-full border-t border-white/10 pt-3 px-1">
         <div className="flex flex-wrap gap-x-5 gap-y-1.5">
           {[
-            { tier: "hq", label: lang === "fr" ? "Siège / Hub" : "HQ / Hub", color: "bg-emerald-500" },
-            { tier: "active", label: lang === "fr" ? "Déploiement actif" : "Active Deployment", color: "bg-green-500" },
-            { tier: "pilot", label: lang === "fr" ? "Déploiement pilote" : "Pilot Deployment", color: "bg-teal-500" },
-            { tier: "planned", label: lang === "fr" ? "Planifié" : "Planned Scaling", color: "bg-amber-500" },
+            { tier: "hq", label: lang === "fr" ? "Siège (phase pilote)" : "HQ (pilot phase)", color: "bg-emerald-500" },
+            { tier: "planned", label: lang === "fr" ? "Zone d'intérêt" : "Area of interest", color: "bg-amber-500" },
           ].map((item) => (
             <div key={item.tier} className="flex items-center gap-2">
               <span className={`size-2.5 rounded-full ${item.color}`} />
@@ -481,7 +353,7 @@ export function AfricaMap({ currentLang = "fr" }: AfricaMapProps) {
 
                     <div className="flex flex-col justify-between items-end border-t border-white/5 pt-3 md:border-t-0 md:pt-0">
                       <span className="text-[9px] font-mono text-white/30 uppercase tracking-widest">
-                        FAYAMA.AI · GLOBAL REACH
+                        FAYAMA.AI · PILOT PHASE
                       </span>
                     </div>
                   </div>
@@ -491,8 +363,8 @@ export function AfricaMap({ currentLang = "fr" }: AfricaMapProps) {
           ) : (
             <div className="rounded-2xl border border-white/5 bg-white/[0.01] p-5 text-center text-xs text-white/40 italic">
               {lang === "fr" 
-                ? "Sélectionnez un pays ci-dessus pour découvrir nos actions d'intelligence artificielle sur le terrain."
-                : "Select a country above to discover our artificial intelligence actions on the ground."
+                ? "Sélectionnez un pays ci-dessus pour en savoir plus."
+                : "Select a country above to learn more."
               }
             </div>
           )}

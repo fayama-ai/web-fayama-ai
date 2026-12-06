@@ -1,5 +1,6 @@
 // FAYAMA.AI roadmap 2027-2028: public summary of the internal action plan.
-// Wolof and Kiswahili fall back to English until a native speaker reviews a translation.
+// Wolof uses the French text until a native speaker reviews a translation, as elsewhere on the site.
+// The Kiswahili text needs a review by a native speaker.
 
 import type { Lang } from "@/lib/content";
 
@@ -134,7 +135,36 @@ const pt: RoadmapContent = {
   cta: "Tornar-se parceiro",
 };
 
-export const ROADMAP: Partial<Record<Lang, RoadmapContent>> & { en: RoadmapContent } = { en, fr, es, pt };
+const sw: RoadmapContent = {
+  nav: "Mpango",
+  tag: "Mpango wa 2027-2028",
+  title: "Vipaumbele vyetu kwa 2027-2028",
+  sub: "Katika miaka miwili ijayo tunaelekeza nguvu zetu kwenye huduma moja, inayojaribiwa pamoja na wakulima na kuunganishwa na mifumo ambayo tayari inawahudumia.",
+  focus: [
+    { title: "Huduma moja kuu", desc: "Tahadhari za kilimo na hali ya hewa na utabiri wa mavuno katika ngazi ya manispaa na chama cha ushirika, zinazotumwa kwa SMS na ujumbe wa sauti kwa lugha za wenyeji." },
+    { title: "Data huria", desc: "Picha za Sentinel-2, mvua kutoka CHIRPS, uchambuzi upya wa ERA5 na viashiria vya WaPOR, vikiunganishwa na tafiti za uwandani." },
+    { title: "Imethibitishwa uwandani", desc: "Majaribio na vyama vya ushirika nchini Senegal na Burkina Faso wakati wa msimu wa mvua wa 2027, yakipima makosa ya utabiri kabla ya upanuzi wowote." },
+    { title: "Imeunganishwa na mifumo iliyopo", desc: "Violesura huria vya kufanya kazi na huduma za kitaifa za hali ya hewa, takwimu na ushauri wa kilimo." },
+  ],
+  timelineTitle: "Hatua muhimu",
+  timeline: [
+    { period: "Mwanzoni mwa 2027", title: "Ushirikiano na data", desc: "Makubaliano ya kubadilishana data na taasisi za kitaifa na vyama vya ushirika, pamoja na mfumo wa kiotomatiki wa data huria." },
+    { period: "Msimu wa mvua 2027", title: "Majaribio ya uwandani", desc: "Majaribio na vyama vya ushirika nchini Senegal na Burkina Faso, yenye tahadhari kwa lugha za wenyeji." },
+    { period: "Mwishoni mwa 2027", title: "Uthibitishaji", desc: "Utabiri unalinganishwa na takwimu rasmi na vipimo vya uwandani; matokeo yanashirikiwa na washirika, ikiwemo yale ambayo hayakufanikiwa." },
+    { period: "2028", title: "Upanuzi", desc: "Utekelezaji mpana zaidi pamoja na washirika wa umma, na maandalizi ya kupeleka huduma katika nchi nyingine za Afrika." },
+  ],
+  principlesTitle: "Jinsi tunavyofanya kazi",
+  principles: [
+    { title: "Bila mtandao kwanza", desc: "SMS, USSD na ujumbe wa sauti, ili wakulima wasio na simu janja au mtandao mzuri wasiachwe nyuma." },
+    { title: "Ulinzi wa data", desc: "Ridhaa ya wakulima, na kila uchakataji wa data kutangazwa au kuidhinishwa na mamlaka za kitaifa kabla haujaanza." },
+    { title: "Uwazi kuhusu kutokuwa na uhakika", desc: "Utabiri unaonyeshwa pamoja na kiwango chake cha makosa, unajaribiwa kubaini upendeleo, na unakaguliwa na watu kwa maamuzi muhimu." },
+  ],
+  ctaTitle: "Fanya kazi nasi",
+  ctaBody: "Taasisi, vyama vya ushirika, watafiti na wafadhili wanaovutiwa na majaribio haya: tunatafuta washirika.",
+  cta: "Kuwa mshirika",
+};
+
+export const ROADMAP: Record<Lang, RoadmapContent> = { en, fr, wo: fr, es, pt, sw };
 
 export function getRoadmap(lang: Lang): RoadmapContent {
   return ROADMAP[lang] ?? ROADMAP.en;

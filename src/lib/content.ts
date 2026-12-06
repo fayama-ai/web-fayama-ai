@@ -2085,7 +2085,7 @@ export const CONTENT: Record<Lang, SiteContent> = {
     },
     hero: {
       tag: "Dakar, Senegal · Awamu ya majaribio",
-      titleLines: ["FAYAMA.AI", "Ujasusi", "kwa Afrika Isiyo na Njaa"],
+      titleLines: ["FAYAMA.AI", "Akili", "kwa Afrika Isiyo na Njaa"],
       sub: "Ishara za hatari kwa ngazi ya jumuiya kwa hatua za mapema: data za setilaiti, hali ya hewa na tafiti zinazogeuzwa kuwa tahadhari wazi kwa NGO, mashirika ya UN na wafadhili wanaofanya kazi ya usalama wa chakula Afrika Magharibi.",
       cta1: "Gundua Suluhisho",
       cta2: "Omba Onyesho",
@@ -2115,7 +2115,7 @@ export const CONTENT: Record<Lang, SiteContent> = {
         {
           char: "F",
           word: "Food (Chakula)",
-          full: "Ujasusi wa Usalama wa Chakula",
+          full: "Akili kwa Usalama wa Chakula",
           desc: "Tunatumia AI kupanga ramani, kutabiri na kushughulikia ukosefu wa usalama wa chakula, kuanzia ufuatiliaji wa mazao kwa setilaiti hadi ishara za tahadhari za mapema zinazosaidia kugeuza data kuwa maamuzi ya wakati.",
         },
         {
@@ -2145,7 +2145,7 @@ export const CONTENT: Record<Lang, SiteContent> = {
         {
           char: "A",
           word: "Action (Hatua)",
-          full: "Ujasusi Unaoweza Kufanyiwa Kazi",
+          full: "Maarifa Yanayoweza Kutekelezwa",
           desc: "Data bila hatua haina maana. FAYAMA.AI inabadilisha matokeo magumu kuwa dashibodi wazi, muhtasari wa sera na zana za nyanjani.",
         },
       ],
@@ -2264,7 +2264,7 @@ export const CONTENT: Record<Lang, SiteContent> = {
         },
         {
           n: "03",
-          name: "Safu ya Ujasusi",
+          name: "Safu ya Maarifa",
           desc: "Alama za udhaifu, utabiri wa mavuno, ishara za soko",
         },
         {
@@ -2360,8 +2360,8 @@ export const CONTENT: Record<Lang, SiteContent> = {
       hero: {
         back: "Rudi Mwanzo",
         tag: "Sisi ni Nani",
-        title1: "Ujasusi",
-        title2: "unaomweka binadamu mbele",
+        title1: "Akili",
+        title2: "inayomweka binadamu mbele",
         body: "FAYAMA.AI ilianzishwa Dakar kutokana na ukweli rahisi: teknolojia haitaokoa kilimo ikiwa haimwelewi mkulima. Tunatengeneza zana kwa ajili ya wale wanaolisha Afrika.",
       },
       story: {
@@ -2462,7 +2462,7 @@ export const CONTENT: Record<Lang, SiteContent> = {
         "Kufungua barua pepe yako ili kutuma. Asante. Tutawasiliana nawe.",
     },
     footer: {
-      tagline: "Ujasusi kwa Afrika Isiyo na Njaa",
+      tagline: "Akili kwa Afrika Isiyo na Njaa",
       rights: "© 2026 FAYAMA.AI",
       location: "🇸🇳 Dakar, Senegal",
     },

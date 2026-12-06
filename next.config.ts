@@ -4,10 +4,10 @@ const nextConfig: NextConfig = {
   output: "export",
   images: {
     unoptimized: true,
-    remotePatterns: [
-      { protocol: "https", hostname: "images.unsplash.com" },
-      { protocol: "https", hostname: "images.pexels.com" },
-    ],
+  },
+  experimental: {
+    // One 404 page for every language (the site has one root layout per language).
+    globalNotFound: true,
   },
 };
 

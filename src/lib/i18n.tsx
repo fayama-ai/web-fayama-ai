@@ -6,66 +6,44 @@ import {
   useContext,
   useEffect,
   useMemo,
-  useState,
   type ReactNode,
 } from "react";
 import { CONTENT, type Lang, type SiteContent } from "@/lib/content";
+import { PREFIXED_LANGS, isLang, localePath, stripLocale } from "@/lib/locale";
 
 interface LanguageContextValue {
   lang: Lang;
+  /** Go to the same page in another language and remember the choice. */
   setLang: (l: Lang) => void;
-  toggle: () => void;
   c: SiteContent;
 }
 
 const LanguageContext = createContext<LanguageContextValue | null>(null);
 const STORAGE_KEY = "fayama_lang";
 
-export function LanguageProvider({ children }: { children: ReactNode }) {
-  const [lang, setLangState] = useState<Lang>(() => {
-    // Read synchronously on first render (client only) to avoid EN flash.
-    if (typeof window === "undefined") return "en";
-    try {
-      const saved = localStorage.getItem(STORAGE_KEY) as Lang | null;
-      if (saved && CONTENT[saved]) return saved;
-    } catch { /* ignore */ }
-    const nav = (navigator.language || "en").slice(0, 2).toLowerCase();
-    return (nav in CONTENT ? nav : "en") as Lang;
-  });
-
-  // Keep <html lang> and storage in sync.
+/** The language comes from the URL (set by the root layout), not from storage. */
+export function LanguageProvider({ lang, children }: { lang: Lang; children: ReactNode }) {
   useEffect(() => {
     document.documentElement.lang = lang;
-    try {
-      localStorage.setItem(STORAGE_KEY, lang);
-    } catch {
-      /* ignore */
-    }
   }, [lang]);
 
-  const setLang = useCallback((l: Lang) => {
-    if (CONTENT[l]) setLangState(l);
-  }, []);
-
-  const toggle = useCallback(() => {
-    const langs: Lang[] = ["en", "fr", "wo", "es", "pt", "sw"];
-    setLangState((prev) => {
-      const idx = langs.indexOf(prev);
-      const nextIdx = (idx + 1) % langs.length;
-      return langs[nextIdx];
-    });
-  }, []);
-
-  const value = useMemo<LanguageContextValue>(
-    () => ({ lang, setLang, toggle, c: CONTENT[lang] }),
-    [lang, setLang, toggle],
+  const setLang = useCallback(
+    (l: Lang) => {
+      if (!CONTENT[l] || l === lang) return;
+      try {
+        localStorage.setItem(STORAGE_KEY, l);
+      } catch {
+        /* storage unavailable: the choice is simply not remembered */
+      }
+      const { pathname, hash } = window.location;
+      window.location.assign(localePath(l, stripLocale(pathname)) + hash);
+    },
+    [lang],
   );
 
-  return (
-    <LanguageContext.Provider value={value}>
-      {children}
-    </LanguageContext.Provider>
-  );
+  const value = useMemo<LanguageContextValue>(() => ({ lang, setLang, c: CONTENT[lang] }), [lang, setLang]);
+
+  return <LanguageContext.Provider value={value}>{children}</LanguageContext.Provider>;
 }
 
 export function useLanguage(): LanguageContextValue {
@@ -79,4 +57,30 @@ export function useLanguage(): LanguageContextValue {
 /** Convenience hook returning the active-language content object. */
 export function useContent(): SiteContent {
   return useLanguage().c;
+}
+
+/** Returns a function that turns "/solutions" into the link for the current language. */
+export function useLocalePath(): (path: string) => string {
+  const { lang } = useLanguage();
+  return useCallback((path: string) => localePath(lang, path), [lang]);
+}
+
+/**
+ * On the English home page only: send a first-time visitor whose browser is set to
+ * another supported language, or a returning visitor who chose one, to that version.
+ * A visitor who picked English in the menu stays on English.
+ */
+export function useLanguageRedirect(): void {
+  useEffect(() => {
+    let preferred: string | null = null;
+    try {
+      preferred = localStorage.getItem(STORAGE_KEY);
+    } catch {
+      /* ignore */
+    }
+    if (!preferred) preferred = (navigator.language || "en").slice(0, 2).toLowerCase();
+    if (isLang(preferred) && PREFIXED_LANGS.includes(preferred)) {
+      window.location.replace(localePath(preferred, "/") + window.location.hash);
+    }
+  }, []);
 }

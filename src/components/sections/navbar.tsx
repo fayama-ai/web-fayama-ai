@@ -4,7 +4,8 @@ import { useEffect, useRef, useState } from "react";
 import { ChevronDown, Globe, Menu, X } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
-import { useLanguage } from "@/lib/i18n";
+import { useLanguage, useLocalePath } from "@/lib/i18n";
+import { stripLocale } from "@/lib/locale";
 import { cn } from "@/lib/utils";
 import type { Lang } from "@/lib/content";
 import { getRoadmap } from "@/lib/roadmap";
@@ -27,7 +28,9 @@ export function Navbar() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const dropdownRef = useRef<HTMLDivElement>(null);
   
-  const pathname = usePathname();
+  const lp = useLocalePath();
+  // Current page without its language prefix, to highlight the active link.
+  const here = stripLocale(usePathname() ?? "/");
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 40);
@@ -47,13 +50,13 @@ export function Navbar() {
   }, []);
 
   const links = [
-    { href: "/", label: c.nav.challenge, id: "/" },
-    { href: "/solutions", label: c.nav.solutions, id: "/solutions" },
-    { href: "/tech", label: c.nav.tech, id: "/tech" },
-    { href: "/impact", label: c.nav.impact, id: "/impact" },
-    { href: "/roadmap", label: getRoadmap(lang).nav, id: "/roadmap" },
-    { href: "/about", label: c.nav.about, id: "/about" },
-    { href: "/contact", label: c.nav.contact, id: "/contact" },
+    { href: lp("/"), label: c.nav.challenge, id: "/" },
+    { href: lp("/solutions"), label: c.nav.solutions, id: "/solutions" },
+    { href: lp("/tech"), label: c.nav.tech, id: "/tech" },
+    { href: lp("/impact"), label: c.nav.impact, id: "/impact" },
+    { href: lp("/roadmap"), label: getRoadmap(lang).nav, id: "/roadmap" },
+    { href: lp("/about"), label: c.nav.about, id: "/about" },
+    { href: lp("/contact"), label: c.nav.contact, id: "/contact" },
   ];
 
   const current = LANG_LABELS[lang];
@@ -89,7 +92,7 @@ export function Navbar() {
                 href={l.href}
                 className={cn(
                   "whitespace-nowrap text-sm font-semibold uppercase tracking-wider relative group transition-all duration-200",
-                  pathname === l.href
+                  here === l.id
                     ? "text-brand"
                     : "text-slate-600 dark:text-slate-300 hover:text-brand"
                 )}
@@ -98,7 +101,7 @@ export function Navbar() {
                 <span 
                   className={cn(
                     "absolute bottom-[-4px] left-0 h-[2px] bg-gradient-to-r from-brand to-gold transition-all duration-300",
-                    pathname === l.href ? "w-full" : "w-0 group-hover:w-full"
+                    here === l.id ? "w-full" : "w-0 group-hover:w-full"
                   )} 
                 />
               </Link>
@@ -187,7 +190,7 @@ export function Navbar() {
                   onClick={() => setMobileMenuOpen(false)}
                   className={cn(
                     "block text-sm font-semibold uppercase tracking-wider py-1.5 transition-colors",
-                    pathname === l.href ? "text-brand" : "text-muted-foreground hover:text-brand"
+                    here === l.id ? "text-brand" : "text-muted-foreground hover:text-brand"
                   )}
                 >
                   {l.label}

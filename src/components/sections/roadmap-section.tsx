@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { CloudSunRain, Database, Sprout, Network, WifiOff, ShieldCheck, Scale } from "lucide-react";
-import { useLanguage } from "@/lib/i18n";
+import { useLanguage, useLocalePath } from "@/lib/i18n";
 import { getRoadmap } from "@/lib/roadmap";
 import { Reveal, RevealItem } from "@/components/reveal";
 
@@ -11,6 +11,7 @@ const PRINCIPLE_ICONS = [WifiOff, ShieldCheck, Scale];
 
 export function RoadmapSection() {
   const { lang } = useLanguage();
+  const lp = useLocalePath();
   const r = getRoadmap(lang);
 
   return (
@@ -94,7 +95,7 @@ export function RoadmapSection() {
             <h2 className="font-heading text-2xl font-bold text-earth">{r.ctaTitle}</h2>
             <p className="mx-auto mt-3 max-w-xl text-muted-foreground">{r.ctaBody}</p>
             <Link
-              href="/contact"
+              href={lp("/contact")}
               className="mt-7 inline-flex items-center rounded-full bg-brand px-7 py-3 text-sm font-semibold text-white transition-all hover:-translate-y-0.5 hover:shadow-lg hover:shadow-brand/20"
             >
               {r.cta}

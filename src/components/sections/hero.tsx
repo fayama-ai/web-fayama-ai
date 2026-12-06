@@ -3,7 +3,7 @@
 import { useState, useEffect } from "react";
 import Image from "next/image";
 import { ArrowRight, MapPin } from "lucide-react";
-import { useLanguage } from "@/lib/i18n";
+import { useLanguage, useLocalePath } from "@/lib/i18n";
 import { motion, AnimatePresence } from "framer-motion";
 
 const HERO_IMAGES = [
@@ -13,6 +13,7 @@ const HERO_IMAGES = [
 
 export function Hero() {
   const { c } = useLanguage();
+  const lp = useLocalePath();
   const [brand, ...titleRest] = c.hero.titleLines;
   const [currentImageIdx, setCurrentImageIdx] = useState(0);
 
@@ -84,7 +85,7 @@ export function Hero() {
 
           <div className="mt-9 flex flex-wrap gap-3">
             <a
-              href="/solutions"
+              href={lp("/solutions")}
               className="group inline-flex items-center gap-2 rounded-full bg-brand px-6 py-3.5 font-semibold text-white transition-colors hover:bg-brand-600"
             >
               {c.hero.cta1}

@@ -40,7 +40,7 @@ export function ImpactSection() {
                   <div className="mx-auto mb-5 relative size-16 overflow-hidden rounded-full shadow-sm">
                     <Image src={iconImgs[i]} alt="" fill className="object-cover" />
                   </div>
-                  <h3 className="font-heading text-lg font-bold text-earth">{card.title}</h3>
+                  <h2 className="font-heading text-lg font-bold text-earth">{card.title}</h2>
                   <p className="mt-3 text-sm leading-relaxed text-muted-foreground">{card.desc}</p>
                 </Reveal>
               );
@@ -64,7 +64,7 @@ export function ImpactSection() {
               return (
                 <div key={i} className="text-center rounded-3xl border border-border bg-slate-50/50 p-8 transition-all hover:-translate-y-1 hover:border-brand/30 hover:shadow-lg hover:shadow-brand/5">
                   <div className="text-3xl font-bold text-earth mb-2">{amb.num}</div>
-                  <h4 className="font-heading text-sm font-semibold text-muted-foreground">{amb.label}</h4>
+                  <h3 className="font-heading text-sm font-semibold text-muted-foreground">{amb.label}</h3>
                 </div>
               );
             })}
@@ -90,7 +90,7 @@ export function ImpactSection() {
             {[...c.partners.list, ...c.partners.list].map((p, i) => (
               <span
                 key={i}
-                className="flex items-center gap-3 text-xl font-bold text-earth/20 grayscale transition-all hover:text-brand hover:grayscale-0"
+                className="flex items-center gap-3 text-xl font-bold text-earth/60 grayscale transition-all hover:text-brand hover:grayscale-0"
               >
                 {p}
               </span>

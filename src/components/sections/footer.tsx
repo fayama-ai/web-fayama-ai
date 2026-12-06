@@ -37,12 +37,12 @@ export function Footer() {
     <footer className="grid items-center gap-6 bg-[#0b0f0c] px-6 py-10 text-white/50 md:grid-cols-3 md:px-10">
       <div>
         <Image src="/images/logo-light.png" alt="FAYAMA.AI" width={918} height={365} className="h-12 w-auto" />
-        <div className="mt-2 text-xs text-white/35">{c.footer.tagline}</div>
+        <div className="mt-2 text-xs text-white/65">{c.footer.tagline}</div>
       </div>
 
-      <nav className="flex flex-wrap justify-center gap-x-6 gap-y-2">
+      <nav aria-label="Footer" className="flex flex-wrap justify-center gap-x-6 gap-y-2">
         {links.map((l) => (
-          <Link key={l.href} href={l.href} className="text-sm text-white/45 transition-colors hover:text-gold">
+          <Link key={l.href} href={l.href} className="text-sm text-white/65 transition-colors hover:text-gold">
             {l.label}
           </Link>
         ))}

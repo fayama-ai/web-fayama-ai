@@ -47,7 +47,7 @@ export function Insights() {
                 <p className="mt-3 text-[0.95rem] leading-relaxed text-slate-600">
                   {post.desc}
                 </p>
-                <div className="mt-auto pt-5 text-[0.8rem] font-medium text-slate-400">
+                <div className="mt-auto pt-5 text-[0.8rem] font-medium text-slate-600">
                   {post.date}
                 </div>
                 {post.url && (

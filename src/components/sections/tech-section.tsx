@@ -2,7 +2,7 @@
 
 import { Check } from "lucide-react";
 import { useContent } from "@/lib/i18n";
-import { Reveal } from "@/components/reveal";
+import { Reveal, RevealItem } from "@/components/reveal";
 
 export function TechSection() {
   const c = useContent();
@@ -31,16 +31,18 @@ export function TechSection() {
 
           <ul className="flex flex-col gap-4">
             {c.tech.features.map((f, i) => (
-              <Reveal key={i} delay={i * 0.08}>
-                <li className="group flex items-start gap-4 rounded-2xl p-3 transition-colors hover:bg-white/50">
+              <RevealItem
+                key={i}
+                delay={i * 0.08}
+                className="group flex items-start gap-4 rounded-2xl p-3 transition-colors hover:bg-white/50"
+              >
                   <span className="mt-1 grid size-7 shrink-0 place-items-center rounded-full bg-brand/10 text-brand shadow-sm transition-colors group-hover:bg-brand group-hover:text-white">
                     <Check className="size-4" strokeWidth={3} />
                   </span>
                   <span className="text-[15px] font-medium leading-relaxed text-earth/80 transition-colors group-hover:text-earth">
                     {f}
                   </span>
-                </li>
-              </Reveal>
+              </RevealItem>
             ))}
           </ul>
         </div>
@@ -50,9 +52,9 @@ export function TechSection() {
           <Reveal delay={0.2} className="h-full">
             <div className="relative rounded-[2rem] border border-white/60 bg-white/80 p-8 shadow-[0_30px_60px_rgba(0,0,0,.05)] backdrop-blur-xl sm:p-10">
               <div className="mb-10">
-                <h4 className="font-heading text-sm font-bold uppercase tracking-widest text-brand">
+                <h2 className="font-heading text-sm font-bold uppercase tracking-widest text-brand">
                   {c.tech.pipelineLabel}
-                </h4>
+                </h2>
               </div>
 
               <div className="relative space-y-8">
@@ -69,9 +71,9 @@ export function TechSection() {
 
                       {/* Content */}
                       <div className="pt-2">
-                        <h5 className="font-heading text-lg font-bold text-earth transition-colors group-hover:text-brand">
+                        <h3 className="font-heading text-lg font-bold text-earth transition-colors group-hover:text-brand">
                           {step.name}
-                        </h5>
+                        </h3>
                         <p className="mt-1.5 text-sm leading-relaxed text-muted-foreground">
                           {step.desc}
                         </p>

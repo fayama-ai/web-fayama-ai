@@ -66,7 +66,10 @@ export function AcronymBand() {
       {/* Scrollable band: auto-scroll + drag to scroll manually */}
       <div
         ref={outerRef}
-        className="mt-8 overflow-x-auto cursor-grab select-none [&::-webkit-scrollbar]:hidden [-ms-overflow-style:none] [scrollbar-width:none]"
+        tabIndex={0}
+        role="region"
+        aria-label={c.acronym.title}
+        className="mt-8 overflow-x-auto cursor-grab select-none focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand [&::-webkit-scrollbar]:hidden [-ms-overflow-style:none] [scrollbar-width:none]"
         onMouseDown={onMouseDown}
         onMouseUp={onMouseUp}
         onMouseLeave={onMouseUp}

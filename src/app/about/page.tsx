@@ -32,14 +32,14 @@ export default function AboutPage() {
           <div className="section-shell relative">
             <Link
               href="/"
-              className="mb-8 inline-flex items-center gap-2 text-sm font-semibold text-earth/50 transition-colors hover:text-earth"
+              className="mb-8 inline-flex items-center gap-2 text-sm font-semibold text-earth/75 transition-colors hover:text-earth"
             >
               <ArrowLeft className="size-4" />
               {about.hero.back}
             </Link>
 
             <div className="mx-auto max-w-2xl text-center">
-              <span className="eyebrow text-gold">
+              <span className="eyebrow text-gold-700">
                 {about.hero.tag}
               </span>
               <h1 className="mt-3 font-heading text-[clamp(2.2rem,5vw,3.8rem)] font-bold leading-[1.1] text-earth">
@@ -169,7 +169,7 @@ export default function AboutPage() {
             <div className="relative overflow-hidden rounded-3xl bg-white p-10 text-earth border border-border shadow-lg">
               <div className="relative grid items-center gap-10 lg:grid-cols-2 z-10">
                 <div>
-                  <span className="eyebrow text-gold">
+                  <span className="eyebrow text-gold-700">
                     <MapPin className="mb-0.5 mr-1 inline-block size-3.5" />
                     {about.hq.tag}
                   </span>

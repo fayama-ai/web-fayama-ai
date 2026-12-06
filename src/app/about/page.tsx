@@ -4,15 +4,16 @@ import { useEffect } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowLeft, MapPin } from "lucide-react";
-import { useContent } from "@/lib/i18n";
+import { useContent, useLanguage } from "@/lib/i18n";
 import { CONTENT, type AboutContent } from "@/lib/content";
 import { Navbar } from "@/components/sections/navbar";
 import { Footer } from "@/components/sections/footer";
 
 export default function AboutPage() {
   const c = useContent();
-  // Only English and French have an About text so far; other languages fall back to English.
-  const about = (c.about ?? CONTENT.en.about) as AboutContent;
+  const { lang } = useLanguage();
+  // Wolof has no About text yet: it shows the French one until a native speaker reviews a translation.
+  const about = (c.about ?? (lang === "wo" ? CONTENT.fr.about : CONTENT.en.about)) as AboutContent;
 
   useEffect(() => {
     window.scrollTo(0, 0);
@@ -102,7 +103,7 @@ export default function AboutPage() {
                     <div
                       className={`mb-5 relative size-14 overflow-hidden rounded-full shadow-sm border-2 border-white`}
                     >
-                      <Image src={v.img} alt="" fill className="object-cover" />
+                      <Image src={v.img.replace("/images/", "/images/thumbs/")} alt="" fill className="object-cover" />
                     </div>
                     <h3 className="font-heading text-lg font-bold text-earth">
                       {v.title}
@@ -186,10 +187,13 @@ export default function AboutPage() {
                       key={country.name}
                       className="flex items-center gap-3 rounded-full border border-border bg-sand pr-5 pl-2.5 py-2.5 text-base font-bold text-earth transition-colors hover:bg-sand/70 shadow-sm"
                     >
-                      <img 
-                        src={`https://flagcdn.com/${country.flag.toLowerCase()}.svg`} 
-                        alt={country.name} 
-                        className="w-8 h-8 rounded-full object-cover shadow-sm border border-border" 
+                      {/* Decorative: the country name is written next to the flag. */}
+                      <Image
+                        src={`/images/flag-${country.flag.toLowerCase()}.svg`}
+                        alt=""
+                        width={32}
+                        height={32}
+                        className="size-8 rounded-full object-cover shadow-sm border border-border"
                       />
                       {country.name}
                     </span>

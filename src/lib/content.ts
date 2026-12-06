@@ -421,7 +421,7 @@ export const CONTENT: Record<Lang, SiteContent> = {
       },
       story: {
         title: "Our Story",
-        body: "We believe a mathematical model only has value if it allows a family to anticipate a drought or a cooperative to sell its harvest better. FAYAMA.AI is about putting data directly in the service of communities, without jargon, with immediate impact on the ground."
+        body: "We believe a mathematical model only has value if it allows a family to anticipate a drought or a cooperative to sell its harvest better. FAYAMA.AI is about putting data directly in the service of communities, without jargon, with results that can be checked on the ground."
       },
       values: {
         tag: "Our Values",
@@ -439,7 +439,7 @@ export const CONTENT: Record<Lang, SiteContent> = {
           },
           {
             title: "By and For Locals",
-            desc: "All our solutions are owned by the local ecosystem. We value national languages and traditional agricultural knowledge.",
+            desc: "We build our solutions with local partners, in national languages, and we value traditional agricultural knowledge.",
             img: "/images/fayama_hero_experts.webp",
           }
         ]
@@ -819,7 +819,7 @@ export const CONTENT: Record<Lang, SiteContent> = {
       },
       story: {
         title: "Notre histoire",
-        body: "Nous croyons qu'un modèle mathématique n'a de valeur que s'il permet à une famille d'anticiper une sécheresse ou à une coopérative de mieux vendre ses récoltes. FAYAMA.AI, c'est la volonté de mettre la donnée au service direct des communautés, sans jargon, avec un impact immédiat sur le terrain."
+        body: "Nous croyons qu'un modèle mathématique n'a de valeur que s'il permet à une famille d'anticiper une sécheresse ou à une coopérative de mieux vendre ses récoltes. FAYAMA.AI, c'est la volonté de mettre la donnée au service direct des communautés, sans jargon, avec des résultats vérifiables sur le terrain."
       },
       values: {
         tag: "Nos valeurs",
@@ -839,7 +839,7 @@ export const CONTENT: Record<Lang, SiteContent> = {
           },
           {
             title: "Pour et par les locaux",
-            desc: "Toutes nos solutions sont la propriété de l'écosystème local. Nous valorisons les langues nationales et les savoirs traditionnels agricoles.",
+            desc: "Nous construisons nos solutions avec des partenaires locaux, dans les langues nationales, et nous valorisons les savoirs agricoles traditionnels.",
             gradient: "from-gold to-gold-400",
             img: "/images/fayama_hero_experts.webp",
           }
@@ -1562,6 +1562,50 @@ export const CONTENT: Record<Lang, SiteContent> = {
         "Omdena",
       ],
     },
+    about: {
+      hero: {
+        back: "Volver al inicio",
+        tag: "Quiénes somos",
+        title1: "Inteligencia",
+        title2: "centrada en las personas",
+        body: "FAYAMA.AI nació en Dakar de una constatación sencilla: la tecnología no salvará la agricultura si no entiende al agricultor. Creamos herramientas para quienes alimentan África.",
+      },
+      story: {
+        title: "Nuestra historia",
+        body: "Creemos que un modelo matemático solo tiene valor si permite a una familia anticipar una sequía o a una cooperativa vender mejor su cosecha. FAYAMA.AI quiere poner los datos al servicio directo de las comunidades, sin jerga, con resultados que se puedan comprobar sobre el terreno.",
+      },
+      values: {
+        tag: "Nuestros valores",
+        title: "Lo que nos guía",
+        items: [
+          {
+            title: "La realidad del terreno primero",
+            desc: "Diseñamos nuestras herramientas para que funcionen donde la conectividad es baja y los retos son enormes. Nada de artilugios: soluciones concretas.",
+            img: "/images/insight_food_security.webp",
+          },
+          {
+            title: "Hechos, no promesas",
+            desc: "Queremos medir nuestro éxito por resultados verificables sobre el terreno, no por el volumen de datos procesados.",
+            img: "/images/insight_crop_disease.webp",
+          },
+          {
+            title: "Por y para la gente local",
+            desc: "Construimos nuestras soluciones con socios locales, en las lenguas nacionales, y valoramos los conocimientos agrícolas tradicionales.",
+            img: "/images/fayama_hero_experts.webp",
+          },
+        ],
+      },
+      hq: {
+        tag: "Nuestra sede",
+        title: "Dakar, Senegal 🇸🇳",
+        body: "Con sede en Dakar, Senegal, FAYAMA.AI está en fase piloto. Nuestra zona de interés es el Sahel.",
+        explore: "Explorar nuestras operaciones de campo",
+      },
+      cta: {
+        title: "¿Listo para construir con nosotros?",
+        body: "Gobierno, ONG, inversor o investigador: únase al ecosistema FAYAMA.AI.",
+      },
+    },
     insights: {
       tag: "Investigación",
       title: "Lo que muestra la investigación",
@@ -1915,6 +1959,50 @@ export const CONTENT: Record<Lang, SiteContent> = {
         "Omdena",
       ],
     },
+    about: {
+      hero: {
+        back: "Voltar ao início",
+        tag: "Quem somos",
+        title1: "Inteligência",
+        title2: "centrada nas pessoas",
+        body: "A FAYAMA.AI nasceu em Dakar de uma constatação simples: a tecnologia não salvará a agricultura se não compreender o agricultor. Criamos ferramentas para quem alimenta África.",
+      },
+      story: {
+        title: "A nossa história",
+        body: "Acreditamos que um modelo matemático só tem valor se permitir a uma família antecipar uma seca ou a uma cooperativa vender melhor a sua colheita. A FAYAMA.AI quer pôr os dados ao serviço direto das comunidades, sem jargão, com resultados que se possam verificar no terreno.",
+      },
+      values: {
+        tag: "Os nossos valores",
+        title: "O que nos orienta",
+        items: [
+          {
+            title: "A realidade do terreno primeiro",
+            desc: "Concebemos as nossas ferramentas para funcionarem onde a conectividade é fraca e os desafios são enormes. Nada de engenhocas: soluções concretas.",
+            img: "/images/insight_food_security.webp",
+          },
+          {
+            title: "Atos, não promessas",
+            desc: "Queremos medir o nosso sucesso por resultados verificáveis no terreno, e não pelo volume de dados tratados.",
+            img: "/images/insight_crop_disease.webp",
+          },
+          {
+            title: "Por e para as pessoas locais",
+            desc: "Construímos as nossas soluções com parceiros locais, nas línguas nacionais, e valorizamos os saberes agrícolas tradicionais.",
+            img: "/images/fayama_hero_experts.webp",
+          },
+        ],
+      },
+      hq: {
+        tag: "A nossa sede",
+        title: "Dakar, Senegal 🇸🇳",
+        body: "Sediada em Dakar, no Senegal, a FAYAMA.AI está em fase piloto. A nossa zona de interesse é o Sahel.",
+        explore: "Explorar as nossas operações no terreno",
+      },
+      cta: {
+        title: "Pronto para construir connosco?",
+        body: "Governo, ONG, investidor ou investigador: junte-se ao ecossistema FAYAMA.AI.",
+      },
+    },
     insights: {
       tag: "Investigação",
       title: "O que a investigação mostra",
@@ -2267,6 +2355,50 @@ export const CONTENT: Record<Lang, SiteContent> = {
         "CGIAR",
         "Omdena",
       ],
+    },
+    about: {
+      hero: {
+        back: "Rudi Mwanzo",
+        tag: "Sisi ni Nani",
+        title1: "Ujasusi",
+        title2: "unaomweka binadamu mbele",
+        body: "FAYAMA.AI ilianzishwa Dakar kutokana na ukweli rahisi: teknolojia haitaokoa kilimo ikiwa haimwelewi mkulima. Tunatengeneza zana kwa ajili ya wale wanaolisha Afrika.",
+      },
+      story: {
+        title: "Historia Yetu",
+        body: "Tunaamini kwamba mfano wa kihisabati una thamani tu ikiwa unaiwezesha familia kutarajia ukame au chama cha ushirika kuuza mavuno yake kwa bei bora. FAYAMA.AI inalenga kuweka data moja kwa moja katika huduma ya jamii, bila lugha ngumu, na matokeo yanayoweza kuthibitishwa shambani.",
+      },
+      values: {
+        tag: "Maadili Yetu",
+        title: "Kinachotuongoza",
+        items: [
+          {
+            title: "Hali Halisi ya Shambani Kwanza",
+            desc: "Tunabuni zana zetu zifanye kazi mahali ambapo mtandao ni dhaifu na changamoto ni kubwa. Hakuna mapambo, ni suluhisho halisi tu.",
+            img: "/images/insight_food_security.webp",
+          },
+          {
+            title: "Vitendo, Si Ahadi",
+            desc: "Tunalenga kupima mafanikio yetu kwa matokeo yanayoweza kuthibitishwa shambani, si kwa wingi wa data tunayochakata.",
+            img: "/images/insight_crop_disease.webp",
+          },
+          {
+            title: "Na Wenyeji, kwa Wenyeji",
+            desc: "Tunajenga suluhisho zetu pamoja na washirika wa ndani, kwa lugha za kitaifa, na tunathamini maarifa ya jadi ya kilimo.",
+            img: "/images/fayama_hero_experts.webp",
+          },
+        ],
+      },
+      hq: {
+        tag: "Makao Makuu Yetu",
+        title: "Dakar, Senegali 🇸🇳",
+        body: "Ikiwa na makao yake Dakar, Senegali, FAYAMA.AI iko katika awamu ya majaribio. Eneo letu la kipaumbele ni Sahel.",
+        explore: "Gundua shughuli zetu za nyanjani",
+      },
+      cta: {
+        title: "Uko Tayari Kujenga Pamoja Nasi?",
+        body: "Iwe wewe ni serikali, NGO, mwekezaji au mtafiti: jiunge na mfumo wa FAYAMA.AI.",
+      },
     },
     insights: {
       tag: "Utafiti",

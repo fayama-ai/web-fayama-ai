@@ -10,20 +10,20 @@ const SOLUTION_ACCENT = [
 ];
 
 const PILLAR_IMAGES = [
-  "https://images.unsplash.com/photo-1551288049-bebda4e38f71?q=80&w=150&h=150&auto=format&fit=crop", // impact assessment
-  "https://images.unsplash.com/photo-1543286386-713bdd548da4?q=80&w=150&h=150&auto=format&fit=crop", // macro simulations
-  "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?q=80&w=150&h=150&auto=format&fit=crop", // micro simulations
-  "https://images.unsplash.com/photo-1521791136064-7986c2920216?q=80&w=150&h=150&auto=format&fit=crop", // farmer identity
-  "https://images.unsplash.com/photo-1576091160550-2173dba999ef?q=80&w=150&h=150&auto=format&fit=crop", // teleconsultation
-  "https://images.unsplash.com/photo-1446776811953-b23d57bd21aa?q=80&w=150&h=150&auto=format&fit=crop", // satellite
-  "https://images.unsplash.com/photo-1473968512647-3e447244af8f?q=80&w=150&h=150&auto=format&fit=crop", // drone
-  "https://images.unsplash.com/photo-1500382017468-9049fed747ef?q=80&w=150&h=150&auto=format&fit=crop",
-  "/images/insight_poverty_targeting.webp",
-  "/images/fayama_hero_experts.webp",
-  "https://images.unsplash.com/photo-1542838132-92c53300491e?q=80&w=150&h=150&auto=format&fit=crop",
-  "/images/insight_flood_mapping.webp",
-  "/images/insight_carbon_credits.webp",
-  "/images/insight_indigenous_knowledge.webp",
+  "/images/thumbs/action.webp", // impact evaluations
+  "/images/thumbs/insight_food_security.webp", // macro-simulations
+  "/images/thumbs/yield.webp", // micro-simulations
+  "/images/thumbs/agriculture.webp", // agricultural digital identity
+  "/images/thumbs/insight_crop_disease.webp", // remote advisory
+  "/images/thumbs/mapping.webp", // satellite monitoring
+  "/images/thumbs/fayama_hero_plant.webp", // drone inspection
+  "/images/thumbs/food_new.webp", // food security intelligence
+  "/images/thumbs/insight_poverty_targeting.webp", // poverty targeting
+  "/images/thumbs/fayama_hero_experts.webp", // advisory in local languages
+  "/images/thumbs/access.webp", // market intelligence
+  "/images/thumbs/insight_flood_mapping.webp", // flood and climate risk
+  "/images/thumbs/insight_carbon_credits.webp", // carbon measurement
+  "/images/thumbs/insight_indigenous_knowledge.webp", // traditional knowledge
 ];
 
 export function SolutionsSection() {

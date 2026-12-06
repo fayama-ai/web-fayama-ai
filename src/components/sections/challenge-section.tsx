@@ -15,9 +15,9 @@ export function ChallengeSection() {
               <span className="text-[0.85rem] font-bold uppercase tracking-wider text-brand">
                 {c.problem.tag}
               </span>
-              <h3 className="mt-3 font-heading text-[clamp(1.8rem,3vw,2.5rem)] font-bold leading-tight text-slate-900 text-balance">
+              <h2 className="mt-3 font-heading text-[clamp(1.8rem,3vw,2.5rem)] font-bold leading-tight text-slate-900 text-balance">
                 {c.problem.title}
-              </h3>
+              </h2>
               <div className="my-6 h-1 w-12 rounded bg-brand" />
               <p className="max-w-md text-base leading-relaxed text-slate-600">
                 {c.problem.body}

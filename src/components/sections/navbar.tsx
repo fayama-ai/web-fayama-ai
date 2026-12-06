@@ -67,7 +67,7 @@ export function Navbar() {
           : "border-b border-transparent bg-white/50 dark:bg-slate-950/30 py-4",
       )}
     >
-      <nav className="section-shell flex items-center justify-between gap-8">
+      <nav aria-label="Main" className="section-shell flex items-center justify-between gap-8">
         {/* Logo */}
         <a href="#hero" className="flex-shrink-0 transition-transform hover:scale-105">
           <Image

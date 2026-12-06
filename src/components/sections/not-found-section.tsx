@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useLanguage } from "@/lib/i18n";
+import { useLanguage, useLocalePath } from "@/lib/i18n";
 import type { Lang } from "@/lib/content";
 
 const TEXT: Record<Lang, { title: string; body: string; home: string; sources: string }> = {
@@ -46,6 +46,7 @@ const TEXT: Record<Lang, { title: string; body: string; home: string; sources: s
 
 export function NotFoundSection() {
   const { lang } = useLanguage();
+  const lp = useLocalePath();
   const t = TEXT[lang] ?? TEXT.en;
 
   return (
@@ -59,13 +60,13 @@ export function NotFoundSection() {
         <p className="text-muted-foreground">{t.body}</p>
         <div className="mt-10 flex flex-wrap justify-center gap-4">
           <Link
-            href="/"
+            href={lp("/")}
             className="rounded-full bg-brand px-6 py-3 text-sm font-semibold text-white transition hover:bg-brand-700"
           >
             {t.home}
           </Link>
           <Link
-            href="/sources"
+            href={lp("/sources")}
             className="rounded-full border border-border bg-white px-6 py-3 text-sm font-semibold text-earth transition hover:border-brand"
           >
             {t.sources}

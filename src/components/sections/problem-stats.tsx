@@ -23,10 +23,10 @@ export function ProblemStats({ cards }: { cards: Card[] }) {
 
   const active = cards[index];
   const iconImgs = [
-    "https://images.unsplash.com/photo-1500382017468-9049fed747ef?w=150&h=150&fit=crop",
-    "https://images.unsplash.com/photo-1518331647614-7a1f04cd34f5?w=150&h=150&fit=crop",
-    "https://images.unsplash.com/photo-1523301343968-6a6ebf63c672?w=150&h=150&fit=crop",
-    "https://images.unsplash.com/photo-1542838132-92c53300491e?w=150&h=150&fit=crop"
+    "/images/thumbs/yield.webp", // people facing hunger
+    "/images/thumbs/food_new.webp", // share of the population
+    "/images/thumbs/access.webp", // Crisis phase or worse
+    "/images/thumbs/fayama_hero_plant.webp", // 2030 target
   ];
   const activeImg = iconImgs[index % iconImgs.length];
   const isOpportunity = index === cards.length - 1;

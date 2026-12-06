@@ -24,12 +24,12 @@ export function ImpactSection() {
           <div className="mt-16 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {c.serve.cards.map((card, i) => {
               const iconImgs = [
-                "https://images.unsplash.com/photo-1605000797499-95a51c5269ae?w=150&h=150&fit=crop", // Farmers
-                "https://images.unsplash.com/photo-1523292562811-8fa7962a78c8?w=150&h=150&fit=crop", // Govt
-                "https://images.unsplash.com/photo-1488521787991-ed7bbaae773c?w=150&h=150&fit=crop", // NGOs
-                "https://images.unsplash.com/photo-1579621970563-ebec7560ff3e?w=150&h=150&fit=crop", // Investors
-                "https://images.unsplash.com/photo-1532094349884-543bc11b234d?w=150&h=150&fit=crop", // Research
-                "https://images.unsplash.com/photo-1559884743-74a57598c6c7?w=150&h=150&fit=crop"  // Cooperatives
+                "/images/thumbs/yield.webp", // smallholder farmers
+                "/images/thumbs/action.webp", // governments
+                "/images/thumbs/agriculture.webp", // development organizations
+                "/images/thumbs/insight_food_security.webp", // impact investors
+                "/images/thumbs/fayama_hero_experts.webp", // research institutions
+                "/images/thumbs/access.webp", // cooperatives and agribusiness
               ];
               return (
                 <Reveal

@@ -8,6 +8,7 @@ import { useContent, useLanguage, useLocalePath } from "@/lib/i18n";
 import { CONTENT, type AboutContent } from "@/lib/content";
 import { Navbar } from "@/components/sections/navbar";
 import { Footer } from "@/components/sections/footer";
+import { TrainingSection } from "@/components/sections/training-section";
 
 export function AboutView() {
   const c = useContent();
@@ -163,6 +164,9 @@ export function AboutView() {
             </div>
           </div>
         </section>
+
+        {/* ── Training and capacity building ──────────────────────── */}
+        <TrainingSection />
 
         {/* ── Location / HQ Strip ──────────────────────────────────── */}
         <section className="bg-white py-28">

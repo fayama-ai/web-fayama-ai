@@ -1,13 +1,13 @@
 "use client";
 
 import Link from "next/link";
-import { CloudSunRain, Database, Sprout, Network, WifiOff, ShieldCheck, Scale } from "lucide-react";
+import { CloudSunRain, Database, Sprout, Network, WifiOff, ShieldCheck, Scale, Server } from "lucide-react";
 import { useLanguage, useLocalePath } from "@/lib/i18n";
 import { getRoadmap } from "@/lib/roadmap";
 import { Reveal, RevealItem } from "@/components/reveal";
 
 const FOCUS_ICONS = [CloudSunRain, Database, Sprout, Network];
-const PRINCIPLE_ICONS = [WifiOff, ShieldCheck, Scale];
+const PRINCIPLE_ICONS = [WifiOff, ShieldCheck, Scale, Server];
 
 export function RoadmapSection() {
   const { lang } = useLanguage();
@@ -73,7 +73,7 @@ export function RoadmapSection() {
           <h2 className="text-center font-heading text-[clamp(1.5rem,2.5vw,2.1rem)] font-bold text-earth">
             {r.principlesTitle}
           </h2>
-          <div className="mx-auto mt-14 grid max-w-5xl gap-6 md:grid-cols-3">
+          <div className="mx-auto mt-14 grid max-w-6xl gap-6 sm:grid-cols-2 lg:grid-cols-4">
             {r.principles.map((p, i) => {
               const Icon = PRINCIPLE_ICONS[i];
               return (

@@ -31,7 +31,7 @@ export function SourcesSection() {
                       href={ref.url}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="break-all text-brand underline-offset-2 hover:underline"
+                      className="break-all text-brand underline underline-offset-2 hover:text-brand-700"
                     >
                       {ref.url}
                     </a>

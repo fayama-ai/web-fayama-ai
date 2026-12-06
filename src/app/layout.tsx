@@ -3,6 +3,7 @@ import { Poppins, IBM_Plex_Mono } from "next/font/google";
 import "./globals.css";
 import { LanguageProvider } from "@/lib/i18n";
 import { SITE_URL } from "@/lib/site";
+import { MotionProvider } from "@/components/motion-provider";
 
 const poppins = Poppins({
   variable: "--font-poppins",
@@ -76,7 +77,9 @@ export default function RootLayout({
       className={`${poppins.variable} ${ibmMono.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col bg-background text-foreground">
-        <LanguageProvider>{children}</LanguageProvider>
+        <LanguageProvider>
+          <MotionProvider>{children}</MotionProvider>
+        </LanguageProvider>
       </body>
     </html>
   );

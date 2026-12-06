@@ -59,7 +59,7 @@ export function SolutionsSection() {
                 <div className="mb-5 relative size-14 overflow-hidden rounded-full border-2 border-brand/20">
                   <Image src={img} alt={p.title} fill className="object-cover" />
                 </div>
-                <h3 className="font-heading text-lg font-bold text-earth">{p.title}</h3>
+                <h2 className="font-heading text-lg font-bold text-earth">{p.title}</h2>
                 <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{p.desc}</p>
               </Reveal>
             );

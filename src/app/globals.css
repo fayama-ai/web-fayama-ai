@@ -23,6 +23,8 @@
   --color-gold: #f9a825;
   --color-gold-400: #ffb300;
   --color-gold-50: #fff8e1;
+  /* Darker gold for small text on light backgrounds (contrast 4.5:1 or more). */
+  --color-gold-700: #8d5b00;
   --color-earth: #26332b;
   --color-clay: #5a6b5f;
   --color-sand: #f4f6f4;
@@ -220,6 +222,12 @@
     opacity: 0.45;
     transform: scale(1.4);
   }
+}
+
+/* Visible keyboard focus on every interactive element. */
+:where(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
+  outline: 2px solid var(--color-brand);
+  outline-offset: 2px;
 }
 
 @media (prefers-reduced-motion: reduce) {

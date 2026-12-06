@@ -4,7 +4,7 @@ import Link from "next/link";
 import { CloudSunRain, Database, Sprout, Network, WifiOff, ShieldCheck, Scale } from "lucide-react";
 import { useLanguage } from "@/lib/i18n";
 import { getRoadmap } from "@/lib/roadmap";
-import { Reveal } from "@/components/reveal";
+import { Reveal, RevealItem } from "@/components/reveal";
 
 const FOCUS_ICONS = [CloudSunRain, Database, Sprout, Network];
 const PRINCIPLE_ICONS = [WifiOff, ShieldCheck, Scale];
@@ -39,7 +39,7 @@ export function RoadmapSection() {
                   <div className="mb-5 flex size-11 items-center justify-center rounded-xl bg-brand-50 text-brand">
                     <Icon className="size-5" />
                   </div>
-                  <h3 className="font-heading text-lg font-bold text-earth">{f.title}</h3>
+                  <h2 className="font-heading text-lg font-bold text-earth">{f.title}</h2>
                   <p className="mt-3 text-sm leading-relaxed text-muted-foreground">{f.desc}</p>
                 </Reveal>
               );
@@ -56,11 +56,11 @@ export function RoadmapSection() {
           </h2>
           <ol className="mx-auto mt-14 grid max-w-5xl gap-6 md:grid-cols-4">
             {r.timeline.map((s, i) => (
-              <Reveal key={i} delay={i * 0.07} className="relative rounded-2xl border border-border bg-slate-50/60 p-6">
-                <span className="font-mono text-xs font-semibold uppercase tracking-wider text-gold">{s.period}</span>
+              <RevealItem key={i} delay={i * 0.07} className="relative rounded-2xl border border-border bg-slate-50/60 p-6">
+                <span className="font-mono text-xs font-semibold uppercase tracking-wider text-gold-700">{s.period}</span>
                 <h3 className="mt-2 font-heading text-base font-bold text-earth">{s.title}</h3>
                 <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{s.desc}</p>
-              </Reveal>
+              </RevealItem>
             ))}
           </ol>
         </div>

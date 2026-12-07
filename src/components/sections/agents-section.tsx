@@ -1,11 +1,22 @@
 "use client";
 
 import Image from "next/image";
-import { Ban, ExternalLink, Eye, ShieldCheck, Sigma } from "lucide-react";
+import {
+  Ban,
+  CloudSunRain,
+  ExternalLink,
+  Eye,
+  GitCompareArrows,
+  ShieldCheck,
+  Sigma,
+  Wheat,
+} from "lucide-react";
 import { useLanguage } from "@/lib/i18n";
 import { AGENT_REPO_URL, AGENT_SHOT, getAgents } from "@/lib/agents";
 
 const ICONS = [ShieldCheck, Sigma, Eye, Ban];
+// Food security analysis, agro-climatic alerts, survey harmonisation.
+const UPCOMING_ICONS = [Wheat, CloudSunRain, GitCompareArrows];
 
 export function AgentsSection() {
   const { lang } = useLanguage();
@@ -76,6 +87,30 @@ export function AgentsSection() {
           </ul>
           <p className="mx-auto mt-6 max-w-3xl text-center text-xs leading-relaxed text-muted-foreground">
             {t.shotsNote} {t.note}
+          </p>
+        </div>
+
+        <div className="mt-16">
+          <h3 className="text-center font-heading text-xl font-bold text-earth">{t.upcomingTitle}</h3>
+          <ul className="mt-8 grid gap-5 md:grid-cols-3">
+            {t.upcoming.map((u, i) => {
+              const Icon = UPCOMING_ICONS[i];
+              return (
+                <li key={u.title} className="rounded-2xl border border-dashed border-border bg-white p-6">
+                  <div
+                    aria-hidden
+                    className="grid size-11 place-items-center rounded-xl bg-gold-50 text-gold-700"
+                  >
+                    <Icon className="size-5" />
+                  </div>
+                  <h4 className="mt-4 font-heading text-base font-bold leading-snug text-earth">{u.title}</h4>
+                  <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{u.desc}</p>
+                </li>
+              );
+            })}
+          </ul>
+          <p className="mx-auto mt-6 max-w-3xl text-center text-xs leading-relaxed text-muted-foreground">
+            {t.upcomingNote}
           </p>
         </div>
       </div>

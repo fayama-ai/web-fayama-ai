@@ -12,6 +12,9 @@ export interface AgentsContent {
   principles: { title: string; desc: string }[];
   examplesTitle: string;
   examples: { repo: string; domain: string }[];
+  /** Alt text of each screenshot, before the agent's domain. */
+  shotLabel: string;
+  shotsNote: string;
   note: string;
 }
 
@@ -23,6 +26,8 @@ const REPOS = [
 ] as const;
 
 export const AGENT_REPO_URL = (repo: string) => `https://github.com/Abson-dev/${repo}`;
+// One screenshot per agent, from the README of its repository (invented data, scripted reply), 1200 x 921, cropped to the answer column.
+export const AGENT_SHOT = (repo: string) => `/images/agents/${repo}.webp`;
 
 function examples(domains: [string, string, string, string]) {
   return REPOS.map((repo, i) => ({ repo, domain: domains[i] }));
@@ -45,6 +50,8 @@ const en: AgentsContent = {
     "Disease surveillance in Niger",
     "Disease surveillance in Ituri, DRC",
   ]),
+  shotLabel: "Screenshot on invented data",
+  shotsNote: "The screenshots use invented data: no figure in them is real.",
   note: "These are prototypes under evaluation. The repositories hold code and documentation, never the data.",
 };
 
@@ -65,6 +72,8 @@ const fr: AgentsContent = {
     "Surveillance des maladies au Niger",
     "Surveillance épidémiologique en Ituri (RDC)",
   ]),
+  shotLabel: "Capture d'écran sur des données inventées",
+  shotsNote: "Les captures d'écran utilisent des données inventées : aucun chiffre n'y est réel.",
   note: "Ce sont des prototypes en cours d'évaluation. Les dépôts contiennent le code et la documentation, jamais les données.",
 };
 
@@ -85,6 +94,8 @@ const es: AgentsContent = {
     "Vigilancia de enfermedades en Níger",
     "Vigilancia epidemiológica en Ituri (RDC)",
   ]),
+  shotLabel: "Captura de pantalla con datos inventados",
+  shotsNote: "Las capturas de pantalla usan datos inventados: ninguna cifra es real.",
   note: "Son prototipos en evaluación. Los repositorios contienen el código y la documentación, nunca los datos.",
 };
 
@@ -105,6 +116,8 @@ const pt: AgentsContent = {
     "Vigilância de doenças no Níger",
     "Vigilância epidemiológica em Ituri (RDC)",
   ]),
+  shotLabel: "Captura de ecrã com dados inventados",
+  shotsNote: "As capturas de ecrã usam dados inventados: nenhum número é real.",
   note: "São protótipos em avaliação. Os repositórios contêm o código e a documentação, nunca os dados.",
 };
 
@@ -125,6 +138,8 @@ const sw: AgentsContent = {
     "Ufuatiliaji wa magonjwa nchini Niger",
     "Ufuatiliaji wa magonjwa Ituri (DRC)",
   ]),
+  shotLabel: "Picha ya skrini yenye data za kubuni",
+  shotsNote: "Picha za skrini zinatumia data za kubuni: hakuna takwimu halisi ndani yake.",
   note: "Hizi ni mifano ya awali inayoendelea kutathminiwa. Hazina zina msimbo na nyaraka tu, kamwe si data.",
 };
 

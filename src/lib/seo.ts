@@ -10,7 +10,7 @@ import { SITE_URL } from "@/lib/site";
 export const PAGES = ["/", "/solutions", "/tech", "/impact", "/roadmap", "/about", "/contact", "/sources"] as const;
 export type PagePath = (typeof PAGES)[number];
 
-export const VIEWPORT: Viewport = { themeColor: "#1B5E20" };
+export const VIEWPORT: Viewport = { themeColor: "#3E6B2F" };
 
 // Share image for social networks and messaging apps (1200 x 630).
 const SHARE_IMAGE = {

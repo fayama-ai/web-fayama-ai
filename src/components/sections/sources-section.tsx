@@ -8,7 +8,7 @@ export function SourcesSection() {
   const t = getSourcesText(lang);
 
   return (
-    <section className="bg-slate-50 pt-32 pb-24">
+    <section className="bg-sand pt-32 pb-24">
       <div className="section-shell">
         <div className="mx-auto max-w-2xl text-center">
           <span className="eyebrow">{t.tag}</span>

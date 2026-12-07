@@ -17,7 +17,7 @@ export function TrainingSection() {
             {t.title}
           </h2>
           <div className="mx-auto my-5 h-[3px] w-11 rounded bg-gold" />
-          <p className="text-slate-600">{t.sub}</p>
+          <p className="text-clay">{t.sub}</p>
         </div>
 
         <ul className="mt-12 grid gap-5 sm:grid-cols-2">
@@ -36,7 +36,7 @@ export function TrainingSection() {
                     <dt className="text-[0.75rem] font-bold uppercase tracking-[0.06em] text-brand">
                       {t.partnersLabel}
                     </dt>
-                    <dd className="text-slate-700">{p.partners}</dd>
+                    <dd className="text-earth/80">{p.partners}</dd>
                   </div>
                   <div>
                     <dt className="text-[0.75rem] font-bold uppercase tracking-[0.06em] text-brand">

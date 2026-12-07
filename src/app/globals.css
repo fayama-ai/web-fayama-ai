@@ -8,27 +8,32 @@
   --color-background: var(--background);
   --color-foreground: var(--foreground);
 
-  /* Typography */
-  --font-sans: var(--font-poppins), system-ui, sans-serif;
-  --font-mono: var(--font-ibm), ui-monospace, monospace;
-  --font-heading: var(--font-poppins), system-ui, sans-serif;
+  /* Typography: Fraunces (serif) for headings, Inter for everything else. */
+  --font-sans: var(--font-inter), system-ui, sans-serif;
+  --font-mono: var(--font-inter), system-ui, sans-serif;
+  --font-heading: var(--font-fraunces), Georgia, serif;
 
-  /* FAYAMA brand palette (green-dominant) */
-  --color-brand: #1b5e20;
-  --color-brand-700: #164a1a;
-  --color-brand-600: #2e7d32;
-  --color-brand-500: #43a047;
-  --color-brand-300: #81c784;
-  --color-brand-50: #e8f5e9;
-  --color-gold: #f9a825;
-  --color-gold-400: #ffb300;
-  --color-gold-50: #fff8e1;
+  /* FAYAMA brand palette "Terre et soleil": millet green, terracotta, sun yellow on sand. */
+  --color-brand: #3e6b2f;
+  --color-brand-700: #2f5424;
+  --color-brand-600: #4a7d39;
+  --color-brand-500: #5e9446;
+  --color-brand-300: #b5d19f;
+  --color-brand-50: #eef3e6;
+  --color-terracotta: #b5532e;
+  --color-terracotta-700: #8f3e20;
+  --color-terracotta-50: #f8e8df;
+  --color-gold: #e3a72f;
+  --color-gold-400: #edb84a;
+  --color-gold-50: #fbf1dc;
   /* Darker gold for small text on light backgrounds (contrast 4.5:1 or more). */
-  --color-gold-700: #8d5b00;
-  --color-earth: #26332b;
-  --color-clay: #5a6b5f;
-  --color-sand: #f4f6f4;
-  --color-ink: #111827;
+  --color-gold-700: #8a5a0e;
+  --color-earth: #2a1d14;
+  --color-earth-900: #1f150e;
+  --color-clay: #6f5241;
+  --color-sand: #f3eadb;
+  --color-cream: #fbf7f0;
+  --color-ink: #2a1d14;
 
   /* shadcn semantic tokens */
   --color-sidebar-ring: var(--sidebar-ring);
@@ -76,37 +81,37 @@
 
 :root {
   --radius: 0.85rem;
-  --background: #ffffff;
-  --foreground: #111827;
+  --background: #fbf7f0;
+  --foreground: #2a1d14;
   --card: #ffffff;
-  --card-foreground: #111827;
+  --card-foreground: #2a1d14;
   --popover: #ffffff;
-  --popover-foreground: #111827;
-  --primary: #1b5e20;
+  --popover-foreground: #2a1d14;
+  --primary: #3e6b2f;
   --primary-foreground: #ffffff;
-  --secondary: #f4f6f4;
-  --secondary-foreground: #1b5e20;
-  --muted: #f4f6f4;
-  --muted-foreground: #4b5563;
-  --accent: #e8f5e9;
-  --accent-foreground: #1b5e20;
-  --destructive: #dc2626;
-  --border: #e2e8e4;
-  --input: #e2e8e4;
-  --ring: #2e7d32;
-  --chart-1: #1b5e20;
-  --chart-2: #43a047;
-  --chart-3: #f9a825;
-  --chart-4: #81c784;
-  --chart-5: #26332b;
-  --sidebar: #f4f6f4;
-  --sidebar-foreground: #111827;
-  --sidebar-primary: #1b5e20;
+  --secondary: #f3eadb;
+  --secondary-foreground: #3e6b2f;
+  --muted: #f3eadb;
+  --muted-foreground: #6f5241;
+  --accent: #eef3e6;
+  --accent-foreground: #3e6b2f;
+  --destructive: #b42318;
+  --border: #e7dccb;
+  --input: #e7dccb;
+  --ring: #4a7d39;
+  --chart-1: #3e6b2f;
+  --chart-2: #b5532e;
+  --chart-3: #e3a72f;
+  --chart-4: #5e9446;
+  --chart-5: #2a1d14;
+  --sidebar: #f3eadb;
+  --sidebar-foreground: #2a1d14;
+  --sidebar-primary: #3e6b2f;
   --sidebar-primary-foreground: #ffffff;
-  --sidebar-accent: #e8f5e9;
-  --sidebar-accent-foreground: #1b5e20;
-  --sidebar-border: #e2e8e4;
-  --sidebar-ring: #2e7d32;
+  --sidebar-accent: #eef3e6;
+  --sidebar-accent-foreground: #3e6b2f;
+  --sidebar-border: #e7dccb;
+  --sidebar-ring: #4a7d39;
 }
 
 .dark {
@@ -142,20 +147,36 @@
   body {
     @apply bg-background text-foreground;
     -webkit-font-smoothing: antialiased;
-    letter-spacing: -0.002em;
+    line-height: 1.6;
   }
   html {
     @apply font-sans;
+    /* 17 px base: every rem-based size grows a little for easier reading. */
+    font-size: 106.25%;
     scroll-behavior: smooth;
   }
+  h1,
+  h2,
+  h3,
+  .font-heading {
+    font-family: var(--font-heading);
+    font-optical-sizing: auto;
+    text-wrap: balance;
+  }
   h1 {
-    letter-spacing: -0.04em;
+    letter-spacing: -0.025em;
+    line-height: 1.05;
   }
   h2 {
-    letter-spacing: -0.03em;
+    letter-spacing: -0.02em;
+    line-height: 1.12;
   }
   h3 {
-    letter-spacing: -0.02em;
+    letter-spacing: -0.01em;
+    line-height: 1.25;
+  }
+  p {
+    text-wrap: pretty;
   }
   section[id] {
     scroll-margin-top: 5.5rem;
@@ -176,7 +197,7 @@
 /* Reusable utilities */
 @layer components {
   .eyebrow {
-    @apply font-mono text-xs font-medium uppercase tracking-[0.14em] text-brand;
+    @apply font-sans text-[0.8rem] font-semibold uppercase tracking-[0.12em] text-terracotta;
   }
   .section-shell {
     @apply mx-auto w-full max-w-7xl px-6 md:px-10;

@@ -10,7 +10,7 @@ export function ImpactSection() {
   return (
     <>
       {/* Who we serve (Ecosystem) */}
-      <section className="bg-slate-50 pt-32 pb-14">
+      <section className="bg-sand pt-32 pb-14">
         <div className="section-shell">
           <div className="mx-auto max-w-2xl text-center">
             <span className="eyebrow">{c.serve.tag}</span>
@@ -49,7 +49,7 @@ export function ImpactSection() {
         </div>
       </section>
 
-      <section className="bg-white py-36">
+      <section className="bg-background py-36">
         <div className="section-shell">
           <div className="text-center">
             <span className="eyebrow">{c.impact.tag}</span>
@@ -62,7 +62,7 @@ export function ImpactSection() {
           <div className="mt-16 grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
             {c.impact.counters.map((amb, i) => {
               return (
-                <div key={i} className="text-center rounded-3xl border border-border bg-slate-50/50 p-8 transition-all hover:-translate-y-1 hover:border-brand/30 hover:shadow-lg hover:shadow-brand/5">
+                <div key={i} className="text-center rounded-3xl border border-border bg-white p-8 transition-all hover:-translate-y-1 hover:border-brand/30 hover:shadow-lg hover:shadow-brand/5">
                   <div className="text-3xl font-bold text-earth mb-2">{amb.num}</div>
                   <h3 className="font-heading text-sm font-semibold text-muted-foreground">{amb.label}</h3>
                 </div>
@@ -81,7 +81,7 @@ export function ImpactSection() {
       </section>
 
       {/* Partners marquee */}
-      <section className="border-y border-border bg-white py-16">
+      <section className="border-y border-border bg-background py-16">
         <p className="section-shell mb-10 text-center text-sm font-semibold uppercase tracking-[0.15em] text-muted-foreground">
           {c.partners.label}
         </p>

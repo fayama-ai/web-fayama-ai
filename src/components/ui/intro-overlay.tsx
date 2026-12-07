@@ -72,7 +72,7 @@ export function IntroOverlay() {
       {visible && (
         <motion.div
           key="intro-video"
-          className="fixed inset-0 z-[9999] bg-[#0c130e]"
+          className="fixed inset-0 z-[9999] bg-[#1f150e]"
           initial={{ opacity: 1 }}
           variants={{
             exit: (skip: boolean) => ({ opacity: 0, transition: { duration: skip ? 0 : 1, ease: "easeInOut" } }),

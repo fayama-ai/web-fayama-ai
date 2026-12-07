@@ -5,7 +5,7 @@ import { useContent } from "@/lib/i18n";
 import { Reveal } from "@/components/reveal";
 
 const SOLUTION_ACCENT = [
-  "bg-brand", "bg-gold", "bg-[#8D6E63]", "bg-brand-500",
+  "bg-brand", "bg-gold", "bg-terracotta", "bg-brand-500",
   "bg-blue-600", "bg-green-600", "bg-amber-600",
 ];
 
@@ -30,7 +30,7 @@ export function SolutionsSection() {
   const c = useContent();
 
   return (
-    <section className="bg-white pt-32 pb-14">
+    <section className="bg-background pt-32 pb-14">
       <div className="section-shell">
         <div className="grid items-end gap-8 md:grid-cols-2">
           <div>
@@ -51,7 +51,7 @@ export function SolutionsSection() {
               <Reveal
                 key={i}
                 delay={(i % 2) * 0.08}
-                className="group relative overflow-hidden rounded-2xl border border-border bg-sand p-7 transition-all hover:-translate-y-1 hover:shadow-[0_16px_44px_rgba(0,0,0,.08)]"
+                className="group relative overflow-hidden rounded-2xl border border-border bg-white p-7 transition-all hover:-translate-y-1 hover:shadow-[0_16px_44px_rgba(0,0,0,.08)]"
               >
                 <span
                   className={`absolute inset-x-0 top-0 h-[3px] origin-left scale-x-0 transition-transform duration-300 group-hover:scale-x-100 ${accent}`}

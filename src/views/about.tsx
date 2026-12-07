@@ -51,14 +51,14 @@ export function AboutView() {
                 <span className="text-brand">{about.hero.title2}</span>
               </h1>
               <div className="mx-auto my-6 h-[3px] w-14 rounded bg-gold" />
-              <p className="text-base leading-relaxed text-slate-600">
+              <p className="text-base leading-relaxed text-clay">
                 {about.hero.body}
               </p>
             </div>
           </div>
         </section>
 
-        <section className="bg-white py-32">
+        <section className="bg-background py-32">
           <div className="section-shell">
             <div className="mx-auto max-w-4xl relative overflow-hidden rounded-3xl bg-white border border-brand/20 p-10 text-earth shadow-md text-center">
               <div
@@ -74,7 +74,7 @@ export function AboutView() {
                   {about.story.title}
                 </h2>
                 <div className="mx-auto my-5 h-[2px] w-12 rounded bg-gold" />
-                <p className="text-lg leading-relaxed text-slate-600">
+                <p className="text-lg leading-relaxed text-clay">
                   {about.story.body}
                 </p>
               </div>
@@ -83,7 +83,7 @@ export function AboutView() {
         </section>
 
         {/* ── Values Grid ──────────────────────────────────────────── */}
-        <section className="bg-white py-32">
+        <section className="bg-background py-32">
           <div className="section-shell">
             <div className="mx-auto max-w-2xl text-center">
               <span className="eyebrow">{about.values.tag}</span>
@@ -124,7 +124,7 @@ export function AboutView() {
 
 
         {/* ── Team (Horizontal Marquee) ─────────────────────────────────────────────────── */}
-        <section className="bg-white py-36 overflow-hidden">
+        <section className="bg-background py-36 overflow-hidden">
           <div className="section-shell">
             <div className="mx-auto max-w-2xl text-center mb-16">
               <span className="eyebrow">{c.team.tag}</span>
@@ -173,7 +173,7 @@ export function AboutView() {
         <AgentsSection />
 
         {/* ── Location / HQ Strip ──────────────────────────────────── */}
-        <section className="bg-white py-28">
+        <section className="bg-background py-28">
           <div className="section-shell">
             <div className="relative overflow-hidden rounded-3xl bg-white p-10 text-earth border border-border shadow-lg">
               <div className="relative grid items-center gap-10 lg:grid-cols-2 z-10">
@@ -214,7 +214,7 @@ export function AboutView() {
         </section>
 
         {/* ── CTA ──────────────────────────────────────────────────── */}
-        <section className="bg-white py-32">
+        <section className="bg-background py-32">
           <div className="section-shell text-center">
             <h2 className="font-heading text-[clamp(1.8rem,3vw,2.6rem)] font-bold text-earth">
               {about.cta.title}

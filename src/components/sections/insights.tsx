@@ -6,17 +6,17 @@ import { useContent } from "@/lib/i18n";
 export function Insights() {
   const c = useContent();
   return (
-    <section id="insights" className="bg-white py-36">
+    <section id="insights" className="bg-background py-36">
       <div className="section-shell">
         <div className="flex flex-col items-center text-center max-w-3xl mx-auto mb-16">
-          <span className="text-[0.85rem] font-bold uppercase tracking-wider text-brand">
+          <span className="eyebrow">
             {c.insights.tag}
           </span>
-          <h2 className="mt-4 font-heading text-[clamp(1.8rem,3vw,2.5rem)] font-bold leading-tight text-slate-900">
+          <h2 className="mt-4 font-heading text-[clamp(1.8rem,3vw,2.5rem)] font-bold leading-tight text-earth">
             {c.insights.title}
           </h2>
           <div className="mt-6 mb-6 h-1 w-12 rounded bg-brand" />
-          <p className="text-base text-slate-600 leading-relaxed">
+          <p className="text-base text-clay leading-relaxed">
             {c.insights.sub}
           </p>
         </div>
@@ -25,9 +25,9 @@ export function Insights() {
           {c.insights.posts.map((post, i) => (
             <div
               key={i}
-              className="flex flex-col overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm transition-shadow hover:shadow-md"
+              className="flex flex-col overflow-hidden rounded-xl border border-border bg-white shadow-sm transition-shadow hover:shadow-md"
             >
-              <div className="relative h-48 overflow-hidden bg-slate-100">
+              <div className="relative h-48 overflow-hidden bg-sand">
                 <Image
                   src={post.img}
                   alt={post.title}
@@ -38,16 +38,16 @@ export function Insights() {
                 />
               </div>
               <div className="flex flex-1 flex-col p-6">
-                <span className="mb-3 text-[0.7rem] font-bold uppercase tracking-[0.05em] text-brand">
+                <span className="mb-3 text-xs font-bold uppercase tracking-[0.05em] text-brand">
                   {post.cat}
                 </span>
-                <h3 className="font-heading text-lg font-bold leading-snug text-slate-900">
+                <h3 className="font-heading text-lg font-bold leading-snug text-earth">
                   {post.title}
                 </h3>
-                <p className="mt-3 text-[0.95rem] leading-relaxed text-slate-600">
+                <p className="mt-3 text-[0.95rem] leading-relaxed text-clay">
                   {post.desc}
                 </p>
-                <div className="mt-auto pt-5 text-[0.8rem] font-medium text-slate-600">
+                <div className="mt-auto pt-5 text-[0.8rem] font-medium text-clay">
                   {post.date}
                 </div>
                 {post.url && (

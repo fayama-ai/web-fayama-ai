@@ -56,10 +56,10 @@ export function AcronymBand() {
   return (
     <div>
       <span className="eyebrow">{c.acronym.tag}</span>
-      <h2 className="mt-2 font-heading text-2xl font-bold text-earth">
+      <h2 className="mt-3 font-heading text-4xl font-semibold text-earth md:text-[2.6rem]">
         {c.acronym.title}
       </h2>
-      <p className="mb-6 mt-2 max-w-2xl text-sm text-muted-foreground">
+      <p className="mb-6 mt-4 max-w-2xl text-lg text-muted-foreground">
         {c.acronym.sub}
       </p>
 
@@ -97,7 +97,7 @@ export function AcronymBand() {
                     <div className="absolute inset-0 bg-gradient-to-t from-black/55 via-black/10 to-transparent" />
                     {/* Big letter */}
                     <span
-                      className={`absolute left-4 top-3 font-heading text-5xl font-extrabold leading-none drop-shadow-lg ${
+                      className={`absolute left-4 top-3 font-heading text-5xl font-semibold leading-none drop-shadow-lg ${
                         isGold ? "text-gold-400" : "text-brand-300"
                       }`}
                     >
@@ -113,7 +113,7 @@ export function AcronymBand() {
 
               {/* Text */}
               <div className="p-5">
-                <div className="font-mono text-[0.7rem] text-brand">
+                <div className="font-mono text-xs text-brand">
                   {l.full}
                 </div>
                 <p className="mt-1.5 text-[0.78rem] leading-relaxed text-muted-foreground">

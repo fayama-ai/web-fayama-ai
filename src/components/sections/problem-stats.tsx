@@ -43,7 +43,7 @@ export function ProblemStats({ cards }: { cards: Card[] }) {
           className={`absolute inset-0 flex flex-col justify-center rounded-xl border p-8 transition-opacity duration-500 ${
             isOpportunity
               ? "border-brand-300 bg-brand-50"
-              : "border-slate-200 bg-slate-50"
+              : "border-border bg-sand"
           }`}
         >
           <span
@@ -53,10 +53,10 @@ export function ProblemStats({ cards }: { cards: Card[] }) {
           >
             <Image src={activeImg} alt="" fill className="object-cover" />
           </span>
-          <span className="block font-heading text-[clamp(2.4rem,4vw,3.4rem)] font-extrabold leading-none text-brand">
+          <span className="block font-heading text-[clamp(2.4rem,4vw,3.4rem)] font-semibold leading-none text-brand">
             <CountUp value={active.num} />
           </span>
-          <p className="mt-3 max-w-sm text-[0.95rem] leading-relaxed text-slate-700">
+          <p className="mt-3 max-w-sm text-[0.95rem] leading-relaxed text-earth/80">
             {active.label}
           </p>
         </div>
@@ -73,7 +73,7 @@ export function ProblemStats({ cards }: { cards: Card[] }) {
               aria-label={`Voir la statistique ${i + 1}`}
               onClick={() => setIndex(i)}
               className={`h-2 rounded-full transition-all duration-300 ${
-                isActive ? "w-8 bg-brand" : "w-2.5 bg-slate-300 hover:bg-slate-400"
+                isActive ? "w-8 bg-brand" : "w-2.5 bg-clay/25 hover:bg-clay/50"
               }`}
             />
           );

@@ -50,7 +50,7 @@ export function NotFoundSection() {
   const t = TEXT[lang] ?? TEXT.en;
 
   return (
-    <section className="bg-slate-50 pt-40 pb-32">
+    <section className="bg-sand pt-40 pb-32">
       <div className="section-shell mx-auto max-w-xl text-center">
         <span className="eyebrow">404</span>
         <h1 className="mt-3 font-heading text-[clamp(1.8rem,3vw,2.6rem)] font-bold leading-tight text-earth">

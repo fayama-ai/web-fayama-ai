@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import "./globals.css";
-import { poppins, ibmMono } from "@/lib/fonts";
+import { fraunces, inter } from "@/lib/fonts";
 import { NotFoundShell } from "@/components/not-found-shell";
 
 // Unknown URLs in any language. Rendered once at build time (404.html), so the
@@ -11,7 +11,7 @@ export const metadata: Metadata = {
 
 export default function GlobalNotFound() {
   return (
-    <html lang="en" suppressHydrationWarning className={`${poppins.variable} ${ibmMono.variable} h-full antialiased`}>
+    <html lang="en" suppressHydrationWarning className={`${fraunces.variable} ${inter.variable} h-full antialiased`}>
       <body className="min-h-full flex flex-col bg-background text-foreground">
         <NotFoundShell />
       </body>

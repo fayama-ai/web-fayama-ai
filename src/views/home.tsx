@@ -13,7 +13,7 @@ export function HomeView() {
       <main className="flex-1">
         <Hero />
         <ChallengeSection />
-        <section className="bg-white py-36 overflow-hidden">
+        <section className="bg-sand py-28 md:py-32 overflow-hidden">
           <div className="section-shell">
             <AcronymBand />
           </div>

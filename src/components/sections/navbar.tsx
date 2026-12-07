@@ -66,8 +66,8 @@ export function Navbar() {
       className={cn(
         "fixed inset-x-0 top-0 z-50 transition-all duration-300 backdrop-blur-xl",
         scrolled || mobileMenuOpen
-          ? "border-b border-slate-200 dark:border-slate-800 bg-white/95 dark:bg-slate-950/95 py-3 shadow-lg"
-          : "border-b border-transparent bg-white/50 dark:bg-slate-950/30 py-4",
+          ? "border-b border-border dark:border-slate-800 bg-cream/95 dark:bg-slate-950/95 py-3 shadow-lg"
+          : "border-b border-transparent bg-cream/75 dark:bg-slate-950/30 py-4",
       )}
     >
       <nav aria-label="Main" className="section-shell flex items-center justify-between gap-8">
@@ -91,10 +91,10 @@ export function Navbar() {
               <Link
                 href={l.href}
                 className={cn(
-                  "whitespace-nowrap text-sm font-semibold uppercase tracking-wider relative group transition-all duration-200",
+                  "whitespace-nowrap text-[0.95rem] font-medium relative group transition-all duration-200",
                   here === l.id
                     ? "text-brand"
-                    : "text-slate-600 dark:text-slate-300 hover:text-brand"
+                    : "text-clay dark:text-slate-300 hover:text-brand"
                 )}
               >
                 {l.label}
@@ -118,8 +118,8 @@ export function Navbar() {
               className={cn(
                 "flex items-center gap-1.5 rounded-lg border px-3.5 py-2 text-xs font-semibold transition-all duration-200",
                 scrolled || mobileMenuOpen
-                  ? "border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-slate-50 hover:border-brand hover:bg-emerald-50 dark:hover:bg-slate-700"
-                  : "border-white/30 dark:border-slate-700/50 bg-white/20 dark:bg-white/5 text-slate-900 dark:text-white hover:bg-white/30 dark:hover:bg-white/10",
+                  ? "border-border dark:border-slate-700 bg-white dark:bg-slate-800 text-earth dark:text-slate-50 hover:border-brand hover:bg-brand-50 dark:hover:bg-slate-700"
+                  : "border-white/30 dark:border-slate-700/50 bg-white/20 dark:bg-white/5 text-earth dark:text-white hover:bg-white/30 dark:hover:bg-white/10",
               )}
               aria-haspopup="listbox"
               aria-expanded={open}
@@ -150,7 +150,7 @@ export function Navbar() {
                     >
                       <span className="flex flex-col">
                         <span className="font-semibold">{meta.label}</span>
-                        <span className="text-[0.68rem] text-muted-foreground">{meta.native}</span>
+                        <span className="text-xs text-muted-foreground">{meta.native}</span>
                       </span>
                     </button>
                   ),
@@ -181,7 +181,7 @@ export function Navbar() {
 
       {/* Mobile menu panel */}
       {mobileMenuOpen && (
-        <div className="animate-in fade-in slide-in-from-top-4 border-t border-border bg-white/95 shadow-xl backdrop-blur-md lg:hidden">
+        <div className="animate-in fade-in slide-in-from-top-4 border-t border-border bg-cream/95 shadow-xl backdrop-blur-md lg:hidden">
           <ul className="flex flex-col py-4 px-6 gap-4">
             {links.map((l) => (
               <li key={l.href}>
@@ -189,7 +189,7 @@ export function Navbar() {
                   href={l.href}
                   onClick={() => setMobileMenuOpen(false)}
                   className={cn(
-                    "block text-sm font-semibold uppercase tracking-wider py-1.5 transition-colors",
+                    "block text-[0.95rem] font-medium py-1.5 transition-colors",
                     here === l.id ? "text-brand" : "text-muted-foreground hover:text-brand"
                   )}
                 >

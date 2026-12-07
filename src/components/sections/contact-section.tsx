@@ -6,7 +6,7 @@ export function ContactSection() {
   const c = useContent();
 
   return (
-    <section className="bg-white text-earth pt-24 pb-16">
+    <section className="bg-background text-earth pt-24 pb-16">
       <div className="max-w-2xl mx-auto px-8">
         <span className="eyebrow text-brand">{c.contact.tag}</span>
         <h1 className="mt-3 font-heading text-[clamp(1.8rem,3vw,2.6rem)] font-bold leading-tight">

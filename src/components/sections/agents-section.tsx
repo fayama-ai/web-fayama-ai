@@ -11,7 +11,7 @@ export function AgentsSection() {
   const t = getAgents(lang);
 
   return (
-    <section id="agents" className="bg-white py-28">
+    <section id="agents" className="bg-background py-28">
       <div className="section-shell">
         <div className="mx-auto max-w-2xl text-center">
           <span className="eyebrow text-gold-700">{t.tag}</span>
@@ -19,7 +19,7 @@ export function AgentsSection() {
             {t.title}
           </h2>
           <div className="mx-auto my-5 h-[3px] w-11 rounded bg-gold" />
-          <p className="text-slate-600">{t.sub}</p>
+          <p className="text-clay">{t.sub}</p>
         </div>
 
         <ul className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
@@ -44,7 +44,7 @@ export function AgentsSection() {
           <h3 className="font-heading text-base font-bold text-earth">{t.examplesTitle}</h3>
           <ul className="mt-3 space-y-2">
             {t.examples.map((e) => (
-              <li key={e.repo} className="text-sm text-slate-700">
+              <li key={e.repo} className="text-sm text-earth/80">
                 <a
                   href={AGENT_REPO_URL(e.repo)}
                   target="_blank"

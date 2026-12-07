@@ -28,7 +28,7 @@ const en: RoadmapContent = {
     { title: "One flagship service", desc: "Agro-climatic alerts and yield forecasts at municipality and cooperative level, delivered by SMS and voice message in local languages." },
     { title: "Open data", desc: "Sentinel-2 imagery, CHIRPS rainfall, ERA5 reanalysis and WaPOR indicators, combined with field surveys." },
     { title: "Validated in the field", desc: "Pilots with cooperatives in Senegal and Burkina Faso during the 2027 rainy season, measuring forecast errors before any scale-up." },
-    { title: "Built into existing systems", desc: "Open interfaces to work with national meteorological, statistical and agricultural advisory services, with outputs documented against official statistics quality assurance frameworks." },
+    { title: "Built into existing systems", desc: "Open interfaces to work with national meteorological, statistical and agricultural advisory services, connecting to existing public tools rather than adding one more app. Outputs documented against official statistics quality assurance frameworks and reported in the public indicators of national strategies and the CAADP biennial review." },
   ],
   timelineTitle: "Key steps",
   timeline: [
@@ -58,7 +58,7 @@ const fr: RoadmapContent = {
     { title: "Un service phare", desc: "Des alertes agro-climatiques et des prévisions de rendement à l'échelle de la commune et de la coopérative, diffusées par SMS et message vocal en langues locales." },
     { title: "Des données ouvertes", desc: "Images Sentinel-2, pluviométrie CHIRPS, réanalyse ERA5 et indicateurs WaPOR, combinées aux enquêtes de terrain." },
     { title: "Validé sur le terrain", desc: "Des pilotes avec des coopératives au Sénégal et au Burkina Faso pendant la saison des pluies 2027, avec une mesure des erreurs de prévision avant toute mise à l'échelle." },
-    { title: "Intégré aux systèmes existants", desc: "Des interfaces ouvertes pour travailler avec les services nationaux de météorologie, de statistique et de conseil agricole, et des résultats documentés selon les cadres d'assurance qualité de la statistique officielle." },
+    { title: "Intégré aux systèmes existants", desc: "Des interfaces ouvertes pour travailler avec les services nationaux de météorologie, de statistique et de conseil agricole, en nous branchant sur les outils publics existants plutôt qu'en ajoutant une application de plus. Des résultats documentés selon les cadres d'assurance qualité de la statistique officielle et exprimés dans les indicateurs publics des stratégies nationales et de la revue biennale du PDDAA." },
   ],
   timelineTitle: "Les grandes étapes",
   timeline: [
@@ -88,7 +88,7 @@ const es: RoadmapContent = {
     { title: "Un servicio principal", desc: "Alertas agroclimáticas y previsiones de rendimiento a nivel de municipio y cooperativa, enviadas por SMS y mensaje de voz en lenguas locales." },
     { title: "Datos abiertos", desc: "Imágenes Sentinel-2, lluvias CHIRPS, reanálisis ERA5 e indicadores WaPOR, combinados con encuestas de campo." },
     { title: "Validado en el terreno", desc: "Pilotos con cooperativas en Senegal y Burkina Faso durante la temporada de lluvias de 2027, midiendo los errores de previsión antes de cualquier ampliación." },
-    { title: "Integrado en los sistemas existentes", desc: "Interfaces abiertas para trabajar con los servicios nacionales de meteorología, estadística y extensión agrícola, con resultados documentados según los marcos de aseguramiento de la calidad de la estadística oficial." },
+    { title: "Integrado en los sistemas existentes", desc: "Interfaces abiertas para trabajar con los servicios nacionales de meteorología, estadística y extensión agrícola, conectándonos a las herramientas públicas existentes en lugar de añadir una aplicación más. Resultados documentados según los marcos de aseguramiento de la calidad de la estadística oficial y expresados en los indicadores públicos de las estrategias nacionales y de la revisión bienal del CAADP." },
   ],
   timelineTitle: "Etapas clave",
   timeline: [
@@ -118,7 +118,7 @@ const pt: RoadmapContent = {
     { title: "Um serviço principal", desc: "Alertas agroclimáticos e previsões de rendimento ao nível do município e da cooperativa, enviados por SMS e mensagem de voz em línguas locais." },
     { title: "Dados abertos", desc: "Imagens Sentinel-2, precipitação CHIRPS, reanálise ERA5 e indicadores WaPOR, combinados com inquéritos de campo." },
     { title: "Validado no terreno", desc: "Pilotos com cooperativas no Senegal e no Burkina Faso durante a estação das chuvas de 2027, medindo os erros de previsão antes de qualquer expansão." },
-    { title: "Integrado nos sistemas existentes", desc: "Interfaces abertas para trabalhar com os serviços nacionais de meteorologia, estatística e extensão agrícola, com resultados documentados segundo os quadros de garantia da qualidade da estatística oficial." },
+    { title: "Integrado nos sistemas existentes", desc: "Interfaces abertas para trabalhar com os serviços nacionais de meteorologia, estatística e extensão agrícola, ligando-nos às ferramentas públicas existentes em vez de acrescentar mais uma aplicação. Resultados documentados segundo os quadros de garantia da qualidade da estatística oficial e expressos nos indicadores públicos das estratégias nacionais e da revisão bienal do CAADP." },
   ],
   timelineTitle: "Etapas principais",
   timeline: [
@@ -148,7 +148,7 @@ const sw: RoadmapContent = {
     { title: "Huduma moja kuu", desc: "Tahadhari za kilimo na hali ya hewa na utabiri wa mavuno katika ngazi ya manispaa na chama cha ushirika, zinazotumwa kwa SMS na ujumbe wa sauti kwa lugha za wenyeji." },
     { title: "Data huria", desc: "Picha za Sentinel-2, mvua kutoka CHIRPS, uchambuzi upya wa ERA5 na viashiria vya WaPOR, vikiunganishwa na tafiti za uwandani." },
     { title: "Imethibitishwa uwandani", desc: "Majaribio na vyama vya ushirika nchini Senegal na Burkina Faso wakati wa msimu wa mvua wa 2027, yakipima makosa ya utabiri kabla ya upanuzi wowote." },
-    { title: "Imeunganishwa na mifumo iliyopo", desc: "Violesura huria vya kufanya kazi na huduma za kitaifa za hali ya hewa, takwimu na ushauri wa kilimo, pamoja na matokeo yaliyoandikwa kulingana na mifumo ya uhakikisho wa ubora wa takwimu rasmi." },
+    { title: "Imeunganishwa na mifumo iliyopo", desc: "Violesura huria vya kufanya kazi na huduma za kitaifa za hali ya hewa, takwimu na ushauri wa kilimo, kwa kuunganisha na zana za umma zilizopo badala ya kuongeza programu nyingine. Matokeo yaliyoandikwa kulingana na mifumo ya uhakikisho wa ubora wa takwimu rasmi na kuripotiwa kwa viashiria vya umma vya mikakati ya kitaifa na mapitio ya kila miaka miwili ya CAADP." },
   ],
   timelineTitle: "Hatua muhimu",
   timeline: [

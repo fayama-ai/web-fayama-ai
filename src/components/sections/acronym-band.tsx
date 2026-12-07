@@ -83,7 +83,7 @@ export function AcronymBand() {
             return (
               <article
                 key={i}
-                className="relative w-[280px] shrink-0 overflow-hidden rounded-2xl border border-border bg-white shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_14px_40px_rgba(27,94,32,.16)]"
+                className="relative w-[280px] shrink-0 overflow-hidden rounded-2xl border border-border bg-white shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_14px_40px_rgba(62,107,47,.16)]"
               >
                 {/* Image */}
                   <div className="relative h-44 w-full overflow-hidden">

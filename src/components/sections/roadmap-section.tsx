@@ -35,7 +35,7 @@ export function RoadmapSection() {
                 <Reveal
                   key={i}
                   delay={i * 0.07}
-                  className="rounded-2xl border border-border bg-white p-7 transition-all hover:-translate-y-1 hover:border-brand hover:shadow-[0_10px_32px_rgba(27,94,32,.08)]"
+                  className="rounded-2xl border border-border bg-white p-7 transition-all hover:-translate-y-1 hover:border-brand hover:shadow-[0_10px_32px_rgba(62,107,47,.08)]"
                 >
                   <div className="mb-5 flex size-11 items-center justify-center rounded-xl bg-brand-50 text-brand">
                     <Icon className="size-5" />

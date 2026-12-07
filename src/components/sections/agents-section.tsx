@@ -1,8 +1,9 @@
 "use client";
 
+import Image from "next/image";
 import { Ban, ExternalLink, Eye, ShieldCheck, Sigma } from "lucide-react";
 import { useLanguage } from "@/lib/i18n";
-import { AGENT_REPO_URL, getAgents } from "@/lib/agents";
+import { AGENT_REPO_URL, AGENT_SHOT, getAgents } from "@/lib/agents";
 
 const ICONS = [ShieldCheck, Sigma, Eye, Ban];
 
@@ -40,25 +41,42 @@ export function AgentsSection() {
           })}
         </ul>
 
-        <div className="mx-auto mt-10 max-w-3xl rounded-2xl border border-border bg-sand p-7">
-          <h3 className="font-heading text-base font-bold text-earth">{t.examplesTitle}</h3>
-          <ul className="mt-3 space-y-2">
+        <div className="mt-16">
+          <h3 className="text-center font-heading text-xl font-bold text-earth">{t.examplesTitle}</h3>
+          <ul className="mt-8 grid gap-6 md:grid-cols-2">
             {t.examples.map((e) => (
-              <li key={e.repo} className="text-sm text-earth/80">
+              <li key={e.repo} className="overflow-hidden rounded-2xl border border-border bg-white">
                 <a
                   href={AGENT_REPO_URL(e.repo)}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 font-mono font-semibold text-brand underline underline-offset-2 hover:text-brand-700"
+                  className="group block"
                 >
-                  {e.repo}
-                  <ExternalLink aria-hidden className="size-3.5" />
+                  <div className="overflow-hidden border-b border-border bg-sand">
+                    <Image
+                      src={AGENT_SHOT(e.repo)}
+                      alt={`${t.shotLabel}: ${e.domain}`}
+                      width={1200}
+                      height={921}
+                      loading="lazy"
+                      sizes="(min-width: 768px) 560px, 100vw"
+                      className="h-auto w-full transition-transform duration-500 group-hover:scale-[1.02]"
+                    />
+                  </div>
+                  <div className="p-5">
+                    <span className="inline-flex items-center gap-1.5 font-mono text-sm font-semibold text-brand underline underline-offset-2 group-hover:text-brand-700">
+                      {e.repo}
+                      <ExternalLink aria-hidden className="size-3.5" />
+                    </span>
+                    <p className="mt-1 text-sm text-muted-foreground">{e.domain}</p>
+                  </div>
                 </a>
-                <span className="text-muted-foreground"> · {e.domain}</span>
               </li>
             ))}
           </ul>
-          <p className="mt-4 text-xs leading-relaxed text-muted-foreground">{t.note}</p>
+          <p className="mx-auto mt-6 max-w-3xl text-center text-xs leading-relaxed text-muted-foreground">
+            {t.shotsNote} {t.note}
+          </p>
         </div>
       </div>
     </section>

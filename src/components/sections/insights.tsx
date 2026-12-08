@@ -1,10 +1,15 @@
 "use client";
 
 import Image from "next/image";
-import { useContent } from "@/lib/i18n";
+import Link from "next/link";
+import { ArrowRight } from "lucide-react";
+import { useContent, useLanguage } from "@/lib/i18n";
+import { STUDIES } from "@/lib/studies";
 
 export function Insights() {
   const c = useContent();
+  const { lang } = useLanguage();
+  const read = lang === "fr" || lang === "wo" ? "Lire la note" : "Read the note (in French)";
   return (
     <section id="insights" className="bg-background py-36">
       <div className="section-shell">
@@ -19,6 +24,29 @@ export function Insights() {
           <p className="text-base text-clay leading-relaxed">
             {c.insights.sub}
           </p>
+        </div>
+
+        <div className="mb-16 grid gap-6 md:grid-cols-3">
+          {STUDIES.map((study) => (
+            <Link
+              key={study.slug}
+              href={`/etudes/${study.slug}`}
+              className="group flex flex-col overflow-hidden rounded-xl border border-border bg-white shadow-sm transition-shadow hover:shadow-md"
+            >
+              <div className="relative h-48 overflow-hidden bg-sand">
+                <Image src={study.image} alt="" fill sizes="(max-width:768px) 100vw, 33vw" className="object-cover" />
+              </div>
+              <div lang="fr" className="flex flex-1 flex-col p-6">
+                <span className="mb-3 text-xs font-bold uppercase tracking-[0.05em] text-brand">{study.category}</span>
+                <h3 className="font-heading text-lg font-bold leading-snug text-earth">{study.title}</h3>
+                <p className="mt-3 text-[0.95rem] leading-relaxed text-clay">{study.summary}</p>
+                <span className="mt-auto flex items-center gap-2 pt-5 text-sm font-semibold text-brand">
+                  {read}
+                  <ArrowRight className="size-4 transition-transform group-hover:translate-x-1" aria-hidden />
+                </span>
+              </div>
+            </Link>
+          ))}
         </div>
 
         <div className="grid gap-6 md:grid-cols-3">

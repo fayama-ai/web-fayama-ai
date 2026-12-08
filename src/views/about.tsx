@@ -10,6 +10,7 @@ import { Navbar } from "@/components/sections/navbar";
 import { Footer } from "@/components/sections/footer";
 import { TrainingSection } from "@/components/sections/training-section";
 import { AgentsSection } from "@/components/sections/agents-section";
+import { TradesBand } from "@/components/sections/trades-band";
 
 export function AboutView() {
   const c = useContent();
@@ -165,6 +166,9 @@ export function AboutView() {
             </div>
           </div>
         </section>
+
+        {/* ── Les métiers ─────────────────────────────────────────── */}
+        <TradesBand />
 
         {/* ── Training and capacity building ──────────────────────── */}
         <TrainingSection />

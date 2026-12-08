@@ -23,6 +23,7 @@ const TEXT = {
     cost: "Ce que paie l'État",
     extra: "Récolte en plus",
     perTon: "Chaque tonne en plus coûte",
+    noGain: "sans objet",
     households: "Familles qui manqueront de céréales, sur 100",
     summaryNone: "Sans action de votre part, on attendrait",
     summaryA: "En dépensant",
@@ -83,6 +84,7 @@ const TEXT = {
     cost: "Cost to government",
     extra: "Gained through action",
     perTon: "Cost per tonne gained",
+    noGain: "n/a",
     households: "Families short of cereals, out of 100",
     summaryNone: "With no action, we would expect",
     summaryA: "By spending",
@@ -299,7 +301,7 @@ export function PolicySimulator({ lang }: { lang: "fr" | "en" }) {
     [`${t.perTon} (FCFA)`, (c) => {
       const r = simulate(c);
       const gain = r.production - base.production;
-      return gain >= 1 ? num(Math.round(r.cost / gain / 1000) * 1000) : "–";
+      return gain >= 1 ? num(Math.round(r.cost / gain / 1000) * 1000) : t.noGain;
     }],
     [t.households, (c) => String(shortOf(simulate(c).yieldHa))],
   ];

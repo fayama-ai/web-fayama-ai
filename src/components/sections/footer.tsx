@@ -35,7 +35,7 @@ export function Footer() {
   ];
 
   return (
-    <footer className="grid items-center gap-6 bg-earth-900 px-6 py-10 text-white/70 md:grid-cols-3 md:px-10">
+    <footer className="grid items-center gap-6 bg-forest px-6 py-10 text-white/70 md:grid-cols-3 md:px-10">
       <div>
         <Image src="/images/logo-light.png" alt="FAYAMA.AI" width={918} height={365} className="h-12 w-auto" />
         <div className="mt-2 text-sm text-white/75">{c.footer.tagline}</div>

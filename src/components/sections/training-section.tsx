@@ -1,8 +1,12 @@
 "use client";
 
-import { ExternalLink, GraduationCap } from "lucide-react";
+import { RoundPhoto } from "@/components/round-photo";
+import { ExternalLink } from "lucide-react";
 import { useLanguage } from "@/lib/i18n";
 import { getTraining } from "@/lib/training";
+
+// Une photo par programme : politiques publiques, réassurance, statistique spatiale, académie.
+const PHOTOS = ["icones/pasec", "icones/reassurance", "icones/stat-spatiale", "icones/academie"];
 
 export function TrainingSection() {
   const { lang } = useLanguage();
@@ -21,14 +25,9 @@ export function TrainingSection() {
         </div>
 
         <ul className="mt-12 grid gap-5 sm:grid-cols-2">
-          {t.programmes.map((p) => (
+          {t.programmes.map((p, i) => (
             <li key={p.title} className="flex gap-4 rounded-2xl border border-border bg-white p-7">
-              <div
-                aria-hidden
-                className="grid size-11 shrink-0 place-items-center rounded-xl bg-brand-50 text-brand"
-              >
-                <GraduationCap className="size-5" />
-              </div>
+              <RoundPhoto name={PHOTOS[i % PHOTOS.length]} />
               <div>
                 <h3 className="font-heading text-lg font-bold leading-snug text-earth">{p.title}</h3>
                 <dl className="mt-3 space-y-2 text-sm leading-relaxed">

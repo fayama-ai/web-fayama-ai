@@ -49,14 +49,14 @@ export function ImpactSection() {
         </div>
       </section>
 
-      <section className="bg-background py-36">
+      <section className="bg-forest py-36">
         <div className="section-shell">
           <div className="text-center">
-            <span className="eyebrow">{c.impact.tag}</span>
-            <h2 className="mt-3 font-heading text-[clamp(1.8rem,3vw,2.6rem)] font-bold leading-tight text-earth">
+            <span className="eyebrow text-gold-400">{c.impact.tag}</span>
+            <h2 className="mt-3 font-heading text-[clamp(1.8rem,3vw,2.6rem)] font-bold leading-tight text-white">
               {c.impact.title}
             </h2>
-            <p className="mx-auto mt-4 max-w-2xl text-muted-foreground">{c.impact.sub}</p>
+            <p className="mx-auto mt-4 max-w-2xl text-white/80">{c.impact.sub}</p>
           </div>
 
           <div className="mt-16 grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
@@ -71,7 +71,7 @@ export function ImpactSection() {
           </div>
 
           {c.impact.story && (
-            <div className="mt-16 mx-auto max-w-3xl rounded-2xl bg-brand-50/50 p-8 text-center border border-brand/10">
+            <div className="mt-16 mx-auto max-w-3xl rounded-2xl bg-brand-50 p-8 text-center border border-brand/10">
               <p className="text-lg leading-relaxed text-earth/80 italic font-medium">
                 &ldquo;{c.impact.story}&rdquo;
               </p>

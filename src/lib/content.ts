@@ -13,6 +13,7 @@ export interface IconCard {
   icon: string; // lucide icon key; see ICONS registry in components
   title: string;
   desc: string;
+  example?: string; // exemple d'usage type
 }
 export interface Letter {
   char: string;
@@ -76,7 +77,7 @@ export interface SiteContent {
   };
   problem: { tag: string; title: string; body: string; cards: Stat[] };
   acronym: { tag: string; title: string; sub: string; letters: Letter[] };
-  solutions: { tag: string; title: string; sub: string; pillars: IconCard[] };
+  solutions: { tag: string; title: string; sub: string; exampleLabel?: string; pillars: IconCard[] };
   impact: {
     tag: string;
     title: string;
@@ -206,77 +207,134 @@ export const CONTENT: Record<Lang, SiteContent> = {
     solutions: {
       tag: "What We Build",
       title: "Our Solutions",
-      sub: "FAYAMA.AI operates across interconnected domains, each reinforcing the other to create a comprehensive, data-driven ecosystem for African food and agricultural systems.",
+      sub: "FAYAMA.AI covers the whole chain, from the plot to public and financial decisions. Each solution comes with a typical use case, not a completed project.",
+      exampleLabel: "Example:",
       pillars: [
         {
-          icon: "activity",
-          title: "Impact Evaluations",
-          desc: "We measure the real effect of agricultural and food security programs by comparing beneficiaries with a comparison group, giving governments, NGOs and funders evidence of what works and where to redirect resources.",
-        },
-        {
-          icon: "network",
-          title: "Macro-Simulations",
-          desc: "What happens to national food production if rainfall drops 20% or fertilizer prices spike? We model country and regional scenarios so that policymakers can anticipate shocks and prepare their response.",
-        },
-        {
-          icon: "microscope",
-          title: "Micro-Simulations",
-          desc: "At household and cooperative level, our models identify who would be most affected by a given scenario, to help target aid, credit and advisory services.",
-        },
-        {
           icon: "userCheck",
-          title: "Agricultural Digital Identity",
-          desc: "With their consent, we build a verified record for each farmer: GPS-mapped plots, crop practices, cooperative, season history and preferred language. It can make credit easier to access and is designed to complement public farmer registries.",
+          title: "Digital farmer identity",
+          desc: "Most smallholder farmers in Africa have no digital footprint. They remain invisible to banks, public programs and aid organizations. With their consent, FAYAMA.AI builds a verified profile for each farmer: GPS-mapped plots, crops and practices, cooperative, history of planted areas and harvests, preferred language. This registry can make access to credit easier, while demand for financing from smallholder farmers far exceeds supply. It complements public registries, such as the digital producer registration launched by ANCAR and the FSRP.",
+          example: "A groundnut farmer in Kaffrine has her two plots registered by her cooperative's field agent. Three seasons later, she can show her credit union a record of her planted areas and harvests instead of starting from scratch.",
         },
         {
           icon: "stethoscope",
-          title: "Remote Agronomic Advisory",
-          desc: "When a farmer spots a problem on their crops, the nearest agronomist may be dozens of kilometres away. The farmer sends a photo or a voice message, an agronomist reviews it and replies in the farmer's language, and a technician visits when needed.",
+          title: "Remote agronomic advice",
+          desc: "When a farmer notices a problem with their crops, the nearest agronomist may be dozens of kilometers away. With FAYAMA.AI, they send a photo or a voice message. An agronomist reviews the request and replies in the farmer's language; if needed, a technician visits the farm. Photo-based diagnostic tools are being studied, but their accuracy drops outside the laboratory: they will not replace the agronomist.",
+          example: "A vegetable grower in the Niayes sees his tomato leaves turning yellow and curling. He sends a photo and a voice message in Wolof; an agronomist replies in Wolof with the treatment and the dose to apply, and a technician visits if the symptoms spread.",
+        },
+        {
+          icon: "calendarDays",
+          title: "Seasonal calendars and advice",
+          desc: "Before and during the season, FAYAMA.AI sends each farmer advice suited to their area: sowing date based on the actual onset of the rains, choice of varieties, fertilizer doses based on the soil map, weeding and harvest periods.",
+          example: "In Kaya, Burkina Faso, the rains arrive three weeks late. Sorghum farmers are advised to wait for a sufficient rainfall before sowing and to choose a short-cycle variety, so they can harvest before the season ends.",
         },
         {
           icon: "satellite",
-          title: "Satellite Monitoring",
-          desc: "We analyze free Sentinel-2 imagery, renewed about every five days, together with CHIRPS rainfall estimates to flag anomalies, estimate yields before harvest and score risk by area. Estimates are validated in the field before they are shared.",
+          title: "Satellite monitoring",
+          desc: "We analyze satellite images of farming areas, including Sentinel-2 data, which is free and refreshed about every five days, and CHIRPS rainfall estimates. Our models detect anomalies (water stress, disease, delayed growth), often before they can be seen from the ground. Each area receives a yield estimate before harvest and a risk level. On small plots, these estimates remain imperfect: we validate them in the field before sharing them.",
+          example: "In late August, the images show that vegetation in a group of millet fields near Mbacké is growing more slowly than in previous years. The cooperative is alerted, a field agent checks on site, and the yield estimate is only published after this check.",
         },
         {
           icon: "aperture",
-          title: "Drone Inspection",
-          desc: "Where satellites give the overview, sensor-equipped drones bring plot-level detail: precise maps, on-site checks of what satellites show, and data to calibrate our models.",
+          title: "Aerial drone inspection",
+          desc: "Satellites give the big picture; the drone, fitted with multispectral cameras, adds detail down to a few centimeters: precise plot maps, patches of poor emergence or poor irrigation, on-site verification and calibration of our models.",
+          example: "On a rice scheme in the Senegal River valley, a drone flight spots the plots where water is poorly distributed and those where weeds are spreading. The scheme manager knows where to send the teams.",
         },
         {
-          icon: "sprout",
-          title: "Food Security Intelligence",
-          desc: "Early-warning signals at municipality and cooperative level, designed to complement existing systems such as the Cadre Harmonisé, WFP HungerMap LIVE and the GEOGLAM Crop Monitor.",
+          icon: "mic",
+          title: "Voice assistant in national languages",
+          desc: "Many farmers read neither French nor English. The FAYAMA.AI voice assistant answers by phone in Wolof, Pulaar, Mooré or Dioula: rainfall forecast, market prices, reminders of seasonal advice. Questions it cannot handle are passed on to an agronomist.",
+          example: "A maize farmer in Koudougou calls a short number and asks in Mooré whether he should apply his fertilizer this week. The assistant tells him that heavy rain is forecast in two days and advises him to wait, so the fertilizer is not washed away.",
         },
         {
-          icon: "mapPinned",
-          title: "Poverty Targeting",
-          desc: "Vulnerability indices built from household surveys and satellite imagery to help identify beneficiaries of social protection programs, with the final decision made by people and a right of appeal.",
+          icon: "droplets",
+          title: "Water and irrigation",
+          desc: "Satellite images make it possible to estimate the water actually used by crops, plot by plot. FAYAMA.AI uses them to recommend irrigation schedules and spot plots that receive too much or too little water.",
+          example: "On an irrigation scheme in the Senegal River valley, the water-use map shows that plots at the end of the canal are short of water while others are flooded. The manager reorganizes the irrigation rotation, and farmers spend less fuel on pumping.",
         },
         {
-          icon: "bot",
-          title: "Advisory in Local Languages",
-          desc: "Weather-adapted cropping calendars, soil information and input advice, delivered by SMS and voice message in local languages.",
-        },
-        {
-          icon: "lineChart",
-          title: "Market Intelligence",
-          desc: "Price forecasting, value-chain analysis and buyer-seller matching to help cooperatives sell at better prices.",
-        },
-        {
-          icon: "waves",
-          title: "Flood and Climate Risk Mapping",
-          desc: "Satellite flood detection, mapping of at-risk areas and relay of national meteorological alerts to the communities concerned.",
-        },
-        {
-          icon: "leaf",
-          title: "Carbon Measurement for Farmers",
-          desc: "Measuring the carbon stored by farming practices to help cooperatives prepare for climate finance.",
+          icon: "pawPrint",
+          title: "Livestock and pastoralism",
+          desc: "Livestock supports a large share of families in the Sahel. FAYAMA.AI monitors rangelands and ponds by satellite and tells herders, by voice message, where grass and water are still available.",
+          example: "At the end of the dry season, a herder in the Ferlo receives the list of rangelands that still have grass within 50 km. He avoids taking his herd to an area already grazed out, and keeps away from fields still under crops.",
         },
         {
           icon: "bookOpen",
-          title: "AI and Traditional Knowledge",
-          desc: "With communities, we document local farming knowledge (soil reading, intercropping, seasonal signals) and take it into account in our models.",
+          title: "AI and traditional knowledge",
+          desc: "For generations, farmers have watched signs that data does not always capture: the flowering of certain trees, insect behavior, soil color. We collect this knowledge with communities, compare it with measurements and build the signals that hold up into our advice.",
+          example: "In the Kolda region, experienced farmers predict the start of the rains from the flowering of certain trees. We compare these observations with several years of rainfall records; if the signal holds up, it is added to the sowing calendars for the area.",
+        },
+        {
+          icon: "activity",
+          title: "Impact evaluations",
+          desc: "Measure the real effect of an agricultural or food program by comparing its beneficiaries with a comparison group, to learn what works and where to redirect resources.",
+          example: "An improved-seed program wants to know whether yields really increased. Over two seasons, we compare participating farmers with similar farmers who did not receive the seeds.",
+        },
+        {
+          icon: "network",
+          title: "Macro-simulations",
+          desc: "Test country or regional scenarios, such as lower rainfall or higher input prices, to anticipate their effects on production and prices.",
+          example: "If seasonal rainfall in the groundnut basin is 20% below normal, how many tonnes of groundnuts and millet would be missing, and which districts would be hit first?",
+        },
+        {
+          icon: "microscope",
+          title: "Micro-simulations",
+          desc: "Identify, at household and cooperative level, those most affected by a given scenario, to target aid and credit.",
+          example: "If fertilizer prices rise by 30%, which households in a municipality would cut their use to the point of losing part of their harvest? Those are the households an input support program should target first.",
+        },
+        {
+          icon: "sprout",
+          title: "Food security watch",
+          desc: "Continuously track crop conditions, rainfall and staple food prices, and produce 90-day outlooks by region, with their margin of uncertainty.",
+          example: "In September, late rains and rising millet prices in local markets signal that a province is heading for a difficult lean season, months before the next field survey.",
+        },
+        {
+          icon: "mapPinned",
+          title: "Poverty targeting",
+          desc: "Build vulnerability indices from recent surveys and satellite images, to help identify beneficiaries of social protection programs, with a final human decision.",
+          example: "For a cash transfer program, the vulnerability map shows which villages to visit first; beneficiary lists are then checked with local committees.",
+        },
+        {
+          icon: "waves",
+          title: "Climate alerts",
+          desc: "Detect floods by satellite, map at-risk areas and relay alerts from national meteorological services (ANACIM, ANAM) to the people concerned.",
+          example: "After heavy rain around Ouagadougou, satellite images outline the flooded fields; the national weather service's official alert is relayed by SMS and voice message to farmers in nearby areas.",
+        },
+        {
+          icon: "landmark",
+          title: "Agricultural credit scoring",
+          desc: "Estimate the repayment capacity of a farmer or a group from their plots, past harvests and the risks in their area. The score informs the lender; the decision remains theirs.",
+          example: "A microfinance institution in Thiès is unsure about financing inputs for a women's vegetable group with no land title. The score, based on three seasons of plot monitoring, helps it set the loan amount and a repayment date after harvest.",
+        },
+        {
+          icon: "shieldCheck",
+          title: "Indices for crop insurance",
+          desc: "Calculate rainfall, vegetation or yield indices, area by area, that trigger crop insurance payouts without field-by-field assessment.",
+          example: "The policy pays out if July rainfall in the municipality falls below a set threshold. The index records the shortfall and the insurer compensates every insured farmer in the municipality.",
+        },
+        {
+          icon: "lineChart",
+          title: "Market intelligence",
+          desc: "Forecast price trends in local markets, analyze value chains and connect buyers and sellers.",
+          example: "An onion growers' group in the Niayes learns that prices usually recover a few weeks after the harvest peak. It spreads its sales instead of selling everything at the lowest price.",
+        },
+        {
+          icon: "packageCheck",
+          title: "Batch traceability",
+          desc: "Link each batch sold to the geolocated plots it comes from and to the declared practices, to meet buyer and certification requirements.",
+          example: "A sesame cooperative in Burkina Faso gives its buyer a file showing, batch by batch, the plots of origin and the absence of recent land clearing visible on satellite images.",
+        },
+        {
+          icon: "warehouse",
+          title: "Harvest and storage",
+          desc: "Use yield forecasts to plan collection, transport and storage, and reduce post-harvest losses.",
+          example: "Six weeks before the maize harvest around Bobo-Dioulasso, a cooperative knows the expected volume in each village. It books the trucks and hermetic storage bags it needs in good time.",
+        },
+        {
+          icon: "leaf",
+          title: "Carbon credits",
+          desc: "Measure, using recognized methods, the carbon stored in farm trees and soils, to prepare carbon projects that an independent body can verify.",
+          example: "In the groundnut basin, farmers protect the young kadd trees (Faidherbia albida) regrowing in their fields. Our images measure the growth of tree cover, the basis for a future carbon project and extra income.",
         },
       ],
     },
@@ -604,77 +662,134 @@ export const CONTENT: Record<Lang, SiteContent> = {
     solutions: {
       tag: "Ce que nous construisons",
       title: "Nos Solutions",
-      sub: "FAYAMA.AI opère sur des domaines interconnectés qui se renforcent mutuellement pour créer un écosystème complet, fondé sur la donnée, pour les systèmes alimentaires africains.",
+      sub: "FAYAMA.AI couvre toute la chaîne, de la parcelle aux décisions publiques et financières. Chaque solution est illustrée par un exemple d'usage type, pas par un projet déjà réalisé.",
+      exampleLabel: "Exemple :",
       pillars: [
-        {
-          icon: "activity",
-          title: "Évaluations d'impact",
-          desc: "Nous mesurons l'effet réel des programmes agricoles et alimentaires en comparant leurs bénéficiaires à un groupe de comparaison, pour montrer aux gouvernements, ONG et bailleurs ce qui fonctionne et où réorienter les moyens.",
-        },
-        {
-          icon: "network",
-          title: "Macro-simulations",
-          desc: "Que devient la production alimentaire nationale si les pluies baissent de 20 % ou si le prix des engrais flambe ? Nous modélisons des scénarios à l'échelle d'un pays ou d'une région pour aider les décideurs à anticiper les chocs et à préparer leur réponse.",
-        },
-        {
-          icon: "microscope",
-          title: "Micro-simulations",
-          desc: "Au niveau des ménages et des coopératives, nos modèles identifient ceux qui seraient les plus touchés par un scénario donné, pour mieux cibler l'aide, le crédit et le conseil.",
-        },
         {
           icon: "userCheck",
           title: "Identité numérique agricole",
-          desc: "Avec son consentement, nous construisons pour chaque agriculteur un profil vérifié : parcelles localisées par GPS, pratiques culturales, coopérative, historique des saisons et langue. Ce profil peut faciliter l'accès au crédit et complète les registres publics de producteurs.",
+          desc: "La plupart des petits agriculteurs africains n'ont aucune existence numérique. Ils restent invisibles pour les banques, les programmes publics et les organisations d'aide. Avec son consentement, FAYAMA.AI construit pour chaque agriculteur un profil vérifié : parcelles délimitées par GPS, cultures et pratiques, coopérative, historique des surfaces et des récoltes, langue préférée. Ce registre peut faciliter l'accès au crédit, alors que la demande de financement des petits exploitants dépasse largement l'offre. Il complète les registres publics, comme l'enregistrement numérique des producteurs engagé par l'ANCAR et le FSRP.",
+          example: "Une productrice d'arachide de Kaffrine fait enregistrer ses deux parcelles par l'agent de sa coopérative. Trois saisons plus tard, elle peut montrer à sa caisse de crédit l'historique de ses surfaces et de ses récoltes, au lieu de partir de zéro.",
         },
         {
           icon: "stethoscope",
           title: "Conseil agronomique à distance",
-          desc: "Quand un agriculteur remarque un problème sur ses cultures, l'agronome le plus proche peut être à des dizaines de kilomètres. Il envoie une photo ou un message vocal, un agronome examine la demande et répond dans sa langue, et un technicien se déplace si besoin.",
+          desc: "Quand un agriculteur remarque un problème sur ses cultures, l'agronome le plus proche peut être à des dizaines de kilomètres. Avec FAYAMA.AI, il envoie une photo ou un message vocal. Un agronome examine la demande et répond dans la langue de l'agriculteur ; si besoin, un technicien se déplace. Des outils de diagnostic sur photo sont à l'étude, mais leur précision chute hors du laboratoire : ils ne remplaceront pas l'agronome.",
+          example: "Un maraîcher des Niayes voit les feuilles de ses tomates jaunir et s'enrouler. Il envoie une photo et un message vocal en wolof ; un agronome lui répond en wolof avec le traitement à appliquer et la dose, et un technicien passe si les symptômes s'étendent.",
+        },
+        {
+          icon: "calendarDays",
+          title: "Calendriers et conseils de saison",
+          desc: "Avant et pendant la saison, FAYAMA.AI envoie à chaque producteur des conseils adaptés à sa zone : date de semis selon l'installation réelle des pluies, choix des variétés, doses d'engrais selon la carte des sols, périodes de désherbage et de récolte.",
+          example: "À Kaya, au Burkina Faso, les pluies s'installent avec trois semaines de retard. Les producteurs de sorgho reçoivent le conseil d'attendre une pluie suffisante avant de semer et de choisir une variété à cycle court, pour récolter avant la fin de la saison.",
         },
         {
           icon: "satellite",
           title: "Surveillance satellite",
-          desc: "Nous analysons les images gratuites de Sentinel-2, renouvelées environ tous les cinq jours, avec les estimations de pluie CHIRPS, pour repérer les anomalies, estimer les rendements avant la récolte et évaluer le risque par zone. Les estimations sont validées sur le terrain avant d'être diffusées.",
+          desc: "Nous analysons les images satellites des zones agricoles, dont celles de Sentinel-2, gratuites et renouvelées environ tous les cinq jours, et les estimations de pluie CHIRPS. Nos modèles repèrent les anomalies (stress hydrique, maladies, retards de croissance), souvent avant qu'elles soient visibles depuis le sol. Chaque zone reçoit une estimation des rendements avant la récolte et un niveau de risque. Sur de petites parcelles, ces estimations restent imparfaites : nous les validons sur le terrain avant de les diffuser.",
+          example: "Fin août, les images montrent que la végétation d'un ensemble de champs de mil près de Mbacké progresse moins vite que les années précédentes. La coopérative est prévenue, un agent vérifie sur place, et l'estimation de rendement n'est publiée qu'après cette vérification.",
         },
         {
           icon: "aperture",
-          title: "Inspection par drone",
-          desc: "Le satellite donne la vue d'ensemble ; le drone, équipé de capteurs, apporte le détail : cartes précises des parcelles, vérification sur place de ce que montre le satellite et données pour calibrer nos modèles.",
+          title: "Inspection aérienne par drone",
+          desc: "Le satellite donne une vue d'ensemble ; le drone, équipé de caméras multispectrales, apporte le détail à quelques centimètres près : cartes précises des parcelles, zones mal levées ou mal irriguées, vérification sur place et calibrage de nos modèles.",
+          example: "Sur un périmètre rizicole de la vallée du fleuve Sénégal, un vol de drone repère les parcelles où l'eau se répartit mal et celles où les mauvaises herbes gagnent du terrain. Le gestionnaire sait où envoyer ses équipes.",
         },
         {
-          icon: "sprout",
-          title: "Intelligence pour la sécurité alimentaire",
-          desc: "Des signaux d'alerte précoce à l'échelle de la commune et de la coopérative, conçus en complément des systèmes existants comme le Cadre Harmonisé, HungerMap LIVE du PAM et le GEOGLAM Crop Monitor.",
+          icon: "mic",
+          title: "Assistant vocal en langues nationales",
+          desc: "Beaucoup de producteurs ne lisent ni le français ni l'anglais. L'assistant vocal de FAYAMA.AI répond par téléphone en wolof, pulaar, mooré ou dioula : prévision de pluie, prix du marché, rappel des conseils de saison. Les questions qu'il ne sait pas traiter sont transmises à un agronome.",
+          example: "Un producteur de maïs de Koudougou appelle un numéro court et demande en mooré s'il doit épandre son engrais cette semaine. L'assistant lui répond que de fortes pluies sont annoncées pour le surlendemain et lui conseille d'attendre, pour que l'engrais ne soit pas emporté.",
         },
         {
-          icon: "mapPinned",
-          title: "Ciblage de la pauvreté",
-          desc: "Des indices de vulnérabilité construits à partir d'enquêtes auprès des ménages et d'images satellites, pour aider à identifier les bénéficiaires des programmes de protection sociale, avec une décision finale humaine et un droit de recours.",
+          icon: "droplets",
+          title: "Eau et irrigation",
+          desc: "Les images satellites permettent d'estimer l'eau réellement consommée par les cultures, parcelle par parcelle. FAYAMA.AI s'en sert pour conseiller les calendriers d'irrigation et repérer les parcelles qui reçoivent trop ou trop peu d'eau.",
+          example: "Sur un périmètre irrigué de la vallée du fleuve Sénégal, la carte de consommation d'eau montre que les parcelles en bout de canal en manquent, pendant que d'autres sont noyées. Le gestionnaire réorganise les tours d'irrigation et les producteurs dépensent moins de carburant pour le pompage.",
         },
         {
-          icon: "bot",
-          title: "Conseil en langues locales",
-          desc: "Calendriers culturaux adaptés à la météo, informations sur les sols et conseils sur les intrants, envoyés par SMS et message vocal en langues locales.",
-        },
-        {
-          icon: "lineChart",
-          title: "Intelligence de marché",
-          desc: "Prévision des prix, analyse des chaînes de valeur et mise en relation entre acheteurs et vendeurs, pour aider les coopératives à mieux vendre.",
-        },
-        {
-          icon: "waves",
-          title: "Cartographie des inondations et des risques climatiques",
-          desc: "Détection des inondations par satellite, cartographie des zones à risque et relais des alertes des services météorologiques nationaux auprès des populations concernées.",
-        },
-        {
-          icon: "leaf",
-          title: "Mesure du carbone pour les agriculteurs",
-          desc: "Mesurer le carbone stocké par les pratiques agricoles pour aider les coopératives à se préparer au financement climatique.",
+          icon: "pawPrint",
+          title: "Élevage et pastoralisme",
+          desc: "L'élevage fait vivre une grande partie des familles du Sahel. FAYAMA.AI suit par satellite l'état des pâturages et des mares, et indique aux éleveurs, par message vocal, les zones où l'herbe et l'eau sont encore disponibles.",
+          example: "En fin de saison sèche, un éleveur du Ferlo reçoit la liste des pâturages encore fournis dans un rayon de 50 km. Il évite de conduire son troupeau vers une zone déjà épuisée, et limite les passages près des champs encore en culture.",
         },
         {
           icon: "bookOpen",
           title: "IA et savoirs traditionnels",
-          desc: "Avec les communautés, nous documentons les savoirs agricoles locaux (lecture des sols, associations de cultures, signaux saisonniers) et nous les prenons en compte dans nos modèles.",
+          desc: "Les producteurs observent depuis des générations des signes que les données ne captent pas toujours : floraison de certains arbres, comportement des insectes, couleur des sols. Nous recueillons ces savoirs avec les communautés, nous les comparons aux mesures et nous intégrons à nos conseils ceux qui se confirment.",
+          example: "Dans la région de Kolda, des producteurs expérimentés annoncent le début des pluies à partir de la floraison de certains arbres. Nous comparons ces observations aux relevés de pluie de plusieurs années ; si le signal se confirme, il complète les calendriers de semis de la zone.",
+        },
+        {
+          icon: "activity",
+          title: "Évaluations d'impact",
+          desc: "Mesurer l'effet réel d'un programme agricole ou alimentaire, en comparant ses bénéficiaires à un groupe de comparaison, pour savoir ce qui fonctionne et où réorienter les moyens.",
+          example: "Un programme de semences améliorées veut savoir si les rendements ont vraiment augmenté. Nous comparons, sur deux saisons, les producteurs bénéficiaires à des producteurs semblables qui n'en ont pas reçu.",
+        },
+        {
+          icon: "network",
+          title: "Macro-simulations",
+          desc: "Tester des scénarios à l'échelle d'un pays ou d'une région, comme une baisse des pluies ou une hausse du prix des intrants, pour anticiper leurs effets sur la production et les prix.",
+          example: "Si les pluies de la saison sont inférieures de 20 % à la normale dans le bassin arachidier, combien de tonnes d'arachide et de mil manqueraient, et quels départements seraient touchés en premier ?",
+        },
+        {
+          icon: "microscope",
+          title: "Micro-simulations",
+          desc: "Identifier, au niveau des ménages et des coopératives, ceux qui seraient les plus touchés par un scénario donné, afin de cibler l'aide et le crédit.",
+          example: "Si le prix de l'engrais augmente de 30 %, quels ménages d'une commune réduiraient leurs apports au point de perdre une partie de leur récolte ? Ce sont eux qu'un programme d'aide aux intrants devrait viser en priorité.",
+        },
+        {
+          icon: "sprout",
+          title: "Veille de sécurité alimentaire",
+          desc: "Suivre en continu l'état des cultures, la pluie et les prix des denrées de base, et produire des perspectives à 90 jours par région, avec leur marge d'incertitude.",
+          example: "En septembre, un retard des pluies et une hausse du prix du mil sur les marchés signalent qu'une province risque une soudure difficile, plusieurs mois avant la prochaine enquête de terrain.",
+        },
+        {
+          icon: "mapPinned",
+          title: "Ciblage de la pauvreté",
+          desc: "Construire des indices de vulnérabilité à partir d'enquêtes récentes et d'images satellites, pour aider à identifier les bénéficiaires des programmes de protection sociale, avec une décision finale humaine.",
+          example: "Pour un programme de transferts monétaires, la carte de vulnérabilité indique les villages à visiter en priorité ; les listes de bénéficiaires sont ensuite vérifiées avec les comités locaux.",
+        },
+        {
+          icon: "waves",
+          title: "Alertes climatiques",
+          desc: "Détecter les inondations par satellite, cartographier les zones à risque et relayer les alertes des services météorologiques nationaux (ANACIM, ANAM) auprès des populations concernées.",
+          example: "Après de fortes pluies autour de Ouagadougou, les images satellites délimitent les champs inondés ; l'alerte officielle de la météo nationale est relayée par SMS et message vocal aux producteurs des zones voisines.",
+        },
+        {
+          icon: "landmark",
+          title: "Score de crédit agricole",
+          desc: "Estimer la capacité de remboursement d'un producteur ou d'un groupement à partir de ses parcelles, de ses récoltes passées et des risques de sa zone. Le score éclaire le prêteur ; la décision reste la sienne.",
+          example: "Une institution de microfinance de Thiès hésite à financer les intrants d'un groupement de maraîchères sans titre foncier. Le score, fondé sur trois saisons de suivi de leurs parcelles, l'aide à fixer le montant du prêt et une échéance après la récolte.",
+        },
+        {
+          icon: "shieldCheck",
+          title: "Indices pour l'assurance agricole",
+          desc: "Calculer, zone par zone, des indices de pluie, de végétation ou de rendement qui déclenchent l'indemnisation d'une assurance agricole, sans expertise champ par champ.",
+          example: "Le contrat prévoit un paiement si le cumul de pluie de juillet passe sous un seuil dans la commune. L'indice constate le déficit et l'assureur indemnise tous les producteurs assurés de la commune.",
+        },
+        {
+          icon: "lineChart",
+          title: "Intelligence de marché",
+          desc: "Prévoir l'évolution des prix sur les marchés locaux, analyser les chaînes de valeur et mettre en relation acheteurs et vendeurs.",
+          example: "Un groupement de producteurs d'oignons des Niayes apprend que les prix remontent en général quelques semaines après le pic de récolte. Il étale ses ventes au lieu de tout vendre au plus bas.",
+        },
+        {
+          icon: "packageCheck",
+          title: "Traçabilité des lots",
+          desc: "Relier chaque lot vendu aux parcelles géolocalisées dont il provient et aux pratiques déclarées, pour répondre aux exigences des acheteurs et des certifications.",
+          example: "Une coopérative de sésame du Burkina Faso remet à son acheteur un dossier qui montre, lot par lot, les parcelles d'origine et l'absence de défrichement récent visible sur les images satellites.",
+        },
+        {
+          icon: "warehouse",
+          title: "Récolte et stockage",
+          desc: "Utiliser les prévisions de rendement pour planifier la collecte, le transport et le stockage, et réduire les pertes après récolte.",
+          example: "Six semaines avant la récolte du maïs autour de Bobo-Dioulasso, une coopérative connaît le volume attendu dans chaque village. Elle réserve à temps les camions et les sacs de stockage hermétiques nécessaires.",
+        },
+        {
+          icon: "leaf",
+          title: "Crédits carbone",
+          desc: "Mesurer, selon des méthodes reconnues, le carbone stocké par les arbres et les sols des exploitations, pour préparer des projets carbone vérifiables par un organisme indépendant.",
+          example: "Dans le bassin arachidier, des producteurs protègent les jeunes kadds (Faidherbia albida) qui repoussent dans leurs champs. Nos images mesurent la progression du couvert arboré, base d'un futur projet carbone et d'un revenu complémentaire.",
         },
       ],
     },

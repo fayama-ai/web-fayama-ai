@@ -14,7 +14,8 @@
   --font-heading: var(--font-fraunces), Georgia, serif;
 
   /* FAYAMA brand palette "Terre et soleil": millet green, terracotta, sun yellow on sand. */
-  --color-brand: #3e6b2f;
+  --color-brand: #2f6b2a;
+  --color-forest: #14481f;
   --color-brand-700: #2f5424;
   --color-brand-600: #4a7d39;
   --color-brand-500: #5e9446;

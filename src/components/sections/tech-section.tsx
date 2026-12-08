@@ -1,8 +1,11 @@
 "use client";
 
+import { RoundPhoto } from "@/components/round-photo";
 import { Check } from "lucide-react";
 import { useContent } from "@/lib/i18n";
 import { Reveal, RevealItem } from "@/components/reveal";
+
+const STEP_PHOTOS = ["icones/ingestion", "icones/traitement-ia", "icones/intelligence", "icones/sorties", "icones/impact"];
 
 export function TechSection() {
   const c = useContent();
@@ -59,14 +62,17 @@ export function TechSection() {
 
               <div className="relative space-y-8">
                 {/* Continuous Vertical Line */}
-                <div className="absolute bottom-6 left-6 top-6 w-[2px] bg-gradient-to-b from-brand/20 via-brand/10 to-transparent" />
+                <div className="absolute bottom-6 left-7 top-6 w-[2px] bg-gradient-to-b from-brand/20 via-brand/10 to-transparent" />
 
                 {c.tech.pipeline.map((step, i) => (
                   <Reveal key={i} delay={0.3 + i * 0.1}>
                     <div className="group relative flex items-start gap-6">
-                      {/* Step Number Circle */}
-                      <div className="relative z-10 grid size-12 shrink-0 place-items-center rounded-xl border-2 border-brand/20 bg-white text-brand shadow-sm transition-all duration-300 group-hover:scale-110 group-hover:border-brand group-hover:bg-brand group-hover:text-white">
-                        <span className="font-mono text-sm font-bold">{step.n}</span>
+                      {/* Photo de l'étape, avec son numéro */}
+                      <div className="relative z-10 shrink-0">
+                        <RoundPhoto name={STEP_PHOTOS[i % STEP_PHOTOS.length]} className="size-14 bg-white" />
+                        <span className="absolute -bottom-1 -right-1 grid size-6 place-items-center rounded-full bg-brand font-mono text-xs font-bold text-white">
+                          {step.n}
+                        </span>
                       </div>
 
                       {/* Content */}

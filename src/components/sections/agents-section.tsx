@@ -1,22 +1,14 @@
 "use client";
 
+import { RoundPhoto } from "@/components/round-photo";
 import Image from "next/image";
-import {
-  Ban,
-  CloudSunRain,
-  ExternalLink,
-  Eye,
-  GitCompareArrows,
-  ShieldCheck,
-  Sigma,
-  Wheat,
-} from "lucide-react";
+import { ExternalLink } from "lucide-react";
 import { useLanguage } from "@/lib/i18n";
 import { AGENT_REPO_URL, AGENT_SHOT, getAgents } from "@/lib/agents";
 
-const ICONS = [ShieldCheck, Sigma, Eye, Ban];
+const PHOTOS = ["icones/lecture-seule", "icones/chiffres-outils", "icones/mises-en-garde", "icones/anonymat"];
 // Food security analysis, agro-climatic alerts, survey harmonisation.
-const UPCOMING_ICONS = [Wheat, CloudSunRain, GitCompareArrows];
+const UPCOMING_PHOTOS = ["icones/securite-alimentaire", "icones/alertes-climat", "icones/enquetes"];
 
 export function AgentsSection() {
   const { lang } = useLanguage();
@@ -36,15 +28,9 @@ export function AgentsSection() {
 
         <ul className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
           {t.principles.map((p, i) => {
-            const Icon = ICONS[i];
             return (
               <li key={p.title} className="rounded-2xl border border-border bg-white p-6">
-                <div
-                  aria-hidden
-                  className="grid size-11 place-items-center rounded-xl bg-brand-50 text-brand"
-                >
-                  <Icon className="size-5" />
-                </div>
+                <RoundPhoto name={PHOTOS[i]} />
                 <h3 className="mt-4 font-heading text-base font-bold leading-snug text-earth">{p.title}</h3>
                 <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{p.desc}</p>
               </li>
@@ -94,15 +80,9 @@ export function AgentsSection() {
           <h3 className="text-center font-heading text-xl font-bold text-earth">{t.upcomingTitle}</h3>
           <ul className="mt-8 grid gap-5 md:grid-cols-3">
             {t.upcoming.map((u, i) => {
-              const Icon = UPCOMING_ICONS[i];
               return (
                 <li key={u.title} className="rounded-2xl border border-dashed border-border bg-white p-6">
-                  <div
-                    aria-hidden
-                    className="grid size-11 place-items-center rounded-xl bg-gold-50 text-gold-700"
-                  >
-                    <Icon className="size-5" />
-                  </div>
+                  <RoundPhoto name={UPCOMING_PHOTOS[i]} />
                   <h4 className="mt-4 font-heading text-base font-bold leading-snug text-earth">{u.title}</h4>
                   <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{u.desc}</p>
                 </li>

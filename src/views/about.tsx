@@ -10,7 +10,6 @@ import { Navbar } from "@/components/sections/navbar";
 import { Footer } from "@/components/sections/footer";
 import { TrainingSection } from "@/components/sections/training-section";
 import { AgentsSection } from "@/components/sections/agents-section";
-import { TradesBand } from "@/components/sections/trades-band";
 
 export function AboutView() {
   const c = useContent();
@@ -123,52 +122,6 @@ export function AboutView() {
         </section>
 
 
-
-        {/* ── Team (Horizontal Marquee) ─────────────────────────────────────────────────── */}
-        <section className="bg-background py-36 overflow-hidden">
-          <div className="section-shell">
-            <div className="mx-auto max-w-2xl text-center mb-16">
-              <span className="eyebrow">{c.team.tag}</span>
-              <h2 className="mt-3 font-heading text-[clamp(1.8rem,3vw,2.6rem)] font-bold leading-tight text-earth">
-                {c.team.title}
-              </h2>
-              <div className="mx-auto my-5 h-[3px] w-11 rounded bg-gold" />
-              <p className="text-muted-foreground">{c.team.sub}</p>
-            </div>
-          </div>
-
-          <div className="relative mx-auto w-full max-w-[1600px] overflow-hidden">
-            {/* Fade masks for horizontal scroll effect */}
-            <div className="absolute inset-y-0 left-0 z-10 w-24 bg-gradient-to-r from-white to-transparent pointer-events-none" />
-            <div className="absolute inset-y-0 right-0 z-10 w-24 bg-gradient-to-l from-white to-transparent pointer-events-none" />
-
-            <div className="animate-marquee flex gap-6 px-4 py-4 hover:[animation-play-state:paused]">
-              {/* We double the list to create a seamless infinite loop */}
-              {[...c.team.members, ...c.team.members].map((m, i) => (
-                <div
-                  key={i}
-                  className="group flex w-[380px] shrink-0 flex-col gap-5 rounded-3xl border border-border bg-white p-8 transition-all hover:-translate-y-2 hover:border-gold hover:shadow-[0_16px_40px_rgba(0,0,0,.06)]"
-                >
-                  <div
-                    className={`grid size-16 shrink-0 place-items-center rounded-2xl bg-gradient-to-br ${m.gradient} font-heading text-xl font-bold text-white shadow-sm`}
-                  >
-                    {m.initials}
-                  </div>
-                  <div>
-                    <h3 className="font-heading text-xl font-bold text-earth leading-tight">{m.name}</h3>
-                    <p className="mt-1.5 text-[0.8rem] font-bold uppercase tracking-[0.06em] text-brand">
-                      {m.role}
-                    </p>
-                    <p className="mt-4 text-sm leading-relaxed text-muted-foreground">{m.desc}</p>
-                  </div>
-                </div>
-              ))}
-            </div>
-          </div>
-        </section>
-
-        {/* ── Les métiers ─────────────────────────────────────────── */}
-        <TradesBand />
 
         {/* ── Training and capacity building ──────────────────────── */}
         <TrainingSection />

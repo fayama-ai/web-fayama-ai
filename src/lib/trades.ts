@@ -5,14 +5,15 @@ export type Trades = { title: string; sub: string; prev: string; next: string; s
 
 export const TRADES: { fr: Trades; en: Trades } = {
   fr: {
-    title: "Les métiers au cœur de FAYAMA.AI",
+    title: "Nos profils à FAYAMA.AI",
     sub: "Chaque projet réunit des profils complémentaires, de l'analyse des données à la connaissance du terrain.",
     prev: "Métier précédent",
     next: "Métier suivant",
     swap: "Changer de photo",
     list: [
-      { id: "statdemo", name: "Statisticiens et démographes", desc: "Ils garantissent la qualité des enquêtes et la fiabilité des indicateurs, et étudient la population : combien de personnes sont concernées, où elles vivent et comment elles se déplacent." },
-      { id: "datageo", name: "Data analysts et géomaticiens", desc: "Ils analysent les données et les images satellites et de drones, entraînent les modèles de prévision et produisent les cartes des parcelles et des zones à risque." },
+      { id: "statdemo", name: "Statisticiens, data analystes et démographes", desc: "Ils conçoivent les enquêtes, vérifient la qualité des données et calculent les indicateurs, puis les présentent en tableaux de bord clairs. Ils étudient aussi la population : combien de personnes sont concernées, où elles vivent et comment elles se déplacent." },
+      { id: "datasci", name: "Data scientists et ingénieurs IA", desc: "Ils construisent, entraînent et mettent en service les modèles d'intelligence artificielle : prévisions de rendement, détection d'anomalies, ciblage de la vulnérabilité et assistant vocal en langues nationales." },
+      { id: "carto", name: "Cartographes et géomaticiens", desc: "Ils traitent les images satellites et les données de drones, et dessinent les cartes qui localisent les parcelles et les zones à risque." },
       { id: "devit", name: "Développeurs et informaticiens", desc: "Ils construisent les applications, la plateforme web et les services par SMS, font fonctionner les serveurs et protègent les données personnelles." },
       { id: "actu", name: "Actuaires", desc: "Ils mesurent les risques et construisent les scores de crédit et les indices d'assurance agricole, avec des calculs justes et explicables." },
       { id: "agro", name: "Agronomes, zootechniciens et pastoralistes", desc: "Ils traduisent les analyses en conseils pour les cultures et l'élevage, adaptés aux sols, aux troupeaux et aux pâturages." },
@@ -21,14 +22,15 @@ export const TRADES: { fr: Trades; en: Trades } = {
     ],
   },
   en: {
-    title: "The professions at the heart of FAYAMA.AI",
+    title: "Our profiles at FAYAMA.AI",
     sub: "Each project brings together complementary profiles, from data analysis to field knowledge.",
     prev: "Previous profession",
     next: "Next profession",
     swap: "Switch photo",
     list: [
-      { id: "statdemo", name: "Statisticians and demographers", desc: "They ensure good surveys and reliable indicators, and study population: how many people are concerned, where they live and how they move." },
-      { id: "datageo", name: "Data analysts and geomatics specialists", desc: "They analyse data, satellite and drone imagery, train forecasting models and map plots and areas at risk." },
+      { id: "statdemo", name: "Statisticians, data analysts and demographers", desc: "They design surveys, check data quality and calculate indicators, then present them in clear dashboards. They also study the population: how many people are concerned, where they live and how they move." },
+      { id: "datasci", name: "Data scientists and AI engineers", desc: "They build, train and deploy the artificial intelligence models: yield forecasts, anomaly detection, vulnerability targeting and a voice assistant in national languages." },
+      { id: "carto", name: "Cartographers and geomatics specialists", desc: "They process satellite and drone data and draw the maps that locate plots and areas at risk." },
       { id: "devit", name: "Developers and IT engineers", desc: "They build the apps, the web platform and SMS services, run the servers and protect personal data." },
       { id: "actu", name: "Actuaries", desc: "They measure risk and build credit scores and agricultural insurance indices, with fair and explainable calculations." },
       { id: "agro", name: "Agronomists, livestock and pastoral specialists", desc: "They turn analyses into advice for crops and livestock, suited to soils, herds and rangelands." },

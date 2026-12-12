@@ -86,7 +86,7 @@ function Popover({ node, align, close, closeLabel }: {
           ×
         </button>
         <h3 className="pr-6 font-heading text-lg font-bold leading-tight text-forest">{node.name}</h3>
-        {node.role && <p className="mt-0.5 text-xs italic text-forest/70">{node.role}</p>}
+        {node.role && <p className="mt-0.5 text-xs text-forest/70">{node.role}</p>}
         <p className="mt-3 text-[0.84rem] leading-relaxed text-forest/85">{node.desc}</p>
         <ul className="mt-3 space-y-1.5">
           {node.tasks.map((task) => (
@@ -133,16 +133,8 @@ function Post({ id, node, open, onToggle, founder, align, horizontal, closeLabel
         <span
           className={`relative mx-auto grid shrink-0 place-items-center rounded-full border-2 border-forest/70 font-heading text-base font-bold transition duration-300 ${
             horizontal ? "mx-0 size-16" : look.size
-          } ${look.circle} ${open ? "ring-4 ring-brand/35" : "group-hover:scale-105"}`}
+          } ${look.circle} ${open ? "ring-4 ring-brand/35" : ""}`}
         >
-          {!open && (
-            <motion.span
-              aria-hidden
-              className="pointer-events-none absolute inset-0 rounded-full border-2 border-brand"
-              animate={{ scale: [1, 1.35], opacity: [0.45, 0] }}
-              transition={{ duration: 2.6, repeat: Infinity, ease: "easeOut", delay: DELAY[id] + 1 }}
-            />
-          )}
           {photo ? (
             // eslint-disable-next-line @next/next/no-img-element
             <img src={`/images/equipe/${photo}`} alt="" className="absolute inset-0 size-full rounded-full object-cover" />
@@ -154,7 +146,7 @@ function Post({ id, node, open, onToggle, founder, align, horizontal, closeLabel
           <span className={`block font-heading text-[1.02rem] font-bold leading-tight text-forest ${open ? "underline decoration-brand decoration-2 underline-offset-4" : ""}`}>
             {node.name}
           </span>
-          {node.role && <span className="mt-1 block text-xs italic leading-snug text-forest/70">{node.role}</span>}
+          {node.role && <span className="mt-1 block text-xs leading-snug text-forest/70">{node.role}</span>}
           {founder && <span className="mt-0.5 block text-xs font-bold text-brand">{founder}</span>}
         </span>
       </button>
@@ -220,7 +212,7 @@ export function TeamSection() {
             <div className="mx-auto w-72">{post("dg", "left")}</div>
             {/* Conseil juridique : relié en pointillé, il conseille sans diriger. */}
             <div aria-hidden className="absolute top-14 flex flex-col items-center" style={{ left: "calc(50% + 3.5rem)", width: "10rem" }}>
-              <span className="-mt-5 mb-1 text-[0.7rem] font-semibold uppercase tracking-wide text-forest/80">{ui.advises}</span>
+              <span className="-mt-5 mb-1 text-[0.7rem] font-semibold text-forest/80">{ui.advises}</span>
               <span className="w-full border-t-[3px] border-dashed border-forest" />
             </div>
             <div className="absolute top-4 w-56" style={{ left: "calc(50% + 9rem)" }}>{post("jur", "left")}</div>
@@ -236,7 +228,7 @@ export function TeamSection() {
           <div className="relative grid grid-cols-6">
             {/* Lien en pointillé : la Direction agricole valide les conseils. */}
             <div aria-hidden className="absolute top-12 flex flex-col items-center" style={{ left: "calc(33.333% + 8rem)", width: "calc(50% - 16rem)" }}>
-              <span className="-mt-5 mb-1 text-[0.7rem] font-semibold uppercase tracking-wide text-forest/80">{ui.validates}</span>
+              <span className="-mt-5 mb-1 text-[0.7rem] font-semibold text-forest/80">{ui.validates}</span>
               <span className="w-full border-t-[3px] border-dashed border-forest" />
             </div>
 

@@ -15,7 +15,7 @@ export function SourcesSection() {
           <h1 className="mt-3 font-heading text-[clamp(1.8rem,3vw,2.6rem)] font-bold leading-tight text-earth">
             {t.title}
           </h1>
-          <div className="mx-auto my-5 h-[3px] w-11 rounded bg-gold" />
+          <div className="mx-auto my-5 h-[3px] w-11 rounded bg-brand" />
           <p className="text-muted-foreground">{t.sub}</p>
         </div>
 

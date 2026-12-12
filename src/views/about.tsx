@@ -50,7 +50,7 @@ export function AboutView() {
                 <br />
                 <span className="text-brand">{about.hero.title2}</span>
               </h1>
-              <div className="mx-auto my-6 h-[3px] w-14 rounded bg-gold" />
+              <div className="mx-auto my-6 h-[3px] w-14 rounded bg-brand" />
               <p className="text-base leading-relaxed text-clay">
                 {about.hero.body}
               </p>
@@ -66,7 +66,7 @@ export function AboutView() {
                 className="pointer-events-none absolute inset-0"
                 style={{
                   background:
-                    "radial-gradient(circle at 50% 10%, rgba(249,168,37,0.15), transparent 60%)",
+                    "radial-gradient(circle at 50% 10%, rgba(47,107,42,0.08), transparent 60%)",
                 }}
               />
               <div className="relative">
@@ -90,7 +90,7 @@ export function AboutView() {
               <h2 className="mt-3 font-heading text-[clamp(1.8rem,3vw,2.6rem)] font-bold leading-tight text-earth">
                 {about.values.title}
               </h2>
-              <div className="mx-auto my-5 h-[3px] w-11 rounded bg-gold" />
+              <div className="mx-auto my-5 h-[3px] w-11 rounded bg-brand" />
             </div>
 
             <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
@@ -98,10 +98,10 @@ export function AboutView() {
                 return (
                   <div
                     key={i}
-                    className="group relative overflow-hidden rounded-2xl border border-border bg-white p-7 transition-all hover:-translate-y-1 hover:shadow-[0_16px_44px_rgba(0,0,0,.08)]"
+                    className="group relative overflow-hidden rounded-2xl border border-border bg-white p-7 transition hover:shadow-[0_16px_44px_rgba(0,0,0,.08)]"
                   >
                     <span
-                      className={`absolute inset-x-0 top-0 h-1 origin-left scale-x-0 bg-gradient-to-r ${v.gradient ?? "from-brand to-gold"} transition-transform duration-300 group-hover:scale-x-100`}
+                      className={`absolute inset-x-0 top-0 h-1 origin-left scale-x-0 bg-gradient-to-r ${v.gradient ?? "from-brand to-brand"} transition-transform duration-300 group-hover:scale-x-100`}
                     />
                     <div
                       className={`mb-5 relative size-14 overflow-hidden rounded-full shadow-sm border-2 border-white`}
@@ -182,13 +182,13 @@ export function AboutView() {
             <div className="mt-8 flex flex-wrap items-center justify-center gap-4">
               <Link
                 href={lp("/contact")}
-                className="rounded-full bg-brand px-8 py-3.5 font-bold text-white transition-all hover:-translate-y-0.5 hover:bg-brand-600 hover:shadow-lg"
+                className="rounded-lg bg-brand px-8 py-3.5 font-bold text-white transition hover:-translate-y-0.5 hover:bg-brand-600 hover:shadow-lg"
               >
                 {c.nav.cta}
               </Link>
               <Link
                 href={lp("/")}
-                className="rounded-full border-2 border-brand px-8 py-3.5 font-bold text-brand transition-all hover:-translate-y-0.5 hover:bg-brand-50"
+                className="rounded-lg border-2 border-brand px-8 py-3.5 font-bold text-brand transition hover:-translate-y-0.5 hover:bg-brand-50"
               >
                 {about.hero.back}
               </Link>

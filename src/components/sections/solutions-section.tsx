@@ -132,7 +132,7 @@ export function SolutionsSection() {
             <h1 className="mt-3 font-heading text-[clamp(1.8rem,3vw,2.6rem)] font-bold leading-tight text-earth">
               {c.solutions.title}
             </h1>
-            <div className="mt-5 h-[3px] w-11 rounded bg-gold" />
+            <div className="mt-5 h-[3px] w-11 rounded bg-brand" />
           </div>
           <p className="text-muted-foreground">{c.solutions.sub}</p>
         </div>
@@ -196,7 +196,7 @@ export function SolutionsSection() {
                   <button
                     type="button"
                     onClick={() => { setOpenId(null); setSpread(false); }}
-                    className="flex items-center gap-2 rounded-full border border-border px-4 py-2 text-sm font-semibold text-brand transition-colors hover:bg-brand/5"
+                    className="flex items-center gap-2 rounded-lg border border-border px-4 py-2 text-sm font-semibold text-brand transition-colors hover:bg-brand/5"
                   >
                     <Layers className="size-4" aria-hidden /> {ui.restack}
                   </button>
@@ -219,11 +219,11 @@ export function SolutionsSection() {
                         <span aria-hidden className="absolute inset-0 rotate-[3deg] rounded-2xl bg-brand/20 transition-transform group-hover:rotate-[6deg]" />
                         <span aria-hidden className="absolute inset-0 -rotate-2 rounded-2xl bg-gold/40 transition-transform group-hover:-rotate-[4deg]" />
                         <span
-                          className={`relative block size-full overflow-hidden rounded-2xl bg-brand shadow-md transition-all group-hover:-translate-y-1 ${active ? "ring-4 ring-brand" : openId ? "opacity-60" : ""}`}
+                          className={`relative block size-full overflow-hidden rounded-2xl bg-brand shadow-md transition group- ${active ? "ring-4 ring-brand" : openId ? "opacity-60" : ""}`}
                         >
                           <Image src={g.image} alt="" fill sizes="(max-width: 640px) 100vw, 360px" className="object-cover" />
                           <span className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/35 to-transparent" />
-                          <span className="absolute right-3 top-3 rounded-full bg-white px-3 py-1 text-xs font-bold text-brand">
+                          <span className="absolute right-3 top-3 rounded-lg bg-white px-3 py-1 text-xs font-bold text-brand">
                             {g.items.length} {ui.solutions}
                           </span>
                           <span className="absolute inset-x-0 bottom-0 block p-5 text-white">
@@ -281,7 +281,7 @@ export function SolutionsSection() {
                           <span className="font-semibold text-brand">
                             {c.solutions.exampleLabel ?? "Example:"}{" "}
                           </span>
-                          <span className="italic">{p.example}</span>
+                          <span>{p.example}</span>
                         </p>
                       )}
                     </motion.article>

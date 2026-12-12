@@ -64,7 +64,7 @@ export function Navbar() {
   return (
     <header
       className={cn(
-        "fixed inset-x-0 top-0 z-50 transition-all duration-300 backdrop-blur-xl",
+        "fixed inset-x-0 top-0 z-50 transition duration-300 backdrop-blur-xl",
         scrolled || mobileMenuOpen
           ? "border-b border-border dark:border-slate-800 bg-cream/95 dark:bg-slate-950/95 py-3 shadow-lg"
           : "border-b border-transparent bg-cream/75 dark:bg-slate-950/30 py-4",
@@ -72,7 +72,7 @@ export function Navbar() {
     >
       <nav aria-label="Main" className="section-shell flex items-center justify-between gap-8">
         {/* Logo */}
-        <a href="#hero" className="flex-shrink-0 transition-transform hover:scale-105">
+        <a href="#hero" className="flex-shrink-0 transition-transform">
           <Image
             src="/images/logo.png"
             alt="FAYAMA AI"
@@ -91,7 +91,7 @@ export function Navbar() {
               <Link
                 href={l.href}
                 className={cn(
-                  "whitespace-nowrap text-[0.95rem] font-medium relative group transition-all duration-200",
+                  "whitespace-nowrap text-[0.95rem] font-medium relative group transition duration-200",
                   here === l.id
                     ? "text-brand"
                     : "text-clay dark:text-slate-300 hover:text-brand"
@@ -100,7 +100,7 @@ export function Navbar() {
                 {l.label}
                 <span 
                   className={cn(
-                    "absolute bottom-[-4px] left-0 h-[2px] bg-gradient-to-r from-brand to-gold transition-all duration-300",
+                    "absolute bottom-[-4px] left-0 h-[2px] bg-brand transition duration-300",
                     here === l.id ? "w-full" : "w-0 group-hover:w-full"
                   )} 
                 />
@@ -116,7 +116,7 @@ export function Navbar() {
             <button
               onClick={() => setOpen((v) => !v)}
               className={cn(
-                "flex items-center gap-1.5 rounded-lg border px-3.5 py-2 text-xs font-semibold transition-all duration-200",
+                "flex items-center gap-1.5 rounded-lg border px-3.5 py-2 text-xs font-semibold transition duration-200",
                 scrolled || mobileMenuOpen
                   ? "border-border dark:border-slate-700 bg-white dark:bg-slate-800 text-earth dark:text-slate-50 hover:border-brand hover:bg-brand-50 dark:hover:bg-slate-700"
                   : "border-white/30 dark:border-slate-700/50 bg-white/20 dark:bg-white/5 text-earth dark:text-white hover:bg-white/30 dark:hover:bg-white/10",

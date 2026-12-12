@@ -65,7 +65,7 @@ function LetterCard({ letter, sources, gold, zoomLabel }: {
                 alt=""
                 fill
                 sizes="(max-width: 640px) 60vw, 400px"
-                className={`object-cover ${big ? "" : "transition-transform duration-500 group-hover:scale-110"}`}
+                className={`object-cover ${big ? "" : "transition-transform duration-500"}`}
               />
               {big && (
                 <>
@@ -138,7 +138,7 @@ export function AcronymBand() {
 
   // Centrées sur la hauteur des photos (h-72, puis sm:h-96).
   const arrow =
-    "absolute top-36 z-10 flex size-14 -translate-y-1/2 items-center justify-center rounded-full bg-white/70 text-brand shadow-lg backdrop-blur-sm transition hover:scale-110 hover:bg-white disabled:pointer-events-none disabled:opacity-0 sm:top-48 sm:size-20";
+    "absolute top-36 z-10 flex size-14 -translate-y-1/2 items-center justify-center rounded-full bg-white/70 text-brand shadow-lg backdrop-blur-sm transition hover:bg-white disabled:pointer-events-none disabled:opacity-0 sm:top-48 sm:size-20";
 
   return (
     <div>

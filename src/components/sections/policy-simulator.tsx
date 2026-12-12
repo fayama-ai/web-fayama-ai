@@ -210,31 +210,31 @@ function Frontier({ h, points, num, t, onPick }: {
         onPointerLeave={() => setHover(null)}
         onClick={(e) => onPick(curve[at(e.clientX, e.currentTarget.getBoundingClientRect())].budget)}
       >
-        <text x={0} y={11} fontSize="11" fill="#6f5241">{t.yAxis}</text>
+        <text x={0} y={11} fontSize="11" fill="#4a6350">{t.yAxis}</text>
         {Array.from({ length: Math.round((hi - lo) / yStep) + 1 }, (_, i) => lo + i * yStep).map((v) => (
           <g key={v}>
-            <line x1={L} x2={width - R} y1={y(v)} y2={y(v)} stroke="#e7dcc8" />
-            <text x={L - 8} y={y(v) + 4} textAnchor="end" fontSize="11" fill="#6f5241">{num(v)}</text>
+            <line x1={L} x2={width - R} y1={y(v)} y2={y(v)} stroke="#dde7d8" />
+            <text x={L - 8} y={y(v) + 4} textAnchor="end" fontSize="11" fill="#4a6350">{num(v)}</text>
           </g>
         ))}
         {Array.from({ length: Math.round(xMax / xStep) + 1 }, (_, i) => i * xStep).map((v) => (
           <g key={v}>
-            <line x1={x(v)} x2={x(v)} y1={height - B} y2={height - B + 4} stroke="#a58e7d" />
-            <text x={x(v)} y={height - B + 17} textAnchor="middle" fontSize="11" fill="#6f5241">{num(v)}</text>
+            <line x1={x(v)} x2={x(v)} y1={height - B} y2={height - B + 4} stroke="#8aa08c" />
+            <text x={x(v)} y={height - B + 17} textAnchor="middle" fontSize="11" fill="#4a6350">{num(v)}</text>
           </g>
         ))}
-        <line x1={L} x2={width - R} y1={height - B} y2={height - B} stroke="#a58e7d" />
-        <text x={width - R} y={height - 4} textAnchor="end" fontSize="11" fill="#6f5241">{t.xAxis}</text>
+        <line x1={L} x2={width - R} y1={height - B} y2={height - B} stroke="#8aa08c" />
+        <text x={width - R} y={height - 4} textAnchor="end" fontSize="11" fill="#4a6350">{t.xAxis}</text>
         <path
           d={curve.map((c, i) => `${i ? "L" : "M"}${x(c.budget)},${y(c.mix.production)}`).join(" ")}
-          fill="none" stroke="#4a7d39" strokeWidth="2"
+          fill="none" stroke="#3f7f38" strokeWidth="2"
         />
         {points.map((p) => (
           <g key={p.name}>
-            <circle cx={x(p.cost / 1e6)} cy={y(p.production)} r={p.current ? 6 : 5} fill={p.current ? "#2a1d14" : "white"} stroke="#2a1d14" strokeWidth="2" />
+            <circle cx={x(p.cost / 1e6)} cy={y(p.production)} r={p.current ? 6 : 5} fill={p.current ? "#10301a" : "white"} stroke="#10301a" strokeWidth="2" />
             <text
               x={x(p.cost / 1e6) + (p.cost / 1e6 > xMax * 0.8 ? -10 : 10)} y={y(p.production) + (p.current ? 18 : -10)}
-              textAnchor={p.cost / 1e6 > xMax * 0.8 ? "end" : "start"} fontSize="12" fontWeight="600" fill="#2a1d14"
+              textAnchor={p.cost / 1e6 > xMax * 0.8 ? "end" : "start"} fontSize="12" fontWeight="600" fill="#10301a"
             >
               {p.name}
             </text>
@@ -242,8 +242,8 @@ function Frontier({ h, points, num, t, onPick }: {
         ))}
         {shown && (
           <g>
-            <line x1={x(shown.budget)} x2={x(shown.budget)} y1={T} y2={height - B} stroke="#a58e7d" strokeDasharray="3 3" />
-            <circle cx={x(shown.budget)} cy={y(shown.mix.production)} r="4" fill="#4a7d39" />
+            <line x1={x(shown.budget)} x2={x(shown.budget)} y1={T} y2={height - B} stroke="#8aa08c" strokeDasharray="3 3" />
+            <circle cx={x(shown.budget)} cy={y(shown.mix.production)} r="4" fill="#3f7f38" />
           </g>
         )}
       </svg>

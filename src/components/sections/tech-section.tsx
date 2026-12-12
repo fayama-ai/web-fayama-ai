@@ -26,7 +26,7 @@ export function TechSection() {
             <h1 className="mt-3 font-heading text-[clamp(2rem,4vw,3rem)] font-bold leading-tight text-earth">
               {c.tech.title}
             </h1>
-            <div className="my-6 h-[3px] w-12 rounded bg-gold" />
+            <div className="my-6 h-[3px] w-12 rounded bg-brand" />
             <p className="max-w-xl text-lg leading-relaxed text-muted-foreground">
               {c.tech.sub}
             </p>
@@ -55,7 +55,7 @@ export function TechSection() {
           <Reveal delay={0.2} className="h-full">
             <div className="relative rounded-[2rem] border border-white/60 bg-white/80 p-8 shadow-[0_30px_60px_rgba(0,0,0,.05)] backdrop-blur-xl sm:p-10">
               <div className="mb-10">
-                <h2 className="font-heading text-sm font-bold uppercase tracking-widest text-brand">
+                <h2 className="font-heading text-sm font-bold text-brand">
                   {c.tech.pipelineLabel}
                 </h2>
               </div>

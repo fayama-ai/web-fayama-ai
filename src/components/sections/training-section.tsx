@@ -20,7 +20,7 @@ export function TrainingSection() {
           <h2 className="mt-3 font-heading text-[clamp(1.8rem,3vw,2.6rem)] font-bold leading-tight text-earth">
             {t.title}
           </h2>
-          <div className="mx-auto my-5 h-[3px] w-11 rounded bg-gold" />
+          <div className="mx-auto my-5 h-[3px] w-11 rounded bg-brand" />
           <p className="text-clay">{t.sub}</p>
         </div>
 
@@ -32,13 +32,13 @@ export function TrainingSection() {
                 <h3 className="font-heading text-lg font-bold leading-snug text-earth">{p.title}</h3>
                 <dl className="mt-3 space-y-2 text-sm leading-relaxed">
                   <div>
-                    <dt className="text-[0.75rem] font-bold uppercase tracking-[0.06em] text-brand">
+                    <dt className="text-[0.75rem] font-bold text-brand">
                       {t.partnersLabel}
                     </dt>
                     <dd className="text-earth/80">{p.partners}</dd>
                   </div>
                   <div>
-                    <dt className="text-[0.75rem] font-bold uppercase tracking-[0.06em] text-brand">
+                    <dt className="text-[0.75rem] font-bold text-brand">
                       {t.audienceLabel}
                     </dt>
                     <dd className="text-muted-foreground">{p.audience}</dd>

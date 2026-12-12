@@ -19,13 +19,13 @@ function TradeCard({ trade, swapLabel }: { trade: Trade; swapLabel: string }) {
     <article className="group w-[min(320px,84vw)] shrink-0 snap-start text-center">
       <div className="relative mx-auto h-72 w-full">
         <div className={`absolute left-1/2 top-0 size-72 -translate-x-1/2 overflow-hidden ${DIAMOND}`}>
-          <Image src={big} alt="" fill sizes="300px" className="object-cover transition-transform duration-700 group-hover:scale-110" />
+          <Image src={big} alt="" fill sizes="300px" className="object-cover transition-transform duration-700" />
         </div>
         <button
           type="button"
           onClick={() => setSwapped((s) => !s)}
           aria-label={`${swapLabel} (${trade.name})`}
-          className={`absolute bottom-0 right-0 size-28 bg-gold transition-transform duration-300 hover:rotate-6 hover:scale-110 ${DIAMOND}`}
+          className={`absolute bottom-0 right-0 size-28 bg-gold transition-transform duration-300 ${DIAMOND}`}
         >
           <span className={`absolute inset-1 overflow-hidden ${DIAMOND}`}>
             <Image src={small} alt="" fill sizes="120px" className="object-cover" />
@@ -67,7 +67,7 @@ export function TradesBand() {
 
   // Mêmes flèches que la bande des lettres, centrées sur les photos.
   const arrow =
-    "absolute top-36 z-10 flex size-14 -translate-y-1/2 items-center justify-center rounded-full bg-white/70 text-brand shadow-lg backdrop-blur-sm transition hover:scale-110 hover:bg-white disabled:pointer-events-none disabled:opacity-0 sm:size-20";
+    "absolute top-36 z-10 flex size-14 -translate-y-1/2 items-center justify-center rounded-full bg-white/70 text-brand shadow-lg backdrop-blur-sm transition hover:bg-white disabled:pointer-events-none disabled:opacity-0 sm:size-20";
 
   return (
     <section className="bg-background py-24">

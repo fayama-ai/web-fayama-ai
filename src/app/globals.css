@@ -13,28 +13,27 @@
   --font-mono: var(--font-inter), system-ui, sans-serif;
   --font-heading: var(--font-fraunces), Georgia, serif;
 
-  /* FAYAMA brand palette "Terre et soleil": millet green, terracotta, sun yellow on sand. */
+  /* FAYAMA : uniquement des verts et du blanc. Les anciens noms (gold, earth...) pointent vers des verts. */
   --color-brand: #2f6b2a;
   --color-forest: #14481f;
-  --color-brand-700: #2f5424;
-  --color-brand-600: #4a7d39;
-  --color-brand-500: #5e9446;
+  --color-brand-700: #1d5220;
+  --color-brand-600: #3f7f38;
+  --color-brand-500: #5a9a50;
   --color-brand-300: #b5d19f;
-  --color-brand-50: #eef3e6;
-  --color-terracotta: #b5532e;
-  --color-terracotta-700: #8f3e20;
-  --color-terracotta-50: #f8e8df;
-  --color-gold: #e3a72f;
-  --color-gold-400: #edb84a;
-  --color-gold-50: #fbf1dc;
-  /* Darker gold for small text on light backgrounds (contrast 4.5:1 or more). */
-  --color-gold-700: #8a5a0e;
-  --color-earth: #2a1d14;
-  --color-earth-900: #1f150e;
-  --color-clay: #6f5241;
-  --color-sand: #f3eadb;
-  --color-cream: #fbf7f0;
-  --color-ink: #2a1d14;
+  --color-brand-50: #eef4ea;
+  --color-terracotta: #2f6b2a;
+  --color-terracotta-700: #14481f;
+  --color-terracotta-50: #eef4ea;
+  --color-gold: #b5d19f;
+  --color-gold-400: #cfe3c0;
+  --color-gold-50: #eef4ea;
+  --color-gold-700: #2f6b2a;
+  --color-earth: #10301a;
+  --color-earth-900: #0b2413;
+  --color-clay: #4a6350;
+  --color-sand: #eef4ea;
+  --color-cream: #ffffff;
+  --color-ink: #10301a;
 
   /* shadcn semantic tokens */
   --color-sidebar-ring: var(--sidebar-ring);
@@ -67,6 +66,10 @@
   --color-card-foreground: var(--card-foreground);
   --color-card: var(--card);
 
+  /* Titres moins gras : 600 au maximum. */
+  --font-weight-bold: 600;
+  --font-weight-extrabold: 600;
+
   --radius-sm: calc(var(--radius) * 0.6);
   --radius-md: calc(var(--radius) * 0.8);
   --radius-lg: var(--radius);
@@ -82,37 +85,37 @@
 
 :root {
   --radius: 0.85rem;
-  --background: #fbf7f0;
-  --foreground: #2a1d14;
+  --background: #ffffff;
+  --foreground: #10301a;
   --card: #ffffff;
-  --card-foreground: #2a1d14;
+  --card-foreground: #10301a;
   --popover: #ffffff;
-  --popover-foreground: #2a1d14;
-  --primary: #3e6b2f;
+  --popover-foreground: #10301a;
+  --primary: #2f6b2a;
   --primary-foreground: #ffffff;
-  --secondary: #f3eadb;
-  --secondary-foreground: #3e6b2f;
-  --muted: #f3eadb;
-  --muted-foreground: #6f5241;
-  --accent: #eef3e6;
-  --accent-foreground: #3e6b2f;
+  --secondary: #f3f7f0;
+  --secondary-foreground: #2f6b2a;
+  --muted: #f3f7f0;
+  --muted-foreground: #4a6350;
+  --accent: #eef4ea;
+  --accent-foreground: #2f6b2a;
   --destructive: #b42318;
-  --border: #e7dccb;
-  --input: #e7dccb;
-  --ring: #4a7d39;
-  --chart-1: #3e6b2f;
-  --chart-2: #b5532e;
-  --chart-3: #e3a72f;
-  --chart-4: #5e9446;
-  --chart-5: #2a1d14;
-  --sidebar: #f3eadb;
-  --sidebar-foreground: #2a1d14;
-  --sidebar-primary: #3e6b2f;
+  --border: #dde7d8;
+  --input: #dde7d8;
+  --ring: #3f7f38;
+  --chart-1: #2f6b2a;
+  --chart-2: #14481f;
+  --chart-3: #b5d19f;
+  --chart-4: #5a9a50;
+  --chart-5: #10301a;
+  --sidebar: #f3f7f0;
+  --sidebar-foreground: #10301a;
+  --sidebar-primary: #2f6b2a;
   --sidebar-primary-foreground: #ffffff;
-  --sidebar-accent: #eef3e6;
-  --sidebar-accent-foreground: #3e6b2f;
-  --sidebar-border: #e7dccb;
-  --sidebar-ring: #4a7d39;
+  --sidebar-accent: #eef4ea;
+  --sidebar-accent-foreground: #2f6b2a;
+  --sidebar-border: #dde7d8;
+  --sidebar-ring: #3f7f38;
 }
 
 .dark {
@@ -183,7 +186,7 @@
     scroll-margin-top: 5.5rem;
   }
   ::selection {
-    background: var(--color-gold);
+    background: var(--color-brand-300);
     color: var(--color-earth);
   }
   ::-webkit-scrollbar {
@@ -198,7 +201,17 @@
 /* Reusable utilities */
 @layer components {
   .eyebrow {
-    @apply font-sans text-[0.8rem] font-semibold uppercase tracking-[0.12em] text-terracotta;
+    @apply font-sans text-[0.9rem] font-medium text-brand;
+  }
+  /* Signature : le losange, comme une parcelle vue du ciel. */
+  .eyebrow::before {
+    content: "";
+    display: inline-block;
+    width: 0.5rem;
+    height: 0.5rem;
+    margin-right: 0.5rem;
+    rotate: 45deg;
+    background: currentColor;
   }
   .section-shell {
     @apply mx-auto w-full max-w-7xl px-6 md:px-10;

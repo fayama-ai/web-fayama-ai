@@ -108,7 +108,7 @@ export function InsuranceDemo({ lang }: { lang: "fr" | "en" }) {
             <label key={label} className="block">
               <span className="flex items-center justify-between gap-3 text-sm text-black">
                 {label}
-                <span className="shrink-0 whitespace-nowrap rounded-full bg-emerald-50 px-2.5 py-0.5 font-semibold text-[#3e6b2f]">{display}</span>
+                <span className="shrink-0 whitespace-nowrap rounded-lg bg-emerald-50 px-2.5 py-0.5 font-semibold text-[#2f6b2a]">{display}</span>
               </span>
               <input
                 type="range" min={min} max={max} step={step} value={value}

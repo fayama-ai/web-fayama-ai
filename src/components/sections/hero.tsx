@@ -61,7 +61,7 @@ export function Hero() {
       >
         <div className="max-w-2xl">
           <span
-            className="mb-6 inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-3.5 py-1.5 text-[0.8rem] font-semibold uppercase tracking-[0.06em] text-white backdrop-blur-sm"
+            className="mb-6 inline-flex items-center gap-2 rounded-lg border border-white/20 bg-white/10 px-3.5 py-1.5 text-[0.8rem] font-semibold text-white backdrop-blur-sm"
           >
             <MapPin className="size-3" />
             {c.hero.tag}
@@ -87,7 +87,7 @@ export function Hero() {
           <div className="mt-9 flex flex-wrap gap-3">
             <a
               href={lp("/solutions")}
-              className="group inline-flex items-center gap-2 rounded-full bg-brand px-6 py-3.5 font-semibold text-white transition-colors hover:bg-brand-600"
+              className="group inline-flex items-center gap-2 rounded-lg bg-brand px-6 py-3.5 font-semibold text-white transition-colors hover:bg-brand-600"
             >
               {c.hero.cta1}
               <ArrowRight className="size-4" />

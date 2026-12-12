@@ -89,7 +89,7 @@ type Crop = "m" | "a" | "x";
 
 /* ---------- Carte de démonstration ---------- */
 
-const CROP_COLOR: Record<Crop, string> = { m: "#ffd54f", a: "#ab47bc", x: "#5e9446" };
+const CROP_COLOR: Record<Crop, string> = { m: "#b5d19f", a: "#5a9a50", x: "#5e9446" };
 
 // Une lettre par bloc de parcelles : m = mil, a = arachide, x = maïs, . = hors culture.
 const LAYOUT = ["maamm.m", "am.axxa", "mxamaxm", "axxmama"];
@@ -268,8 +268,8 @@ function CropMap({ t }: { t: Content["decider"] }) {
               </motion.p>
             )}
             {step >= 5 && (
-              <motion.div key="action" {...appear} className="border-l-[3px] border-[#3e6b2f] pl-4">
-                <p className="text-sm font-bold text-[#3e6b2f]">
+              <motion.div key="action" {...appear} className="border-l-[3px] border-[#2f6b2a] pl-4">
+                <p className="text-sm font-bold text-[#2f6b2a]">
                   {t.decisionLabel}
                 </p>
                 <p className="mt-1 font-heading font-semibold text-lg leading-snug text-black">{t.decision}</p>
@@ -314,7 +314,7 @@ function Phone({ t }: { t: Content["farmer"] }) {
             {t.ai}
           </motion.div>
           <motion.div {...bubble(2.8)} className="max-w-[90%] rounded-2xl rounded-bl-sm border border-brand/30 bg-brand-50 p-3">
-            <p className="flex items-center gap-1.5 text-[0.7rem] font-bold uppercase tracking-wider text-brand">
+            <p className="flex items-center gap-1.5 text-[0.7rem] font-bold text-brand">
               <UserCheck className="size-3" aria-hidden /> {t.expertName}
             </p>
             <p className="mt-1 text-sm text-black">{t.expert}</p>
@@ -340,7 +340,7 @@ function Forecasts({ lang }: { lang: "fr" | "en" }) {
             type="button"
             onClick={() => setView(i)}
             aria-pressed={view === i}
-            className={`rounded-lg px-5 py-2 text-sm font-semibold ${view === i ? "bg-[#dcedd9] text-[#3e6b2f]" : "text-black/65 hover:bg-emerald-50"}`}
+            className={`rounded-lg px-5 py-2 text-sm font-semibold ${view === i ? "bg-[#dcedd9] text-[#2f6b2a]" : "text-black/65 hover:bg-emerald-50"}`}
           >
             {label}
           </button>

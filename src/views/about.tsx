@@ -98,7 +98,7 @@ export function AboutView() {
                 return (
                   <div
                     key={i}
-                    className="group relative overflow-hidden rounded-2xl border border-border bg-white p-7 transition hover:shadow-[0_16px_44px_rgba(0,0,0,.08)]"
+                    className="group relative overflow-hidden rounded-2xl border border-border bg-white p-7 transition"
                   >
                     <span
                       className={`absolute inset-x-0 top-0 h-1 origin-left scale-x-0 bg-gradient-to-r ${v.gradient ?? "from-brand to-brand"} transition-transform duration-300 group-hover:scale-x-100`}

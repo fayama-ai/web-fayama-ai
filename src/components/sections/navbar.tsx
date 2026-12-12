@@ -74,13 +74,12 @@ export function Navbar() {
         {/* Logo */}
         <a href="#hero" className="flex-shrink-0 transition-transform">
           <Image
-            src="/images/logo.png"
+            src="/images/logo-nav.png"
             alt="FAYAMA AI"
-            width={120}
-            height={80}
+            width={937}
+            height={384}
             priority
-            className="h-auto w-auto"
-            style={{ maxHeight: "48px" }}
+            className="h-10 w-auto"
           />
         </a>
 
@@ -163,10 +162,7 @@ export function Navbar() {
           <button
             onClick={() => setMobileMenuOpen((v) => !v)}
             className={cn(
-              "flex size-9 items-center justify-center rounded-full border transition-colors lg:hidden",
-              scrolled || mobileMenuOpen
-                ? "border-border bg-white/80 text-foreground hover:bg-brand-50 hover:border-brand/30"
-                : "border-white/30 bg-white/20 text-white hover:bg-white/30",
+              "flex size-10 items-center justify-center rounded-lg border border-forest/25 bg-white text-forest transition-colors hover:bg-brand-50 lg:hidden",
             )}
             aria-label="Toggle menu"
           >

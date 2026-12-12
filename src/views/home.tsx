@@ -11,7 +11,7 @@ export function HomeView() {
     <>
       <IntroOverlay />
       <Navbar />
-      <main className="flex-1">
+      <main id="contenu" className="flex-1">
         <Hero />
         <Audiences />
         <ChallengeSection />

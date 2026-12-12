@@ -6,7 +6,7 @@ export function ImpactView() {
   return (
     <>
       <Navbar />
-      <main className="flex-1">
+      <main id="contenu" className="flex-1">
         <ImpactSection />
       </main>
       <Footer />

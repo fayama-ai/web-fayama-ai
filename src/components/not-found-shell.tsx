@@ -18,7 +18,7 @@ export function NotFoundShell() {
     <LanguageProvider lang={lang}>
       <MotionProvider>
         <Navbar />
-        <main className="flex-1">
+        <main id="contenu" className="flex-1">
           <NotFoundSection />
         </main>
         <Footer />

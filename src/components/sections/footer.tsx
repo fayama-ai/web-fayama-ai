@@ -43,7 +43,7 @@ export function Footer() {
 
       <nav aria-label="Footer" className="flex flex-wrap justify-center gap-x-6 gap-y-2">
         {links.map((l) => (
-          <Link key={l.href} href={l.href} className="text-sm text-white/75 transition-colors hover:text-gold">
+          <Link key={l.href} href={l.href} className="py-1 text-sm text-white/75 transition-colors hover:text-gold">
             {l.label}
           </Link>
         ))}

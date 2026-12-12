@@ -31,7 +31,7 @@ export default async function StudyPage({ params }: { params: Promise<{ slug: st
   const { source } = study;
 
   return (
-    <main lang="fr" className="min-h-screen flex-1 bg-white text-black">
+    <main id="contenu" lang="fr" className="min-h-screen flex-1 bg-white text-black">
       {/* Page de garde verte, avec le drone du rapport. */}
       <header className="relative isolate overflow-hidden bg-[#0f4a1c] text-white">
         {/* eslint-disable-next-line @next/next/no-img-element */}

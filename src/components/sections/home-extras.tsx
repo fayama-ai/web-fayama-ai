@@ -119,7 +119,7 @@ export function Audiences() {
                         {active ? <X className="size-4" aria-hidden /> : <Play className="size-4" aria-hidden />}
                         {active ? t.close : t.demo}
                       </button>
-                      <Link href={lp(href)} className="flex items-center gap-2 text-sm font-semibold text-brand hover:underline">
+                      <Link href={lp(href)} className="flex items-center gap-2 py-1 text-sm font-semibold text-brand hover:underline">
                         {a.cta}
                         <ArrowRight className="size-4" aria-hidden />
                       </Link>

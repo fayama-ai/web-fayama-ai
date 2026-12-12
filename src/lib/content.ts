@@ -118,9 +118,9 @@ export interface SiteContent {
 }
 
 const IMG = {
-  field: "/images/insight_food_security.webp",
-  satellite: "/images/insight_poverty_targeting.webp",
-  phone: "/images/insight_crop_disease.webp",
+  field: "/images/recherche-telephone.webp",
+  satellite: "/images/insight_flood_mapping.webp",
+  phone: "/images/recherche-parcelles.webp",
 };
 
 export const CONTENT: Record<Lang, SiteContent> = {

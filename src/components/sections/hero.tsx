@@ -5,14 +5,25 @@ import Image from "next/image";
 import { ArrowRight, MapPin } from "lucide-react";
 import { useLanguage, useLocalePath } from "@/lib/i18n";
 import { motion, AnimatePresence } from "framer-motion";
+import type { Lang } from "@/lib/content";
 
 const HERO_IMAGES = [
   "/images/fayama_hero_plant.webp",
   "/images/fayama_hero_experts.webp"
 ];
 
+// Un seul chiffre, en phrase, avec sa source. Le détail est dans la section suivante.
+const FACT: Record<Lang, string> = {
+  en: "In 2025, 309 million people faced hunger in Africa (SOFI 2026).",
+  fr: "En 2025, 309 millions de personnes souffraient de la faim en Afrique (SOFI 2026).",
+  wo: "En 2025, 309 millions de personnes souffraient de la faim en Afrique (SOFI 2026).",
+  es: "En 2025, 309 millones de personas pasaban hambre en África (SOFI 2026).",
+  pt: "Em 2025, 309 milhões de pessoas passavam fome em África (SOFI 2026).",
+  sw: "Mwaka 2025, watu milioni 309 barani Afrika walikabiliwa na njaa (SOFI 2026).",
+};
+
 export function Hero() {
-  const { c } = useLanguage();
+  const { c, lang } = useLanguage();
   const lp = useLocalePath();
   const [brand, ...titleRest] = c.hero.titleLines;
   const [currentImageIdx, setCurrentImageIdx] = useState(0);
@@ -93,23 +104,10 @@ export function Hero() {
               <ArrowRight className="size-4" />
             </a>
           </div>
+
+          <p className="mt-8 max-w-xl text-sm text-white/80">{FACT[lang]}</p>
         </div>
 
-        {/* Stats */}
-        <div className="mt-14 grid max-w-3xl grid-cols-2 gap-x-8 gap-y-6 sm:grid-cols-4">
-          {c.hero.stats.map((s, i) => (
-            <div key={i} className="border-l-2 border-gold pl-4">
-              <div
-                className="font-heading text-[2rem] font-medium leading-none tracking-tight text-white"
-              >
-                {s.num}
-              </div>
-              <div className="mt-2 text-[0.8rem] font-medium leading-snug text-white/80">
-                {s.label}
-              </div>
-            </div>
-          ))}
-        </div>
       </div>
     </section>
   );

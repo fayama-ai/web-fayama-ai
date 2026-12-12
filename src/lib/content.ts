@@ -619,7 +619,7 @@ export const CONTENT: Record<Lang, SiteContent> = {
     acronym: {
       tag: "Notre nom, notre mission",
       title: "Chaque lettre est un engagement",
-      sub: "FAYAMA n'est pas qu'un nom. Chaque lettre incarne un pilier de notre travail et une promesse envers les communautés que nous servons en Afrique.",
+      sub: "Chaque lettre de FAYAMA correspond à une partie de notre travail et à un engagement envers les communautés que nous servons en Afrique.",
       letters: [
         {
           char: "F",
@@ -637,7 +637,7 @@ export const CONTENT: Record<Lang, SiteContent> = {
           char: "Y",
           word: "Yield (Rendement)",
           full: "Optimisation des Rendements & Analytique",
-          desc: "Des modèles prédictifs et l'imagerie satellite maximisent les rendements avec des recommandations à l'échelle de la parcelle, produire plus avec moins, malgré l'incertitude climatique.",
+          desc: "Des modèles prédictifs et l'imagerie satellite maximisent les rendements avec des recommandations à l'échelle de la parcelle, pour produire plus avec moins malgré l'incertitude climatique.",
         },
         {
           char: "A",
@@ -808,7 +808,7 @@ export const CONTENT: Record<Lang, SiteContent> = {
     tech: {
       tag: "Technologie",
       title: "Comment fonctionne FAYAMA.AI",
-      sub: "Une IA de pointe au carrefour de la sécurité alimentaire, de la réduction de la pauvreté et de la transformation agricole, possédée localement, Afrique d'abord.",
+      sub: "De l'IA appliquée à la sécurité alimentaire, à la réduction de la pauvreté et à la transformation de l'agriculture, détenue localement et pensée d'abord pour l'Afrique.",
       features: [
         "Données satellitaires et climatiques ouvertes (Sentinel-2, CHIRPS, ERA5, WaPOR) combinées aux enquêtes de terrain",
         "Modèles de ciblage de la pauvreté entraînés sur des enquêtes africaines auprès des ménages, avec revue humaine",
@@ -849,7 +849,7 @@ export const CONTENT: Record<Lang, SiteContent> = {
     serve: {
       tag: "Parties prenantes",
       title: "Qui servons-nous",
-      sub: "FAYAMA.AI est conçu pour un large écosystème uni par un seul but : une Afrique prospère et sans faim.",
+      sub: "FAYAMA.AI s'adresse à tous ceux qui travaillent pour une Afrique sans faim.",
       cards: [
         {
           icon: "sprout",
@@ -934,7 +934,7 @@ export const CONTENT: Record<Lang, SiteContent> = {
       },
       story: {
         title: "Notre histoire",
-        body: "Nous croyons qu'un modèle mathématique n'a de valeur que s'il permet à une famille d'anticiper une sécheresse ou à une coopérative de mieux vendre ses récoltes. FAYAMA.AI, c'est la volonté de mettre la donnée au service direct des communautés, sans jargon, avec des résultats vérifiables sur le terrain."
+        body: "Nous croyons qu'un modèle mathématique n'a de valeur que s'il permet à une famille d'anticiper une sécheresse ou à une coopérative de mieux vendre ses récoltes. Nous voulons mettre la donnée au service direct des communautés, sans jargon, avec des résultats vérifiables sur le terrain."
       },
       values: {
         tag: "Nos valeurs",
@@ -942,7 +942,7 @@ export const CONTENT: Record<Lang, SiteContent> = {
         items: [
           {
             title: "La réalité du terrain d'abord",
-            desc: "Nous concevons nos outils pour qu'ils fonctionnent là où la connexion est faible et où les défis sont immenses. Pas de gadgets, que du concret.",
+            desc: "Nous concevons nos outils pour qu'ils fonctionnent là où la connexion est faible, avec des fonctions qui servent sur le terrain.",
             gradient: "from-brand to-brand-600",
             img: "/images/insight_food_security.webp",
           },
@@ -1007,7 +1007,7 @@ export const CONTENT: Record<Lang, SiteContent> = {
     contact: {
       tag: "Contactez-nous",
       title: "Devenez partenaire de FAYAMA.AI",
-      body: "Que vous soyez un gouvernement, une organisation de développement, un investisseur, une coopérative ou un chercheur, nous voulons vous entendre. Bâtissons ensemble une Afrique sans faim.",
+      body: "Que vous soyez un gouvernement, une organisation de développement, un investisseur, une coopérative ou un chercheur, écrivez-nous : nous voulons travailler avec vous contre la faim en Afrique.",
       info: [
         { label: "Siège", value: "Dakar, Sénégal" },
         { label: "Email", value: "contact@fayama.ai" },

@@ -83,7 +83,7 @@ export function Insights() {
                     href={post.url}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="mt-3 text-sm font-semibold text-brand underline-offset-2 hover:underline"
+                    className="mt-2 py-1 text-sm font-semibold text-brand underline-offset-2 hover:underline"
                   >
                     {c.insights.read ?? "Read the study"}
                   </a>

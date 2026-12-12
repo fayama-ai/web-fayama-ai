@@ -6,7 +6,7 @@ export function RoadmapView() {
   return (
     <>
       <Navbar />
-      <main className="flex-1">
+      <main id="contenu" className="flex-1">
         <RoadmapSection />
       </main>
       <Footer />

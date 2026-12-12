@@ -25,7 +25,7 @@ export function AboutView() {
   return (
     <>
       <Navbar />
-      <main className="flex-1">
+      <main id="contenu" className="flex-1">
 
         {/* ── Hero Section ──────────────────────────────────────────────── */}
         <section className="relative overflow-hidden bg-sand pt-32 pb-20 text-earth">

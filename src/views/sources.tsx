@@ -7,7 +7,7 @@ export function SourcesView() {
   return (
     <>
       <Navbar />
-      <main className="flex-1">
+      <main id="contenu" className="flex-1">
         <SourcesSection />
         <PhotoCredits />
       </main>

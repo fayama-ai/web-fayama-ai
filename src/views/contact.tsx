@@ -8,7 +8,7 @@ export function ContactView() {
   return (
     <>
       <Navbar />
-      <main className="flex-1">
+      <main id="contenu" className="flex-1">
         <ContactSection />
         <TeamSection />
         <TradesBand />

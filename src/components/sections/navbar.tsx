@@ -64,15 +64,15 @@ export function Navbar() {
   return (
     <header
       className={cn(
-        "fixed inset-x-0 top-0 z-50 transition duration-300 backdrop-blur-xl",
+        "fixed inset-x-0 top-0 z-50 transition duration-300",
         scrolled || mobileMenuOpen
-          ? "border-b border-border dark:border-slate-800 bg-cream/95 dark:bg-slate-950/95 py-3 shadow-lg"
-          : "border-b border-transparent bg-cream/75 dark:bg-slate-950/30 py-4",
+          ? "border-b border-border dark:border-slate-800 bg-cream dark:bg-slate-950 py-3 shadow-sm"
+          : "border-b border-transparent bg-cream/95 dark:bg-slate-950/30 py-4",
       )}
     >
       <nav aria-label="Main" className="section-shell flex items-center justify-between gap-8">
         {/* Logo */}
-        <a href="#hero" className="flex-shrink-0 transition-transform">
+        <Link href={lp("/")} className="flex-shrink-0">
           <Image
             src="/images/logo-nav.png"
             alt="FAYAMA AI"
@@ -81,7 +81,7 @@ export function Navbar() {
             priority
             className="h-10 w-auto"
           />
-        </a>
+        </Link>
 
         {/* Nav Links - Desktop */}
         <ul className="hidden items-center gap-5 xl:gap-8 lg:flex flex-1 justify-center">
@@ -164,7 +164,8 @@ export function Navbar() {
             className={cn(
               "flex size-10 items-center justify-center rounded-lg border border-forest/25 bg-white text-forest transition-colors hover:bg-brand-50 lg:hidden",
             )}
-            aria-label="Toggle menu"
+            aria-label="Menu"
+            aria-expanded={mobileMenuOpen}
           >
             {mobileMenuOpen ? (
               <X className="size-4" />
@@ -177,7 +178,7 @@ export function Navbar() {
 
       {/* Mobile menu panel */}
       {mobileMenuOpen && (
-        <div className="animate-in fade-in slide-in-from-top-4 border-t border-border bg-cream/95 shadow-xl backdrop-blur-md lg:hidden">
+        <div className="animate-in fade-in slide-in-from-top-4 border-t border-border bg-cream shadow-sm lg:hidden">
           <ul className="flex flex-col py-4 px-6 gap-4">
             {links.map((l) => (
               <li key={l.href}>

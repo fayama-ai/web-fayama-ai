@@ -103,7 +103,7 @@ export function Audiences() {
                       src={image}
                       alt=""
                       loading="lazy"
-                      className="size-full object-cover transition duration-500 group-hover:scale-105"
+                      className="size-full object-cover transition duration-500"
                     />
                   </div>
                   <div className="flex flex-1 flex-col p-6">
@@ -114,7 +114,7 @@ export function Audiences() {
                         type="button"
                         onClick={() => toggle(i)}
                         aria-expanded={active}
-                        className="flex items-center gap-2 rounded-full bg-brand px-5 py-2.5 text-sm font-semibold text-white hover:opacity-90"
+                        className="flex items-center gap-2 rounded-lg bg-brand px-5 py-2.5 text-sm font-semibold text-white hover:opacity-90"
                       >
                         {active ? <X className="size-4" aria-hidden /> : <Play className="size-4" aria-hidden />}
                         {active ? t.close : t.demo}

@@ -56,18 +56,18 @@ export function NotFoundSection() {
         <h1 className="mt-3 font-heading text-[clamp(1.8rem,3vw,2.6rem)] font-bold leading-tight text-earth">
           {t.title}
         </h1>
-        <div className="mx-auto my-5 h-[3px] w-11 rounded bg-gold" />
+        <div className="mx-auto my-5 h-[3px] w-11 rounded bg-brand" />
         <p className="text-muted-foreground">{t.body}</p>
         <div className="mt-10 flex flex-wrap justify-center gap-4">
           <Link
             href={lp("/")}
-            className="rounded-full bg-brand px-6 py-3 text-sm font-semibold text-white transition hover:bg-brand-700"
+            className="rounded-lg bg-brand px-6 py-3 text-sm font-semibold text-white transition hover:bg-brand-700"
           >
             {t.home}
           </Link>
           <Link
             href={lp("/sources")}
-            className="rounded-full border border-border bg-white px-6 py-3 text-sm font-semibold text-earth transition hover:border-brand"
+            className="rounded-lg border border-border bg-white px-6 py-3 text-sm font-semibold text-earth transition hover:border-brand"
           >
             {t.sources}
           </Link>

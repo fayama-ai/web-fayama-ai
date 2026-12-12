@@ -17,7 +17,7 @@ export function ImpactSection() {
             <h1 className="mt-3 font-heading text-[clamp(1.8rem,3vw,2.6rem)] font-bold leading-tight text-earth">
               {c.serve.title}
             </h1>
-            <div className="mx-auto my-5 h-[3px] w-11 rounded bg-gold" />
+            <div className="mx-auto my-5 h-[3px] w-11 rounded bg-brand" />
             <p className="text-muted-foreground">{c.serve.sub}</p>
           </div>
 
@@ -35,7 +35,7 @@ export function ImpactSection() {
                 <Reveal
                   key={i}
                   delay={(i % 3) * 0.07}
-                  className="rounded-2xl border border-border bg-white p-8 text-center transition-all hover:-translate-y-1 hover:border-brand hover:shadow-[0_10px_32px_rgba(62,107,47,.08)]"
+                  className="rounded-2xl border border-border bg-white p-8 text-center transition hover:border-brand hover:shadow-[0_10px_32px_rgba(62,107,47,.08)]"
                 >
                   <div className="mx-auto mb-5 relative size-16 overflow-hidden rounded-full shadow-sm">
                     <Image src={iconImgs[i]} alt="" fill className="object-cover" />
@@ -51,7 +51,7 @@ export function ImpactSection() {
 
       {/* Partners marquee */}
       <section className="border-y border-border bg-background py-16">
-        <p className="section-shell mb-10 text-center text-sm font-semibold uppercase tracking-[0.15em] text-muted-foreground">
+        <p className="section-shell mb-10 text-center text-sm font-semibold text-muted-foreground">
           {c.partners.label}
         </p>
         <div className="group relative overflow-hidden [mask-image:linear-gradient(to_right,transparent,black_8%,black_92%,transparent)]">
@@ -59,7 +59,7 @@ export function ImpactSection() {
             {[...c.partners.list, ...c.partners.list].map((p, i) => (
               <span
                 key={i}
-                className="flex items-center gap-3 text-xl font-bold text-earth/60 grayscale transition-all hover:text-brand hover:grayscale-0"
+                className="flex items-center gap-3 text-xl font-bold text-earth/60 grayscale transition hover:text-brand hover:grayscale-0"
               >
                 {p}
               </span>

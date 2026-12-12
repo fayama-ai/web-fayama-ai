@@ -72,7 +72,7 @@ export function IntroOverlay() {
       {visible && (
         <motion.div
           key="intro-video"
-          className="fixed inset-0 z-[9999] bg-[#1f150e]"
+          className="fixed inset-0 z-[9999] bg-[#0b2413]"
           initial={{ opacity: 1 }}
           variants={{
             exit: (skip: boolean) => ({ opacity: 0, transition: { duration: skip ? 0 : 1, ease: "easeInOut" } }),
@@ -94,7 +94,7 @@ export function IntroOverlay() {
             <button
               type="button"
               onClick={hide}
-              className="absolute bottom-6 right-6 rounded-full border border-white/30 bg-black/30 px-5 py-2 text-sm font-medium text-white/90 backdrop-blur-sm transition hover:bg-black/50 hover:text-white"
+              className="absolute bottom-6 right-6 rounded-lg border border-white/30 bg-black/30 px-5 py-2 text-sm font-medium text-white/90 backdrop-blur-sm transition hover:bg-black/50 hover:text-white"
             >
               {SKIP_LABEL[lang] ?? SKIP_LABEL.en}
             </button>

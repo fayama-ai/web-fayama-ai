@@ -41,7 +41,7 @@ export default async function StudyPage({ params }: { params: Promise<{ slug: st
             ← Retour aux études
           </Link>
 
-          <p className="mt-10 text-sm font-semibold uppercase tracking-[0.14em] text-white/80">Note de lecture · {study.category}</p>
+          <p className="mt-10 text-sm font-semibold text-white/80">Note de lecture · {study.category}</p>
           <h1 className="mt-3 font-heading text-3xl font-bold leading-tight md:text-5xl">{study.title}</h1>
           <p className="mt-4 text-lg leading-relaxed text-white/80">{study.summary}</p>
           <p className="mt-8 border-t border-white/20 pt-4 text-sm leading-relaxed text-white/75">

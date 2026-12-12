@@ -25,7 +25,7 @@ export function RoadmapSection() {
             <h1 className="mt-3 font-heading text-[clamp(1.8rem,3vw,2.6rem)] font-bold leading-tight text-earth">
               {r.title}
             </h1>
-            <div className="mx-auto my-5 h-[3px] w-11 rounded bg-gold" />
+            <div className="mx-auto my-5 h-[3px] w-11 rounded bg-brand" />
             <p className="text-muted-foreground">{r.sub}</p>
           </div>
 
@@ -35,7 +35,7 @@ export function RoadmapSection() {
                 <Reveal
                   key={i}
                   delay={i * 0.07}
-                  className="rounded-2xl border border-border bg-white p-7 transition-all hover:-translate-y-1 hover:border-brand hover:shadow-[0_10px_32px_rgba(62,107,47,.08)]"
+                  className="rounded-2xl border border-border bg-white p-7 transition hover:border-brand hover:shadow-[0_10px_32px_rgba(62,107,47,.08)]"
                 >
                   <RoundPhoto name={FOCUS_PHOTOS[i]} className="mb-5 size-20" />
                   <h2 className="font-heading text-lg font-bold text-earth">{f.title}</h2>
@@ -57,7 +57,7 @@ export function RoadmapSection() {
             {r.timeline.map((s, i) => (
               <RevealItem key={i} delay={i * 0.07} className="relative rounded-2xl border border-border bg-sand/60 p-6">
                 <RoundPhoto name={TIMELINE_PHOTOS[i]} className="mb-4 size-16" />
-                <span className="block font-mono text-xs font-semibold uppercase tracking-wider text-gold-700">{s.period}</span>
+                <span className="block font-mono text-xs font-semibold text-gold-700">{s.period}</span>
                 <h3 className="mt-2 font-heading text-base font-bold text-earth">{s.title}</h3>
                 <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{s.desc}</p>
               </RevealItem>
@@ -94,7 +94,7 @@ export function RoadmapSection() {
             <p className="mx-auto mt-3 max-w-xl text-muted-foreground">{r.ctaBody}</p>
             <Link
               href={lp("/contact")}
-              className="mt-7 inline-flex items-center rounded-full bg-brand px-7 py-3 text-sm font-semibold text-white transition-all hover:-translate-y-0.5 hover:shadow-lg hover:shadow-brand/20"
+              className="mt-7 inline-flex items-center rounded-lg bg-brand px-7 py-3 text-sm font-semibold text-white transition hover:-translate-y-0.5 hover:shadow-lg hover:shadow-brand/20"
             >
               {r.cta}
             </Link>

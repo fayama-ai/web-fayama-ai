@@ -72,7 +72,7 @@ export function ProblemStats({ cards }: { cards: Card[] }) {
               type="button"
               aria-label={`Voir la statistique ${i + 1}`}
               onClick={() => setIndex(i)}
-              className={`h-2 rounded-full transition-all duration-300 ${
+              className={`h-2 rounded-full transition duration-300 ${
                 isActive ? "w-8 bg-brand" : "w-2.5 bg-clay/25 hover:bg-clay/50"
               }`}
             />

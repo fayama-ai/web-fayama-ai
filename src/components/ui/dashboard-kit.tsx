@@ -6,9 +6,9 @@ import { useEffect, useId, useRef, useState, type ReactNode } from "react";
 
 export const COLORS = {
   main: "#4c9a52",
-  second: "#e08a00",
-  alert: "#d4501e",
-  ref: "#a58e7d",
+  second: "#5a9a50",
+  alert: "#14481f",
+  ref: "#8aa08c",
   soft: "#a5d6a7",
 };
 
@@ -18,12 +18,11 @@ export function Dashboard({ title, badge, children }: { title: string; badge: st
       <div className="flex flex-wrap items-center gap-x-4 gap-y-2 border-b border-black/10 bg-white px-5 py-4">
         <span className="flex items-center gap-2">
           <span className="relative flex size-2.5" aria-hidden>
-            <span className="absolute inline-flex size-full animate-ping rounded-full bg-emerald-300 opacity-60 motion-reduce:hidden" />
             <span className="relative inline-flex size-2.5 rounded-full bg-brand" />
           </span>
           <span className="font-heading text-base font-semibold text-black">{title}</span>
         </span>
-        <span className="ml-auto rounded-full bg-white px-3 py-1 text-xs font-medium text-brand ring-1 ring-brand/30">{badge}</span>
+        <span className="ml-auto rounded-lg bg-white px-3 py-1 text-xs font-medium text-brand ring-1 ring-brand/30">{badge}</span>
       </div>
       {children}
     </div>
@@ -38,7 +37,7 @@ export function Segmented<T extends string | number>({ options, value, onChange 
       {options.map(([v, label]) => (
         <button
           key={v} type="button" onClick={() => onChange(v)} aria-pressed={value === v}
-          className={`rounded-full px-3.5 py-1.5 text-xs font-medium transition ${value === v ? "bg-[#dcedd9] font-semibold text-[#3e6b2f]" : "text-black/65 hover:bg-white"}`}
+          className={`rounded-lg px-3.5 py-1.5 text-xs font-medium transition ${value === v ? "bg-[#dcedd9] font-semibold text-[#2f6b2a]" : "text-black/65 hover:bg-white"}`}
         >
           {label}
         </button>
@@ -70,7 +69,7 @@ export function Kpi({ label, value, unit, delta, good, detail, spark, hero }: {
   return (
     <div className={`flex min-w-0 flex-col rounded-2xl p-4 transition-transform duration-300 hover:-translate-y-0.5 shadow-[0_1px_2px_rgba(15,61,26,0.06),0_8px_24px_-12px_rgba(15,61,26,0.18)] ring-1 ring-emerald-950/5 ${hero ? "bg-[#e6f3e4]" : "bg-white"}`}>
       <p className={`text-xs leading-snug ${hero ? "text-emerald-900" : "text-black/65"}`}>{label}</p>
-      <p className={`mt-1.5 font-heading text-[1.7rem] font-bold leading-tight tracking-tight ${hero ? "text-[#3e6b2f]" : "text-black"}`}>
+      <p className={`mt-1.5 font-heading text-[1.7rem] font-bold leading-tight tracking-tight ${hero ? "text-[#2f6b2a]" : "text-black"}`}>
         {value}
         {unit && <span className={`ml-1 text-sm font-medium ${hero ? "text-emerald-800" : "text-black/65"}`}>{unit}</span>}
       </p>
@@ -212,12 +211,12 @@ export function LineChart({ series, labels, tickEvery, format, label, height = 2
         </defs>
         {ticks.map((v) => (
           <g key={v}>
-            <line x1={L} x2={width - R} y1={y(v)} y2={y(v)} stroke="#f3eadb" />
-            <text x={L - 8} y={y(v) + 3.5} textAnchor="end" fontSize="11" fill="#6f5241">{format(v)}</text>
+            <line x1={L} x2={width - R} y1={y(v)} y2={y(v)} stroke="#eef4ea" />
+            <text x={L - 8} y={y(v) + 3.5} textAnchor="end" fontSize="11" fill="#4a6350">{format(v)}</text>
           </g>
         ))}
         {labels.map((_, i) => tickEvery(i) && (
-          <text key={i} x={x(i)} y={height - 8} textAnchor={i === 0 ? "start" : i === n - 1 ? "end" : "middle"} fontSize="11" fill="#6f5241">{tickEvery(i)}</text>
+          <text key={i} x={x(i)} y={height - 8} textAnchor={i === 0 ? "start" : i === n - 1 ? "end" : "middle"} fontSize="11" fill="#4a6350">{tickEvery(i)}</text>
         ))}
         {band && band.low.length > 1 && (
           <path
@@ -240,13 +239,13 @@ export function LineChart({ series, labels, tickEvery, format, label, height = 2
         })}
         {marker && (
           <g>
-            <line x1={x(marker.at)} x2={x(marker.at)} y1={T} y2={height - B} stroke="#2a1d14" strokeDasharray="2 3" />
-            <text x={x(marker.at)} y={10} textAnchor={marker.at > n * 0.8 ? "end" : "middle"} fontSize="10" fontWeight="600" fill="#2a1d14">{marker.text}</text>
+            <line x1={x(marker.at)} x2={x(marker.at)} y1={T} y2={height - B} stroke="#10301a" strokeDasharray="2 3" />
+            <text x={x(marker.at)} y={10} textAnchor={marker.at > n * 0.8 ? "end" : "middle"} fontSize="10" fontWeight="600" fill="#10301a">{marker.text}</text>
           </g>
         )}
         {hover !== null && (
           <g>
-            <line x1={x(hover)} x2={x(hover)} y1={T} y2={height - B} stroke="#a58e7d" />
+            <line x1={x(hover)} x2={x(hover)} y1={T} y2={height - B} stroke="#8aa08c" />
             {series.map((s) => s.values[hover] != null && (
               <circle key={s.name} cx={x(hover)} cy={y(s.values[hover] as number)} r="4.5" fill="white" stroke={s.color} strokeWidth="2.5" />
             ))}
@@ -286,8 +285,8 @@ export function ColumnChart({ data, format, label, height = 210, threshold, sele
       <svg width={width} height={height} role="img" aria-label={label} className="block max-w-full" onPointerLeave={() => setHover(null)}>
         {ticks.map((v) => (
           <g key={v}>
-            <line x1={L} x2={width - R} y1={y(v)} y2={y(v)} stroke={v === 0 ? "#d9cbb6" : "#f3eadb"} />
-            <text x={L - 8} y={y(v) + 3.5} textAnchor="end" fontSize="11" fill="#6f5241">{format(v)}</text>
+            <line x1={L} x2={width - R} y1={y(v)} y2={y(v)} stroke={v === 0 ? "#cbdac4" : "#eef4ea"} />
+            <text x={L - 8} y={y(v) + 3.5} textAnchor="end" fontSize="11" fill="#4a6350">{format(v)}</text>
           </g>
         ))}
         {data.map((d, i) => {
@@ -307,16 +306,16 @@ export function ColumnChart({ data, format, label, height = 210, threshold, sele
                 fill={`url(#${id}-${i})`} opacity={dim ? 0.55 : 1} style={{ transition: "d .4s, opacity .2s" }}
               />
               {!threshold && (
-                <text x={x + bar / 2} y={y(d.value) - 6} textAnchor="middle" fontSize="11" fontWeight="600" fill="#2a1d14">{format(d.value)}</text>
+                <text x={x + bar / 2} y={y(d.value) - 6} textAnchor="middle" fontSize="11" fontWeight="600" fill="#10301a">{format(d.value)}</text>
               )}
-              <text x={x + bar / 2} y={height - 8} textAnchor="middle" fontSize="11" fill={selected === i ? "#2a1d14" : "#6f5241"} fontWeight={selected === i ? 700 : 400}>{d.name}</text>
+              <text x={x + bar / 2} y={height - 8} textAnchor="middle" fontSize="11" fill={selected === i ? "#10301a" : "#4a6350"} fontWeight={selected === i ? 700 : 400}>{d.name}</text>
             </g>
           );
         })}
         {threshold && (
           <g className="pointer-events-none">
-            <line x1={L} x2={width - R} y1={y(threshold.value)} y2={y(threshold.value)} stroke="#2a1d14" strokeDasharray="5 4" />
-            <rect x={width - R - 92} y={y(threshold.value) - 18} width="92" height="15" rx="4" fill="#2a1d14" />
+            <line x1={L} x2={width - R} y1={y(threshold.value)} y2={y(threshold.value)} stroke="#10301a" strokeDasharray="5 4" />
+            <rect x={width - R - 92} y={y(threshold.value) - 18} width="92" height="15" rx="4" fill="#10301a" />
             <text x={width - R - 46} y={y(threshold.value) - 7} textAnchor="middle" fontSize="10" fontWeight="600" fill="white">{threshold.text}</text>
           </g>
         )}
@@ -345,7 +344,7 @@ export function Families({ short, label }: { short: number; label: string }) {
   return (
     <div role="img" aria-label={`${short} / 100 ${label}`} className="mt-3 grid grid-cols-[repeat(20,minmax(0,1fr))] gap-x-1 gap-y-1.5 sm:grid-cols-[repeat(25,minmax(0,1fr))]">
       {Array.from({ length: 100 }, (_, i) => (
-        <svg key={i} viewBox="0 0 12 16" className="mx-auto h-4 w-3 transition-colors duration-500" fill={i < short ? "#e58a5f" : "#9fcb9c"} aria-hidden>
+        <svg key={i} viewBox="0 0 12 16" className="mx-auto h-4 w-3 transition-colors duration-500" fill={i < short ? "#8fbf7f" : "#9fcb9c"} aria-hidden>
           <circle cx="6" cy="3.6" r="3.2" />
           <path d="M0.8 16c0-5.2 2.2-8.2 5.2-8.2s5.2 3 5.2 8.2z" />
         </svg>

@@ -37,7 +37,7 @@ export function Insights() {
                 <Image src={study.image} alt="" fill sizes="(max-width:768px) 100vw, 33vw" className="object-cover" />
               </div>
               <div lang="fr" className="flex flex-1 flex-col p-6">
-                <span className="mb-3 text-xs font-bold uppercase tracking-[0.05em] text-brand">{study.category}</span>
+                <span className="mb-3 text-xs font-bold text-brand">{study.category}</span>
                 <h3 className="font-heading text-lg font-bold leading-snug text-earth">{study.title}</h3>
                 <p className="mt-3 text-[0.95rem] leading-relaxed text-clay">{study.summary}</p>
                 <span className="mt-auto flex items-center gap-2 pt-5 text-sm font-semibold text-brand">
@@ -66,7 +66,7 @@ export function Insights() {
                 />
               </div>
               <div className="flex flex-1 flex-col p-6">
-                <span className="mb-3 text-xs font-bold uppercase tracking-[0.05em] text-brand">
+                <span className="mb-3 text-xs font-bold text-brand">
                   {post.cat}
                 </span>
                 <h3 className="font-heading text-lg font-bold leading-snug text-earth">

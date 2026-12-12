@@ -35,7 +35,7 @@ export function ImpactSection() {
                 <Reveal
                   key={i}
                   delay={(i % 3) * 0.07}
-                  className="rounded-2xl border border-border bg-white p-8 text-center transition hover:border-brand hover:shadow-[0_10px_32px_rgba(62,107,47,.08)]"
+                  className="rounded-2xl border border-border bg-white p-8 text-center transition hover:border-brand"
                 >
                   <div className="mx-auto mb-5 relative size-16 overflow-hidden rounded-full shadow-sm">
                     <Image src={iconImgs[i]} alt="" fill className="object-cover" />

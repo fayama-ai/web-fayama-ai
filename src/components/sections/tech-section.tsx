@@ -53,7 +53,7 @@ export function TechSection() {
         {/* Right Side: Data Pipeline */}
         <div className="relative">
           <Reveal delay={0.2} className="h-full">
-            <div className="relative rounded-[2rem] border border-white/60 bg-white/80 p-8 shadow-[0_30px_60px_rgba(0,0,0,.05)] backdrop-blur-xl sm:p-10">
+            <div className="relative rounded-2xl border border-forest/15 bg-white p-8 sm:p-10">
               <div className="mb-10">
                 <h2 className="font-heading text-sm font-bold text-brand">
                   {c.tech.pipelineLabel}

@@ -35,7 +35,7 @@ export function RoadmapSection() {
                 <Reveal
                   key={i}
                   delay={i * 0.07}
-                  className="rounded-2xl border border-border bg-white p-7 transition hover:border-brand hover:shadow-[0_10px_32px_rgba(62,107,47,.08)]"
+                  className="rounded-2xl border border-border bg-white p-7 transition hover:border-brand"
                 >
                   <RoundPhoto name={FOCUS_PHOTOS[i]} className="mb-5 size-20" />
                   <h2 className="font-heading text-lg font-bold text-earth">{f.title}</h2>

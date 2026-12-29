@@ -5,6 +5,7 @@ import Image from "next/image";
 import { LayoutGroup, MotionConfig, motion } from "framer-motion";
 import { ArrowRight, Layers, X } from "lucide-react";
 import { useLanguage } from "@/lib/i18n";
+import { PILLAR_SDGS, SDG_COLORS, SDG_LABEL } from "@/lib/sdg";
 import { ICONS } from "@/components/icon-map";
 
 const SOLUTION_ACCENT = [
@@ -124,7 +125,7 @@ export function SolutionsSection() {
   }, [openId]);
 
   return (
-    <section className="bg-white pt-32 pb-14">
+    <section className="overflow-x-clip bg-white pt-32 pb-14">
       <div className="section-shell">
         <div className="grid items-end gap-8 md:grid-cols-2">
           <div>
@@ -275,7 +276,15 @@ export function SolutionsSection() {
                         )}
                       </div>
                       <h3 className="font-heading text-lg font-bold text-earth">{p.title}</h3>
-                      <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{p.desc}</p>
+                      <ul className="mt-2 flex flex-wrap gap-1.5">
+                        {(PILLAR_SDGS[p.icon] ?? []).map((n) => (
+                          <li key={n} className="inline-flex items-center gap-1.5 rounded-md border border-border bg-white px-2 py-0.5 text-xs font-semibold text-earth">
+                            <span aria-hidden className="size-2.5 rounded-[3px]" style={{ backgroundColor: SDG_COLORS[n] }} />
+                            {SDG_LABEL[lang]} {n}
+                          </li>
+                        ))}
+                      </ul>
+                      <p className="mt-3 text-sm leading-relaxed text-muted-foreground">{p.desc}</p>
                       {p.example && (
                         <p className="mt-4 rounded-xl bg-brand/5 px-4 py-3 text-sm leading-relaxed text-earth/80">
                           <span className="font-semibold text-brand">
